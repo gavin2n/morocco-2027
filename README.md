@@ -4,11 +4,12 @@ Interactive Leaflet topographic maps, SRTM elevation profiles, realistic 4x4 sta
 
 ## Route Variants Included
 
-1. **Route Hub:** `index.html` — side-by-side comparison, launch links, and direct GPX downloads.
-2. **Max-Sand Variant (Recommended):** `morocco_2027_osm_max_sand.html` + `Morocco_2027_OSM_Max_Sand.gpx`
+1. **Route Hub:** `index.html` — side-by-side comparison, launch links, direct GPX downloads, and [LLM/Agent Provenance](https://gavin2n.github.io/morocco-2027/#llm-provenance).
+2. **Agent / LLM Context:** `llms.txt` — machine-readable breakdown of audit fixes, Valhalla/SRTM pipeline, speed tiers, and explicit OSM tag overrides (`MW6` & `R702`).
+3. **Max-Sand Variant (Recommended):** `morocco_2027_osm_max_sand.html` + `Morocco_2027_OSM_Max_Sand.gpx`
    - **3,565.9 km** total | **464.5 km** genuine desert sand/dunes/lagoons (Erg Chebbi, Erg Ouzina, Ramlia / Oued Rheris, Maïder / Piste Ktawa, Erg Chigaga, Lake Iriki, Khenifiss Coastal Dunes, Dune Blanche, Porto Rico & Sebkhet Imlili).
    - Skips snowy mountain off-roading and skips the high-risk Assa–Smara MW6 military checkpoint corridor.
-3. **Baseline v2 (Classic MW6):** `morocco_2027_osm_expedition_master.html` + `Morocco_2027_OSM_Master_Expedition.gpx`
+4. **Baseline v2 (Classic MW6):** `morocco_2027_osm_expedition_master.html` + `Morocco_2027_OSM_Master_Expedition.gpx`
    - **3,341.4 km** total | **550.4 km** unpaved (174.9 km dunes/Iriki/lagoon + 375.5 km Assa–Smara MW6 desert hamada).
 
 ---

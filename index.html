@@ -8,6 +8,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="alternate" type="text/plain" href="./llms.txt" title="LLM & Agent Provenance Guide">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Dataset",
+      "name": "Morocco 2027 Off-Road Expedition — OSM-Correlated Routes & GPX",
+      "description": "9-day Morocco off-road expedition (Jan 20-28, 2027) routed on OpenStreetMap via Valhalla with SRTM elevations, late-January daylight modeling, and Baseline v2 vs Max-Sand variants.",
+      "url": "https://gavin2n.github.io/morocco-2027/",
+      "codeRepository": "https://github.com/gavin2n/morocco-2027",
+      "distribution": [
+        {"@type": "DataDownload", "name": "Max-Sand GPX 1.1", "encodingFormat": "application/gpx+xml", "contentUrl": "https://gavin2n.github.io/morocco-2027/Morocco_2027_OSM_Max_Sand.gpx"},
+        {"@type": "DataDownload", "name": "Baseline v2 GPX 1.1", "encodingFormat": "application/gpx+xml", "contentUrl": "https://gavin2n.github.io/morocco-2027/Morocco_2027_OSM_Master_Expedition.gpx"},
+        {"@type": "DataDownload", "name": "LLM Agent Provenance Spec", "encodingFormat": "text/plain", "contentUrl": "https://gavin2n.github.io/morocco-2027/llms.txt"}
+      ]
+    }
+    </script>
     <style>
         body { font-family: 'Inter', sans-serif; }
         .font-mono { font-family: 'JetBrains Mono', monospace; }
@@ -220,6 +236,62 @@
                         </tr>
                     </tbody>
                 </table>
+            </div>
+        </section>
+
+        <!-- Provenance, Methodology & LLM Agent Context -->
+        <section id="llm-provenance" data-provenance="true" class="bg-slate-900 rounded-2xl border border-slate-800 p-5 shadow-xl space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-400">AI / Agent Context &amp; Reproducibility</span>
+                    <h3 class="text-base font-bold text-white">Provenance, Methodology &amp; LLM Agent Notes</h3>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <a href="./llms.txt" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-950 hover:bg-indigo-900 text-indigo-200 border border-indigo-700 transition">📄 Read llms.txt</a>
+                    <a href="https://github.com/gavin2n/morocco-2027" target="_blank" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">💻 GitHub Source &amp; JSON</a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300 leading-relaxed">
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2">
+                    <div class="font-bold text-amber-400">1. Origin &amp; Audit Corrections (Why Rebuilt)</div>
+                    <p class="text-slate-400">Audited from an initial Morocco 2027 HTML/GPX draft that contained coarse 3–18 point straight lines, invalid unescaped-<code class="text-amber-300">&amp;</code> GPX XML, and significant coordinate/distance errors:</p>
+                    <ul class="list-disc list-inside space-y-1 text-[11px] text-slate-400">
+                        <li>Fixed waypoint errors via Nominatim/OSM: <strong>Tissint Waterfalls</strong> (was 66 km off in Tata), <strong>Hotel Barbas</strong> (was 55 km SSE in empty desert), <strong>Boujdour</strong> (was 20 km inland from DMS/decimal mixup), <strong>Tizi n'Tazazert &amp; Bab n'Ali</strong> (~21 km off).</li>
+                        <li>Relocated Day 5 bivouac from misnamed <em>Sabkha Tisfourine</em> (actually 215 km west near Tarfaya) directly onto the OSM <code class="text-slate-300">M/FW6</code> Escarpment Base (<code class="text-slate-300">27.0908, -10.4095</code>).</li>
+                        <li>Removed obsolete/nonexistent route claims (Ikniouen–N'Kob is now paved tarmac; no direct N12 tarmac connects Tagounite to Foum Zguid).</li>
+                    </ul>
+                </div>
+
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2">
+                    <div class="font-bold text-emerald-400">2. OSM + SRTM Data Pipeline</div>
+                    <p class="text-slate-400">All tracks are compiled offline from live OpenStreetMap data using <code class="text-slate-300">fetch_osm_routes.py</code> &amp; <code class="text-slate-300">fetch_max_sand.py</code>:</p>
+                    <ul class="list-disc list-inside space-y-1 text-[11px] text-slate-400">
+                        <li><strong>Routing:</strong> Valhalla public OSM router (<code class="text-slate-300">costing: auto</code>). Mixed days are routed as separate tarmac (<code class="text-slate-300">exclude_unpaved: true</code>) and off-road (<code class="text-slate-300">use_tracks: 1.0</code>) legs and stitched seamlessly.</li>
+                        <li><strong>Elevation:</strong> SRTM terrain elevation (<code class="text-slate-300">/height</code>) embedded as <code class="text-slate-300">&lt;ele&gt;</code> on every GPX <code class="text-slate-300">&lt;trkpt&gt;</code> with a 1,800 m January snowline marker.</li>
+                        <li><strong>Simplification:</strong> Ramer-Douglas-Peucker (<code class="text-slate-300">0.0007°–0.0014°</code>) condenses 43k–46k raw OSM nodes to ~2,900–3,200 crisp GPX vertices.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2">
+                    <div class="font-bold text-orange-400">3. Speed Model &amp; Explicit OSM Tag Overrides</div>
+                    <p class="text-slate-400">Stage durations add moving time + stage ops overhead (<code class="text-slate-300">0.5–2.0h</code> for customs, air-down/up, fuel, <em>fiches</em>) against late-January Morocco daylight (<code class="text-slate-300">10.3–11.0h</code> UTC+1):</p>
+                    <ul class="list-disc list-inside space-y-1 text-[11px] text-slate-400">
+                        <li><strong>Moving tiers:</strong> Motorway <code class="text-slate-300">95</code>, National <code class="text-slate-300">68</code>, Regional <code class="text-slate-300">46</code>, MW6/Gravel <code class="text-slate-300">35</code>, Maïder/Khenifiss <code class="text-slate-300">30</code>, Iriki <code class="text-slate-300">28</code>, Ouzina/Ramlia <code class="text-slate-300">26</code>, Imlili <code class="text-slate-300">25</code>, Chigaga/Dune Blanche <code class="text-slate-300">22 km/h</code>.</li>
+                        <li><strong>Override A (MW6):</strong> Baseline D5–D6 <code class="text-slate-300">RP1312</code>/<code class="text-slate-300">RN17</code> OSM ways south of Assa are reclassified as <code class="text-slate-300">35 km/h</code> desert piste.</li>
+                        <li><strong>Override B (R702):</strong> Max-Sand D3 Leg 1 (<code class="text-slate-300">R702</code> Tinejdad–El Jorf–Erfoud) triggers an OSM rough tag (<code class="text-slate-300">68.7 km</code>) despite being paved asphalt; modeled as <code class="text-slate-300">55 km/h</code> paved road while Leg 2 (<code class="text-slate-300">142.2 km</code>) is modeled as <code class="text-slate-300">26 km/h</code> sand piste.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2">
+                    <div class="font-bold text-sky-400">4. Why Two Variants &amp; Agent Guardrails</div>
+                    <p class="text-slate-400">Late-Jan Atlas snow risks drove moving Day 1 north of Col du Zad (Azrou), replacing Jebel Saghro with Todra Gorge (1,350–1,400 m), and banning the snowy R704 Dadès–Todra loop:</p>
+                    <ul class="list-disc list-inside space-y-1 text-[11px] text-slate-400">
+                        <li><strong>Baseline v2:</strong> Retains remote Assa–Smara MW6 (<code class="text-slate-300">456 km</code> no-fuel gap, stony <em>reg</em>, military/UXO risks) and ends Day 6 in Laâyoune to clear daylight.</li>
+                        <li><strong>Max-Sand Variant:</strong> Replaces MW6 with Erg Chebbi → Ouzina → Ramlia → Maïder/Ktawa → Chigaga → Iriki → Khenifiss → Imlili (<code class="text-slate-300">~2.6×</code> more sand, max gap <code class="text-slate-300">~235 km</code>, 0 over-day stages).</li>
+                        <li><strong>For Agents Modifying Routes:</strong> Keep mixed tarmac/piste legs separate, keep Todra as a leg break (dead-end canyon), and preserve drone/tide/military/<em>fiches</em> warnings.</li>
+                    </ul>
+                </div>
             </div>
         </section>
 

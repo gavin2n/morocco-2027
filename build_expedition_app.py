@@ -772,6 +772,14 @@ def build_dashboard_and_gpx(osm_json_path, stage_meta, html_out, gpx_out, config
         </section>
     </main>
 
+    <footer class="max-w-[1440px] w-full mx-auto px-4 pb-3 pt-1 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
+        <span>Provenance: Valhalla OpenStreetMap + SRTM Elevation + Jan Daylight Audit (<a href="./index.html#llm-provenance" class="text-indigo-400 hover:underline">Methodology</a>)</span>
+        <div class="flex items-center gap-3 font-mono">
+            <a href="./llms.txt" class="text-indigo-300 hover:underline">llms.txt (Agent Context)</a>
+            <a href="https://github.com/gavin2n/morocco-2027" target="_blank" class="text-slate-400 hover:underline">GitHub Repo</a>
+        </div>
+    </footer>
+
     <script>
         // Embedded OSM-Correlated Expedition Data (Routed via Valhalla OpenStreetMap + SRTM Elevation)
         const expeditionStages = {stages_json_js};
