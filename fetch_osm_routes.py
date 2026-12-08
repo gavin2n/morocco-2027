@@ -371,46 +371,77 @@ def main():
         },
         {
             "day": 5,
-            "name": "Assa to MW6 Escarpment Base Bivouac (via Lebouirat)",
+            "name": "Assa to Chott Mezwat Bivouac (MO4 F6 via Labouriat)",
             "primary": {
-                "offroad": True,
-                "waypoints": [
-                    (28.6114, -9.4367),  # Assa
-                    (28.3515, -9.3934),  # Oued Draa crossing / R103
-                    (28.1684, -9.8462),  # Lebouirat Outpost
-                    (27.7738, -10.3711), # Msied Bailout Junction
-                    (27.1796, -10.3858), # MW6 Escarpment Rim (539m)
-                    (27.0908, -10.4095), # MW6 Escarpment Base Bivouac (291m)
+                "legs": [
+                    {
+                        "offroad": False,
+                        "allow_unpaved": True,
+                        "waypoints": [
+                            (28.6174, -9.4506),  # KM0 Assa Petrom (west end)
+                            (28.3515, -9.3934),  # Oued Draa / KM39 SW turnoff (NOT Zag!)
+                            (28.1684, -9.8462),  # KM121 Deserted Labouriat
+                            (27.8760, -10.2504), # KM152 Leave Asphalt (Gnifida mesas / Dakar mounds)
+                        ],
+                    },
+                    {
+                        "offroad": True,
+                        "waypoints": [
+                            (27.8760, -10.2504), # KM152 Leave Asphalt
+                            (27.7673, -10.3833), # KM171 Gnifida flat-topped cone / Dakar mounds
+                            (27.6166, -10.5216), # KM194 Oued Afra (well nearby)
+                            (27.4837, -10.6481), # KM218 F7 Crossroads -> CONTINUE S (No SE military!)
+                            (27.4035, -10.6626), # KM227 Dakar OUT joins
+                            (27.2844, -10.6495), # KM240 Oued Kara S bank
+                            (27.2768, -10.7263), # KM249 Guelta / flood-churned sand pinch point
+                            (27.2631, -10.7501), # KM253 Plateau edge overlooking Chott Mezwat
+                            (27.2259, -10.7728), # KM258 Chott Mezwat North Edge Bivouac
+                        ],
+                    },
                 ],
             },
             "backup": {
-                "offroad": True,
-                "waypoints": [
-                    (28.6114, -9.4367),  # Assa
-                    (28.3515, -9.3934),  # Oued Draa
-                    (28.1684, -9.8462),  # Lebouirat
-                    (28.0148, -10.8138), # Msied
-                    (28.4378, -11.1032), # Tan-Tan (N1 emergency bailout)
+                "legs": [
+                    {
+                        "offroad": False,
+                        "allow_unpaved": True,
+                        "waypoints": [
+                            (28.6174, -9.4506),  # KM0 Assa
+                            (28.3515, -9.3934),  # KM39 SW turnoff
+                            (28.1684, -9.8462),  # Labouriat
+                            (27.8760, -10.2504), # KM152 Junction
+                        ],
+                    },
+                    {
+                        "offroad": True,
+                        "waypoints": [
+                            (27.8760, -10.2504), # KM152 Junction
+                            (28.0148, -10.8138), # Msied (MO4 F5 bailout)
+                            (28.4378, -11.1032), # Tan-Tan (N1 coastal bypass)
+                        ],
+                    },
                 ],
             },
         },
         {
             "day": 6,
-            "name": "MW6 Escarpment Base to Smara & Laayoune (Foum El Oued)",
+            "name": "Chott Mezwat to Smara & Laayoune (Foum El Oued)",
             "primary": {
                 "legs": [
                     {
                         "offroad": True,
                         "waypoints": [
-                            (27.0908, -10.4095), # MW6 Escarpment Base Bivouac
-                            (27.1258, -10.8173), # OSM M/FW6 Westbound
-                            (26.7394, -11.6702), # Smara (fuel + military post)
+                            (27.2259, -10.7728), # KM258 Chott Mezwat North Edge Bivouac
+                            (27.1719, -10.8666), # KM269 Chott Mezwat SW edge -> Seguia el Hamra
+                            (27.1750, -10.9067), # KM273 Rejoin paved N14
                         ],
                     },
                     {
                         "offroad": False,
                         "waypoints": [
-                            (26.7394, -11.6702), # Smara
+                            (27.1750, -10.9067), # KM273 Rejoin N14 tarmac
+                            (26.9195, -11.7722), # KM368 Smara / Tan-Tan (F4) Junction
+                            (26.7443, -11.6875), # KM390 Smara (3 fuels + Hotel Sahariano)
                             (27.1536, -13.2033), # Laayoune (N14)
                             (27.1736, -13.3989), # Foum El Oued Atlantic Beach Camp
                         ],
@@ -420,7 +451,7 @@ def main():
             "backup": {
                 "offroad": False,
                 "waypoints": [
-                    (28.4378, -11.1032), # Tan-Tan (N1 full coastal bypass if MW6 closed)
+                    (28.4378, -11.1032), # Tan-Tan (N1 full coastal bypass if F6 closed)
                     (27.9390, -12.9260), # Tarfaya
                     (27.1536, -13.2033), # Laayoune
                     (27.1736, -13.3989), # Foum El Oued
@@ -467,9 +498,20 @@ def main():
         },
     ]
 
+    import sys
+    only_days = {int(a) for a in sys.argv[1:] if a.isdigit()}
+    out_path = OUT_DIR / "osm_routes.json"
+    existing = {}
+    if only_days and out_path.exists():
+        existing = {st["day"]: st for st in json.loads(out_path.read_text(encoding="utf-8"))}
+
     out = []
     for sd in stage_defs:
         day = sd["day"]
+        if only_days and day not in only_days and day in existing:
+            out.append(existing[day])
+            print(f"Day {day}: preserved existing ({existing[day]['primary']['total_km']} km)", flush=True)
+            continue
         entry = {"day": day, "name": sd["name"]}
         for kind in ("primary", "backup"):
             if kind not in sd:
@@ -484,6 +526,8 @@ def main():
                     f"brk={r['breakdown']}",
                     flush=True,
                 )
+                if "legs_meta" in r:
+                    print(f"    legs={[(l['total_km'], l['breakdown']) for l in r['legs_meta']]}", flush=True)
                 entry[kind] = r
             except Exception as e:
                 print(f"  ERR Day {day} ({kind}): {e}", flush=True)
@@ -491,7 +535,6 @@ def main():
             time.sleep(0.3)
         out.append(entry)
 
-    out_path = OUT_DIR / "osm_routes.json"
     out_path.write_text(json.dumps(out, indent=2))
     print(f"\nDONE! Wrote {out_path}")
 

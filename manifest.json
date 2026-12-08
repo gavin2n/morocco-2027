@@ -1,0 +1,10 @@
+{
+  "name": "Morocco 2027 Off-Road Expedition & MO4 Piste Atlas",
+  "short_name": "Morocco 2027",
+  "description": "9-day Morocco 2027 off-road expedition routes, GPX 1.1 files, and 30-route offline Chris Scott Morocco Overland OSM Piste Atlas.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#0f172a"
+}

@@ -5,7 +5,7 @@ from osm_routes_max_sand.json, reusing shared helpers from build_expedition_app.
 """
 
 from pathlib import Path
-from build_expedition_app import STAGE_META as BASE_META, build_dashboard_and_gpx
+from build_expedition_app import STAGE_META as BASE_META, build_dashboard_and_gpx, make_nav_pills
 
 BASE_DIR = Path("/home/claude/.gemini/antigravity-cli/scratch/morocco-2027-expedition")
 OSM_MAX_SAND_JSON = BASE_DIR / "osm_routes_max_sand.json"
@@ -138,11 +138,13 @@ STAGE_META_MAX_SAND = {
     5: {
         **BASE_META[4],
         "date": "Sun 24 Jan 2027",
+        "overhead_note": "Foum Zguid air-up & police check (0.5h) + Tata/Assa refuel & western highway staging (0.75h)",
+        "primary_desc": "Cross the flat Lake Iriki dry pan and desert hamada from Erg Chigaga to Foum Zguid (83 km piste, ~2.9h drive), air up tires, and run fast N12 tarmac via Tissint, Tata, Akka, and Foum El Hisn to Assa (360 km) — skipping the Assa–Smara F6 frontier piste in favor of N21/N1 west to Khenifiss dunes.",
         "daylight_hr": 10.7,
         "daylight_window": "08:28–19:08 UTC+1",
-        "fuel_note": "Refuel in Foum Zguid or Tata, then top up normally in Assa (NO 456 km MW6 desert fuel gap in the Max-Sand Variant!).",
+        "fuel_note": "Refuel in Foum Zguid or Tata, then top up normally in Assa (NO 393 km F6 frontier gap in the Max-Sand Variant!).",
         "alerts": [
-            "Zero military piste gamble: Ending at Assa sets up a clean tarmac + coastal dune run west to Tan-Tan & Khenifiss on Day 6, skipping the restrictive Assa–Lebouirat–Smara MW6 sector.",
+            "Zero military piste gamble: Ending at Assa sets up a clean tarmac + coastal dune run west to Tan-Tan & Khenifiss on Day 6, skipping the Assa–Labouriat–Smara F6 sector.",
             "Depart Erg Chigaga by 08:15 sharp (9.5h / 10.7h daylight).",
             "Backup overnight option if delayed on Lake Iriki: Tata or Akka."
         ],
@@ -265,12 +267,7 @@ def main():
         "badge_cls": "bg-orange-500 text-slate-950",
         "header_title": "MOROCCO EXPEDITION — MAX-SAND VARIANT (OUZINA + RAMLIA + MAÏDER + CHIGAGA + IMLILI)",
         "header_sub": "Real OpenStreetMap Trail Geometry + SRTM Elevation &rarr; Tanger Med &rarr; Todra &rarr; Erg Chebbi/Ouzina/Ramlia &rarr; Erg Chigaga/Iriki &rarr; Khenifiss &rarr; Imlili &rarr; Bir Gandouz",
-        "nav_pills_html": (
-            '<div class="flex items-center gap-1.5">'
-            '<a href="./index.html" class="px-2 py-1 rounded text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">&larr; Route Hub</a>'
-            '<a href="./morocco_2027_osm_expedition_master.html" class="px-2 py-1 rounded text-[11px] font-bold bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-700 transition">Baseline v2 &rarr;</a>'
-            '</div>'
-        ),
+        "nav_pills_html": make_nav_pills("maxsand"),
         "gpx_name": "Morocco 2027 Off-Road Expedition — OSM Max-Sand Variant",
         "gpx_desc": "Max-Sand OSM-correlated tracks (Erg Chebbi, Ouzina, Ramlia, Maider, Erg Chigaga, Lake Iriki, Khenifiss, Dune Blanche, Porto Rico & Sebkhet Imlili) with SRTM elevation.",
         "gpx_prefix": "Morocco_2027_Max_Sand",

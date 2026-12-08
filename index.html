@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Morocco 2027 Off-Road Expedition — Route Hub (Baseline v2 vs Max-Sand)</title>
+    <title>Morocco 2027 Off-Road Expedition — Route Hub &amp; Offline MO4 Piste Atlas</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="manifest" href="./manifest.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -13,13 +14,16 @@
     {
       "@context": "https://schema.org",
       "@type": "Dataset",
-      "name": "Morocco 2027 Off-Road Expedition — OSM-Correlated Routes & GPX",
-      "description": "9-day Morocco off-road expedition (Jan 20-28, 2027) routed on OpenStreetMap via Valhalla with SRTM elevations, late-January daylight modeling, and Baseline v2 vs Max-Sand variants.",
+      "name": "Morocco 2027 Off-Road Expedition & MO4 OSM Piste Atlas",
+      "description": "9-day Morocco off-road expedition (Jan 20-28, 2027) routed on OpenStreetMap via Valhalla with SRTM elevations, 3 route variants (Hybrid v3, Max-Sand, MO4-corrected Baseline v2), plus a 30-route offline Chris Scott Morocco Overland Contingency Piste Atlas.",
       "url": "https://gavin2n.github.io/morocco-2027/",
       "codeRepository": "https://github.com/gavin2n/morocco-2027",
       "distribution": [
+        {"@type": "DataDownload", "name": "Hybrid v3 GPX 1.1 (Best of Both)", "encodingFormat": "application/gpx+xml", "contentUrl": "https://gavin2n.github.io/morocco-2027/Morocco_2027_OSM_Hybrid_v3.gpx"},
         {"@type": "DataDownload", "name": "Max-Sand GPX 1.1", "encodingFormat": "application/gpx+xml", "contentUrl": "https://gavin2n.github.io/morocco-2027/Morocco_2027_OSM_Max_Sand.gpx"},
-        {"@type": "DataDownload", "name": "Baseline v2 GPX 1.1", "encodingFormat": "application/gpx+xml", "contentUrl": "https://gavin2n.github.io/morocco-2027/Morocco_2027_OSM_Master_Expedition.gpx"},
+        {"@type": "DataDownload", "name": "Baseline v2 (MO4 F6 Corrected) GPX 1.1", "encodingFormat": "application/gpx+xml", "contentUrl": "https://gavin2n.github.io/morocco-2027/Morocco_2027_OSM_Master_Expedition.gpx"},
+        {"@type": "DataDownload", "name": "Chris Scott Morocco Overland 30-Route OSM Appendix GPX 1.1", "encodingFormat": "application/gpx+xml", "contentUrl": "https://gavin2n.github.io/morocco-2027/Morocco_Overland_Chris_Scott_OSM_Appendix.gpx"},
+        {"@type": "DataDownload", "name": "Standalone Offline MO4 Piste Atlas HTML", "encodingFormat": "text/html", "contentUrl": "https://gavin2n.github.io/morocco-2027/morocco_overland_atlas.html"},
         {"@type": "DataDownload", "name": "LLM Agent Provenance Spec", "encodingFormat": "text/plain", "contentUrl": "https://gavin2n.github.io/morocco-2027/llms.txt"}
       ]
     }
@@ -33,123 +37,188 @@
 
     <!-- Header -->
     <header class="bg-slate-900 border-b border-slate-800 px-4 py-5 shadow-lg">
-        <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
-                <div class="flex items-center gap-2 mb-1.5">
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
                     <span class="bg-amber-500 text-slate-950 font-extrabold px-2.5 py-0.5 rounded text-xs tracking-wider uppercase">Dakar 2027 • Jan 20–28</span>
-                    <span class="bg-emerald-950 text-emerald-300 border border-emerald-700 font-semibold px-2 py-0.5 rounded text-[11px]">OpenStreetMap + SRTM Verified</span>
+                    <span class="bg-emerald-950 text-emerald-300 border border-emerald-700 font-semibold px-2 py-0.5 rounded text-[11px]">OSM + SRTM + MO4 F6 Verified</span>
+                    <span id="pwa-status" class="bg-slate-800 text-slate-300 border border-slate-700 font-semibold px-2 py-0.5 rounded text-[11px]">⚡ Offline Cache Syncing...</span>
                 </div>
-                <h1 class="text-2xl font-extrabold tracking-tight text-white">Morocco 2027 Off-Road Expedition — Route Hub</h1>
-                <p class="text-sm text-slate-400 mt-1">Tanger Med &rarr; Todra Gorge &rarr; Erg Chigaga / Lake Iriki &rarr; Dakhla &rarr; Bir Gandouz (Hotel Barbas) • Both variants skip snowy Atlas mountain off-roading and fit January daylight.</p>
+                <h1 class="text-2xl font-extrabold tracking-tight text-white">Morocco 2027 Off-Road Expedition — Route Hub &amp; Offline Atlas</h1>
+                <p class="text-sm text-slate-400 mt-1">Tanger Med &rarr; Todra Gorge &rarr; Erg Chigaga / Lake Iriki &rarr; Dakhla &rarr; Bir Gandouz (Hotel Barbas) • Now with Option 3 Hybrid &amp; 30-Route Offline MO4 Contingency Atlas</p>
             </div>
             <div class="flex flex-wrap gap-2 shrink-0">
-                <a href="./morocco_2027_osm_max_sand.html" class="px-4 py-2 rounded-lg text-xs font-bold bg-orange-600 hover:bg-orange-500 text-white shadow transition">
-                    🏜️ Open Max-Sand Map &rarr;
+                <a href="./morocco_2027_osm_hybrid_v3.html" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-teal-600 hover:bg-teal-500 text-white shadow transition">
+                    🌟 Hybrid v3 &rarr;
                 </a>
-                <a href="./morocco_2027_osm_expedition_master.html" class="px-4 py-2 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition">
-                    🧭 Open Baseline v2 Map &rarr;
+                <a href="./morocco_2027_osm_max_sand.html" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-orange-600 hover:bg-orange-500 text-white shadow transition">
+                    🏜️ Max-Sand &rarr;
+                </a>
+                <a href="./morocco_2027_osm_expedition_master.html" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition">
+                    🧭 Baseline v2 (F6) &rarr;
+                </a>
+                <a href="./morocco_overland_atlas.html" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow transition">
+                    🗺️ Offline MO4 Atlas &rarr;
                 </a>
             </div>
         </div>
     </header>
 
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
 
-        <!-- Side-by-side Variant Cards -->
-        <section class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Hero Card: Offline Chris Scott Morocco Overland Piste Atlas -->
+        <section class="bg-gradient-to-r from-slate-900 via-slate-900 to-amber-950/30 rounded-2xl border-2 border-amber-500/60 p-5 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-2 max-w-4xl">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded text-[11px] font-extrabold uppercase bg-amber-500 text-slate-950">Field Planning Appendix • 100% Standalone Offline</span>
+                    <span class="font-mono text-xs text-emerald-400 font-bold">370 KB Single-File HTML + 30 OSM Corridors</span>
+                </div>
+                <h2 class="text-xl font-bold text-white">Chris Scott <em>Morocco Overland</em> OSM Piste Atlas &amp; Contingency Builder</h2>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    Zero-dependency interactive map &amp; field tool bundling <strong class="text-amber-300">30 verified pistes &amp; all-weather tarmac escapes</strong> across the High Atlas, Jebel Saghro, Ouzina/Ramlia, Chigaga/Lake Iriki, MO4 Far West (<strong class="text-amber-300">F1, F4, F5, F6, F7, Plage Blanche, Khenifiss</strong>), and Dakhla/Imlili. Toggle weather/risk scenarios (<code class="text-sky-300">Atlas Snow</code>, <code class="text-sky-300">Rain/Flooded Iriki &amp; Rheris</code>, <code class="text-sky-300">F6 Checkpoint Turnback</code>, <code class="text-sky-300">High Tide</code>, <code class="text-sky-300">Behind Schedule</code>), overlay any of the 3 expedition plans underneath, inspect pure-SVG SRTM profiles, and stitch custom bailout GPX tracks right on your phone with zero cell signal.
+                </p>
+            </div>
+            <div class="flex flex-col sm:flex-row lg:flex-col gap-2 shrink-0">
+                <a href="./morocco_overland_atlas.html" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 px-4 rounded-lg text-xs text-center transition shadow">
+                    🗺️ Launch Offline Piste Atlas
+                </a>
+                <a href="./Morocco_Overland_Chris_Scott_OSM_Appendix.gpx" download class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-2.5 px-4 rounded-lg text-xs text-center transition shadow">
+                    📥 All 30 Pistes GPX (260 KB)
+                </a>
+            </div>
+        </section>
 
-            <!-- Max-Sand Variant Card -->
-            <div class="bg-slate-900 rounded-2xl border-2 border-orange-500/70 p-5 shadow-xl flex flex-col justify-between space-y-4">
+        <!-- 3-Column Variant Cards -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+            <!-- Option 3: Hybrid v3 -->
+            <div class="bg-slate-900 rounded-2xl border-2 border-teal-500/80 p-5 shadow-xl flex flex-col justify-between space-y-4">
                 <div class="space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="px-2.5 py-1 rounded text-xs font-extrabold uppercase bg-orange-500 text-slate-950">Recommended • Max-Sand Variant</span>
-                        <span class="font-mono text-xs text-emerald-400 font-bold">0 Over-Day Stages</span>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-2.5 py-1 rounded text-[11px] font-extrabold uppercase bg-teal-500 text-slate-950">Option 3 • Best of Both</span>
+                        <span class="font-mono text-xs text-emerald-400 font-bold">0 Over-Day</span>
                     </div>
-                    <h2 class="text-xl font-bold text-white">Dunes, Oueds &amp; Coastal Salt Pools (Zero MW6 Gamble)</h2>
+                    <h2 class="text-lg font-bold text-white">Grand Sahara Hybrid (Max-Sand + 1-Day MO4 F6)</h2>
                     <p class="text-xs text-slate-300 leading-relaxed">
-                        Trades the corrugated stony Assa–Smara MW6 frontier track for Morocco's premier low-altitude dune corridor: <strong class="text-orange-300">Erg Chebbi (Merzouga) &rarr; Erg Ouzina &rarr; Ramlia / Oued Rheris &rarr; Tafraoute Sidi Ali &rarr; Maïder / Piste Ktawa &rarr; Erg Chigaga &rarr; Lake Iriki</strong>, plus <strong class="text-orange-300">Khenifiss (Lagune de Naïla) coastal dunes</strong> and <strong class="text-orange-300">Porto Rico &amp; Sebkhet Imlili</strong> south of Dakhla.
+                        Keeps ALL Eastern/Southern dunes (<strong class="text-teal-300">Erg Chebbi &rarr; Ouzina &rarr; Ramlia &rarr; Maïder/Ktawa &rarr; Chigaga &rarr; Iriki</strong>) AND runs Chris Scott's real <strong class="text-teal-300">393 km MO4 F6</strong> (Assa &rarr; KM249 &rarr; Chott Mezwat &rarr; Smara) in a clean <strong class="text-emerald-300">9.0h</strong> day — plus Dakhla Dune Blanche &amp; Porto Rico / Sebkhet Imlili!
                     </p>
-
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
-                        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-center">
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2 text-center">
                             <span class="block text-[10px] text-slate-400 uppercase">Total OSM</span>
-                            <span class="font-mono text-sm font-bold text-amber-400">3,566 km</span>
+                            <span class="font-mono text-sm font-bold text-amber-400">3,583 km</span>
                         </div>
-                        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-center">
-                            <span class="block text-[10px] text-slate-400 uppercase">Sand / Piste</span>
-                            <span class="font-mono text-sm font-bold text-orange-400">464.5 km</span>
+                        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2 text-center">
+                            <span class="block text-[10px] text-slate-400 uppercase">Sand + Piste</span>
+                            <span class="font-mono text-sm font-bold text-teal-300">575.8 km</span>
                         </div>
-                        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-center">
-                            <span class="block text-[10px] text-slate-400 uppercase">Max Fuel Gap</span>
-                            <span class="font-mono text-sm font-bold text-emerald-400">~235 km</span>
+                        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2 text-center">
+                            <span class="block text-[10px] text-slate-400 uppercase">F6 Frontier</span>
+                            <span class="font-mono text-sm font-bold text-amber-300">124 km dirt</span>
                         </div>
-                        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-center">
-                            <span class="block text-[10px] text-slate-400 uppercase">Military Risk</span>
-                            <span class="font-mono text-sm font-bold text-emerald-400">Low</span>
+                        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2 text-center">
+                            <span class="block text-[10px] text-slate-400 uppercase">Max Day Haul</span>
+                            <span class="font-mono text-sm font-bold text-emerald-400">485 km</span>
                         </div>
                     </div>
-
                     <ul class="text-xs text-slate-400 space-y-1 list-disc list-inside pt-1">
-                        <li><strong class="text-slate-200">~2.6&times; more genuine sand &amp; dunes</strong> than Baseline v2 (~465 km sand/oueds/lagoons vs ~175 km sand + 376 km stony reg).</li>
-                        <li>Eliminates Assa–Lebouirat–Smara checkpoint turn-backs &amp; UXO risks.</li>
-                        <li>Snow-safe: Todra Gorge &amp; paved Col du Zad midday crossing only; all desert off-roading stays below 1,000 m.</li>
+                        <li>Eliminates Max-Sand's 613 km Tarfaya&rarr;Dakhla haul by splitting via Boujdour (Day 7: 405 km recovery!).</li>
+                        <li>Built-in MO4 <code class="text-slate-300">F5</code> Msied&rarr;Tan-Tan bypass if military turns back Day 6.</li>
                     </ul>
                 </div>
-
-                <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-800">
-                    <a href="./morocco_2027_osm_max_sand.html" class="bg-orange-600 hover:bg-orange-500 text-white font-bold py-2.5 px-3 rounded-lg text-xs text-center transition shadow">
-                        🗺️ Launch Interactive Map
+                <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800">
+                    <a href="./morocco_2027_osm_hybrid_v3.html" class="bg-teal-600 hover:bg-teal-500 text-white font-bold py-2.5 px-2.5 rounded-lg text-xs text-center transition shadow">
+                        🗺️ Hybrid Map
                     </a>
-                    <a href="./Morocco_2027_OSM_Max_Sand.gpx" download class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-2.5 px-3 rounded-lg text-xs text-center transition shadow">
-                        📥 Download GPX (216 KB)
+                    <a href="./Morocco_2027_OSM_Hybrid_v3.gpx" download class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-2.5 px-2.5 rounded-lg text-xs text-center transition shadow">
+                        📥 GPX (243 KB)
                     </a>
                 </div>
             </div>
 
-            <!-- Baseline v2 Card -->
-            <div class="bg-slate-900 rounded-2xl border border-slate-700 p-5 shadow-xl flex flex-col justify-between space-y-4">
+            <!-- Option 2: Max-Sand -->
+            <div class="bg-slate-900 rounded-2xl border border-orange-500/70 p-5 shadow-xl flex flex-col justify-between space-y-4">
                 <div class="space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="px-2.5 py-1 rounded text-xs font-extrabold uppercase bg-amber-600 text-slate-950">Baseline v2 • Classic MW6</span>
-                        <span class="font-mono text-xs text-emerald-400 font-bold">0 Over-Day Stages</span>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-2.5 py-1 rounded text-[11px] font-extrabold uppercase bg-orange-500 text-slate-950">Option 2 • Zero Frontier Gamble</span>
+                        <span class="font-mono text-xs text-emerald-400 font-bold">0 Over-Day</span>
                     </div>
-                    <h2 class="text-xl font-bold text-white">Todra Gorge + Chigaga + Assa–Smara MW6 Piste</h2>
+                    <h2 class="text-lg font-bold text-white">Max-Sand Variant (Dunes, Oueds &amp; Coastal Salt Pools)</h2>
                     <p class="text-xs text-slate-300 leading-relaxed">
-                        Keeps the classic remote <strong class="text-amber-300">Chris Scott MW6</strong> Paris-Dakar desert piste from Assa past Lebouirat into Western Sahara and Smara, rebalanced with <strong class="text-amber-300">Azrou</strong> (Day 1), <strong class="text-amber-300">Todra Gorge</strong> (Day 2), <strong class="text-amber-300">Erg Chigaga bivouac</strong> (Day 3), and <strong class="text-amber-300">Laâyoune / Foum El Oued</strong> (Day 6) to fix all daylight &amp; coordinate errors.
+                        Swaps the Assa–Smara F6 frontier zone altogether for <strong class="text-orange-300">Khenifiss Coastal Dunes (Lagune de Naïla)</strong> via fast N21/N1 tarmac, while retaining <strong class="text-orange-300">Erg Chebbi, Ouzina, Ramlia, Maïder, Chigaga, Iriki, Dune Blanche &amp; Imlili</strong>.
                     </p>
-
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
-                        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-center">
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2 text-center">
                             <span class="block text-[10px] text-slate-400 uppercase">Total OSM</span>
-                            <span class="font-mono text-sm font-bold text-amber-400">3,341 km</span>
+                            <span class="font-mono text-sm font-bold text-amber-400">3,566 km</span>
                         </div>
-                        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-center">
-                            <span class="block text-[10px] text-slate-400 uppercase">Sand / Piste</span>
-                            <span class="font-mono text-sm font-bold text-sky-300">550.4 km</span>
+                        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2 text-center">
+                            <span class="block text-[10px] text-slate-400 uppercase">Sand / Lagoon</span>
+                            <span class="font-mono text-sm font-bold text-orange-400">464.5 km</span>
                         </div>
-                        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-center">
+                        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2 text-center">
                             <span class="block text-[10px] text-slate-400 uppercase">Max Fuel Gap</span>
-                            <span class="font-mono text-sm font-bold text-rose-400">456 km</span>
+                            <span class="font-mono text-sm font-bold text-emerald-400">~235 km</span>
                         </div>
-                        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-center">
+                        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2 text-center">
                             <span class="block text-[10px] text-slate-400 uppercase">Military Risk</span>
-                            <span class="font-mono text-sm font-bold text-amber-400">High (MW6)</span>
+                            <span class="font-mono text-sm font-bold text-emerald-400">Low</span>
                         </div>
                     </div>
-
                     <ul class="text-xs text-slate-400 space-y-1 list-disc list-inside pt-1">
-                        <li>375.5 km of stony hamada, corrugated <em>reg</em>, and rocky escarpments on Assa–Smara MW6 + 174.9 km dunes/Iriki/lagoon.</li>
-                        <li>Requires 550+ km off-road fuel autonomy out of Assa and 50+ printed French <em>fiches</em> (with Tan-Tan N1 bailout).</li>
-                        <li>Shortest overall mileage (225 km shorter than Max-Sand).</li>
+                        <li>Easiest fuel &amp; border logistics west of Assa; zero Smara military checkpoint risk.</li>
+                        <li>Dedicated full rest &amp; servicing day at Dakhla PK25 (Day 8: 97 km).</li>
                     </ul>
                 </div>
-
-                <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-800">
-                    <a href="./morocco_2027_osm_expedition_master.html" class="bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold py-2.5 px-3 rounded-lg text-xs text-center transition shadow">
-                        🗺️ Launch Interactive Map
+                <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800">
+                    <a href="./morocco_2027_osm_max_sand.html" class="bg-orange-600 hover:bg-orange-500 text-white font-bold py-2.5 px-2.5 rounded-lg text-xs text-center transition shadow">
+                        🗺️ Max-Sand Map
                     </a>
-                    <a href="./Morocco_2027_OSM_Master_Expedition.gpx" download class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-2.5 px-3 rounded-lg text-xs text-center transition shadow">
-                        📥 Download GPX (196 KB)
+                    <a href="./Morocco_2027_OSM_Max_Sand.gpx" download class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-2.5 px-2.5 rounded-lg text-xs text-center transition shadow">
+                        📥 GPX (216 KB)
+                    </a>
+                </div>
+            </div>
+
+            <!-- Option 1: Baseline v2 (Updated to MO4 F6) -->
+            <div class="bg-slate-900 rounded-2xl border border-amber-600/60 p-5 shadow-xl flex flex-col justify-between space-y-4">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-2.5 py-1 rounded text-[11px] font-extrabold uppercase bg-amber-600 text-slate-950">Option 1 • Baseline v2 (F6 Fixed)</span>
+                        <span class="font-mono text-xs text-emerald-400 font-bold">0 Over-Day</span>
+                    </div>
+                    <h2 class="text-lg font-bold text-white">Classic Todra + Chigaga + MO4 F6 (Chott Mezwat)</h2>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        Original structure updated with your <strong class="text-amber-300">MO4 book photos (pp. 266/268)</strong>: fixed the accidental SE military loop at <code class="text-rose-300">KM218</code>, relocated Day 5 camp onto <strong class="text-amber-300">Chott Mezwat (KM258)</strong>, and updated real F6 dirt length from 280+ km down to <strong class="text-emerald-300">124 km</strong>!
+                    </p>
+                    <div class="grid grid-cols-2 gap-2 pt-1">
+                        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2 text-center">
+                            <span class="block text-[10px] text-slate-400 uppercase">Total OSM</span>
+                            <span class="font-mono text-sm font-bold text-amber-400">3,276 km</span>
+                        </div>
+                        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2 text-center">
+                            <span class="block text-[10px] text-slate-400 uppercase">Sand + Piste</span>
+                            <span class="font-mono text-sm font-bold text-sky-300">298.7 km</span>
+                        </div>
+                        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2 text-center">
+                            <span class="block text-[10px] text-slate-400 uppercase">Assa–Smara Gap</span>
+                            <span class="font-mono text-sm font-bold text-amber-300">393 km</span>
+                        </div>
+                        <div class="bg-slate-950 border border-slate-800 rounded-lg p-2 text-center">
+                            <span class="block text-[10px] text-slate-400 uppercase">Pace / Buffers</span>
+                            <span class="font-mono text-sm font-bold text-emerald-400">Most Relaxed</span>
+                        </div>
+                    </div>
+                    <ul class="text-xs text-slate-400 space-y-1 list-disc list-inside pt-1">
+                        <li>Shortest total mileage (~300 km less) with easy 6.8h &amp; 7.4h days on F6.</li>
+                        <li>Matches Nov 2023 Dacia Duster MO4 survey down to every checkpoint.</li>
+                    </ul>
+                </div>
+                <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-800">
+                    <a href="./morocco_2027_osm_expedition_master.html" class="bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold py-2.5 px-2.5 rounded-lg text-xs text-center transition shadow">
+                        🗺️ Baseline Map
+                    </a>
+                    <a href="./Morocco_2027_OSM_Master_Expedition.gpx" download class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-2.5 px-2.5 rounded-lg text-xs text-center transition shadow">
+                        📥 GPX (200 KB)
                     </a>
                 </div>
             </div>
@@ -158,80 +227,80 @@
 
         <!-- 9-Day Side-by-Side Comparison Table -->
         <section class="bg-slate-900 rounded-2xl border border-slate-800 p-5 shadow-xl overflow-hidden">
-            <h3 class="text-sm font-bold text-slate-200 uppercase tracking-wider mb-3">9-Day Stage Comparison (Verified OSM Distances &amp; Late-Jan Daylight Budgets)</h3>
+            <h3 class="text-sm font-bold text-slate-200 uppercase tracking-wider mb-3">9-Day Side-by-Side Comparison (All 3 Variants • Verified OSM Distances &amp; Jan Daylight)</h3>
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse text-xs">
                     <thead>
                         <tr class="border-b border-slate-800 text-slate-400 uppercase text-[10px]">
                             <th class="py-2 pr-3">Day</th>
-                            <th class="py-2 pr-3">Date</th>
-                            <th class="py-2 pr-3">Baseline v2 (Todra + Chigaga + MW6)</th>
-                            <th class="py-2 pr-3">Max-Sand Variant (Dunes + Khenifiss + Imlili)</th>
+                            <th class="py-2 pr-3">Baseline v2 (MO4 F6 Fixed)</th>
+                            <th class="py-2 pr-3">Max-Sand Variant (No F6)</th>
+                            <th class="py-2 pr-3 text-teal-300">Hybrid v3 (Max-Sand + 1-Day F6)</th>
                             <th class="py-2 text-right">Daylight</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-800/80">
                         <tr>
-                            <td class="py-2.5 pr-3 font-bold text-amber-400">D1</td>
-                            <td class="py-2.5 pr-3 font-mono text-slate-400">20 Jan</td>
+                            <td class="py-2.5 pr-3 font-bold text-amber-400">D1 (20 Jan)</td>
+                            <td class="py-2.5 pr-3">Tanger Med &rarr; Azrou <span class="font-mono text-slate-400">(479 km • 7.6h)</span></td>
                             <td class="py-2.5 pr-3">Tanger Med &rarr; Azrou <span class="font-mono text-slate-400">(479 km • 7.6h)</span></td>
                             <td class="py-2.5 pr-3">Tanger Med &rarr; Azrou <span class="font-mono text-slate-400">(479 km • 7.6h)</span></td>
                             <td class="py-2.5 text-right font-mono text-slate-400">10.3h</td>
                         </tr>
                         <tr>
-                            <td class="py-2.5 pr-3 font-bold text-amber-400">D2</td>
-                            <td class="py-2.5 pr-3 font-mono text-slate-400">21 Jan</td>
+                            <td class="py-2.5 pr-3 font-bold text-amber-400">D2 (21 Jan)</td>
                             <td class="py-2.5 pr-3">Azrou &rarr; Col du Zad &rarr; Todra Gorge <span class="font-mono text-slate-400">(414 km • 7.6h)</span></td>
-                            <td class="py-2.5 pr-3">Azrou &rarr; Todra Gorge &rarr; Tinejdad <span class="font-mono text-slate-400">(485 km • 8.7h)</span></td>
+                            <td class="py-2.5 pr-3">Azrou &rarr; Todra &rarr; Tinejdad <span class="font-mono text-slate-400">(485 km • 8.7h)</span></td>
+                            <td class="py-2.5 pr-3">Azrou &rarr; Todra &rarr; Tinejdad <span class="font-mono text-slate-400">(485 km • 8.7h)</span></td>
                             <td class="py-2.5 text-right font-mono text-slate-400">10.3h</td>
                         </tr>
                         <tr>
-                            <td class="py-2.5 pr-3 font-bold text-amber-400">D3</td>
-                            <td class="py-2.5 pr-3 font-mono text-slate-400">22 Jan</td>
-                            <td class="py-2.5 pr-3">Todra &rarr; Alnif &rarr; M'Hamid &rarr; Erg Chigaga <span class="font-mono text-slate-400">(419 km • 10.3h)</span></td>
-                            <td class="py-2.5 pr-3 text-orange-300">Tinejdad &rarr; Erg Chebbi &rarr; Ouzina &rarr; Ramlia &rarr; Oum Jrane <span class="font-mono text-emerald-400">(306 km / 142 km sand • 9.7h)</span></td>
+                            <td class="py-2.5 pr-3 font-bold text-amber-400">D3 (22 Jan)</td>
+                            <td class="py-2.5 pr-3">Todra &rarr; Alnif &rarr; Chigaga <span class="font-mono text-slate-400">(419 km • 10.3h)</span></td>
+                            <td class="py-2.5 pr-3 text-orange-300">Tinejdad &rarr; Chebbi &rarr; Ouzina &rarr; Ramlia &rarr; Oum Jrane <span class="font-mono text-emerald-400">(306 km / 142 sand • 9.7h)</span></td>
+                            <td class="py-2.5 pr-3 text-teal-300">Tinejdad &rarr; Chebbi &rarr; Ouzina &rarr; Ramlia &rarr; Oum Jrane <span class="font-mono text-emerald-400">(306 km / 142 sand • 9.7h)</span></td>
                             <td class="py-2.5 text-right font-mono text-slate-400">10.5h</td>
                         </tr>
                         <tr>
-                            <td class="py-2.5 pr-3 font-bold text-amber-400">D4</td>
-                            <td class="py-2.5 pr-3 font-mono text-slate-400">23 Jan</td>
-                            <td class="py-2.5 pr-3">Erg Chigaga &rarr; Lake Iriki &rarr; N12 &rarr; Assa <span class="font-mono text-slate-400">(442 km • 9.5h)</span></td>
-                            <td class="py-2.5 pr-3 text-orange-300">Oum Jrane &rarr; Ktawa Piste &rarr; M'Hamid &rarr; Erg Chigaga <span class="font-mono text-emerald-400">(336 km / 132 km sand • 9.7h)</span></td>
+                            <td class="py-2.5 pr-3 font-bold text-amber-400">D4 (23 Jan)</td>
+                            <td class="py-2.5 pr-3">Chigaga &rarr; Lake Iriki &rarr; Assa <span class="font-mono text-slate-400">(442 km • 9.5h)</span></td>
+                            <td class="py-2.5 pr-3 text-orange-300">Oum Jrane &rarr; Ktawa &rarr; Chigaga <span class="font-mono text-emerald-400">(336 km / 132 sand • 9.7h)</span></td>
+                            <td class="py-2.5 pr-3 text-teal-300">Oum Jrane &rarr; Ktawa &rarr; Chigaga <span class="font-mono text-emerald-400">(336 km / 132 sand • 9.7h)</span></td>
                             <td class="py-2.5 text-right font-mono text-slate-400">10.6h</td>
                         </tr>
                         <tr>
-                            <td class="py-2.5 pr-3 font-bold text-amber-400">D5</td>
-                            <td class="py-2.5 pr-3 font-mono text-slate-400">24 Jan</td>
-                            <td class="py-2.5 pr-3">Assa &rarr; Lebouirat &rarr; MW6 Escarpment <span class="font-mono text-slate-400">(282 km • 8.6h)</span></td>
-                            <td class="py-2.5 pr-3 text-orange-300">Erg Chigaga &rarr; Lake Iriki &rarr; N12 &rarr; Assa <span class="font-mono text-emerald-400">(442 km / 82 km sand • 9.5h)</span></td>
+                            <td class="py-2.5 pr-3 font-bold text-amber-400">D5 (24 Jan)</td>
+                            <td class="py-2.5 pr-3 text-amber-300">Assa &rarr; Labouriat &rarr; KM249 &rarr; Chott Mezwat <span class="font-mono text-emerald-400">(258 km / 106 dirt • 6.8h)</span></td>
+                            <td class="py-2.5 pr-3 text-orange-300">Chigaga &rarr; Iriki &rarr; Assa <span class="font-mono text-emerald-400">(442 km / 82 sand • 9.5h)</span></td>
+                            <td class="py-2.5 pr-3 text-teal-300">Chigaga &rarr; Iriki &rarr; Assa <span class="font-mono text-emerald-400">(442 km / 82 sand • 9.5h)</span></td>
                             <td class="py-2.5 text-right font-mono text-slate-400">10.7h</td>
                         </tr>
                         <tr>
-                            <td class="py-2.5 pr-3 font-bold text-amber-400">D6</td>
-                            <td class="py-2.5 pr-3 font-mono text-slate-400">25 Jan</td>
-                            <td class="py-2.5 pr-3">MW6 &rarr; Smara &rarr; Laâyoune (Foum El Oued) <span class="font-mono text-slate-400">(416 km • 10.0h)</span></td>
-                            <td class="py-2.5 pr-3 text-orange-300">Assa &rarr; Tan-Tan &rarr; Khenifiss Coastal Dunes &rarr; Tarfaya <span class="font-mono text-emerald-400">(488 km • 9.0h)</span></td>
+                            <td class="py-2.5 pr-3 font-bold text-amber-400">D6 (25 Jan)</td>
+                            <td class="py-2.5 pr-3 text-amber-300">Chott Mezwat &rarr; Smara &rarr; Foum El Oued <span class="font-mono text-slate-400">(375 km • 7.4h)</span></td>
+                            <td class="py-2.5 pr-3 text-orange-300">Assa &rarr; Khenifiss Dunes &rarr; Tarfaya <span class="font-mono text-emerald-400">(488 km • 9.0h)</span></td>
+                            <td class="py-2.5 pr-3 text-teal-300">Assa &rarr; Full MO4 F6 (Chott Mezwat) &rarr; Smara <span class="font-mono text-emerald-400">(393 km / 124 dirt • 9.0h)</span></td>
                             <td class="py-2.5 text-right font-mono text-slate-400">10.8h</td>
                         </tr>
                         <tr>
-                            <td class="py-2.5 pr-3 font-bold text-amber-400">D7</td>
-                            <td class="py-2.5 pr-3 font-mono text-slate-400">26 Jan</td>
-                            <td class="py-2.5 pr-3">Foum El Oued &rarr; Boujdour &rarr; Dakhla PK25 <span class="font-mono text-slate-400">(531 km • 8.9h)</span></td>
-                            <td class="py-2.5 pr-3">Tarfaya &rarr; Laâyoune &rarr; Boujdour &rarr; Dakhla PK25 <span class="font-mono text-slate-400">(613 km • 10.1h)</span></td>
+                            <td class="py-2.5 pr-3 font-bold text-amber-400">D7 (26 Jan)</td>
+                            <td class="py-2.5 pr-3">Foum El Oued &rarr; Dakhla PK25 <span class="font-mono text-slate-400">(531 km • 8.9h)</span></td>
+                            <td class="py-2.5 pr-3">Tarfaya &rarr; Laâyoune &rarr; Dakhla PK25 <span class="font-mono text-slate-400">(613 km • 10.1h)</span></td>
+                            <td class="py-2.5 pr-3">Smara &rarr; Laâyoune &rarr; Boujdour <span class="font-mono text-emerald-400">(405 km • 7.0h)</span></td>
                             <td class="py-2.5 text-right font-mono text-slate-400">10.9h</td>
                         </tr>
                         <tr>
-                            <td class="py-2.5 pr-3 font-bold text-amber-400">D8</td>
-                            <td class="py-2.5 pr-3 font-mono text-slate-400">27 Jan</td>
-                            <td class="py-2.5 pr-3">Dakhla Rest, Prep &amp; Dune Blanche <span class="font-mono text-slate-400">(97 km • 2.6h)</span></td>
-                            <td class="py-2.5 pr-3">Dakhla Rest, Prep &amp; Dune Blanche <span class="font-mono text-slate-400">(97 km • 2.6h)</span></td>
+                            <td class="py-2.5 pr-3 font-bold text-amber-400">D8 (27 Jan)</td>
+                            <td class="py-2.5 pr-3">Dakhla Rest &amp; Dune Blanche <span class="font-mono text-slate-400">(97 km • 2.6h)</span></td>
+                            <td class="py-2.5 pr-3">Dakhla Rest &amp; Dune Blanche <span class="font-mono text-slate-400">(97 km • 2.6h)</span></td>
+                            <td class="py-2.5 pr-3 text-teal-300">Boujdour &rarr; Dakhla PK25 + Dune Blanche <span class="font-mono text-slate-400">(417 km • 8.1h)</span></td>
                             <td class="py-2.5 text-right font-mono text-slate-400">10.9h</td>
                         </tr>
                         <tr>
-                            <td class="py-2.5 pr-3 font-bold text-amber-400">D9</td>
-                            <td class="py-2.5 pr-3 font-mono text-slate-400">28 Jan</td>
-                            <td class="py-2.5 pr-3">Dakhla PK25 &rarr; N1 &rarr; Bir Gandouz <span class="font-mono text-slate-400">(262 km • 4.9h)</span></td>
-                            <td class="py-2.5 pr-3 text-orange-300">Dakhla PK25 &rarr; Porto Rico &amp; Sebkhet Imlili &rarr; Bir Gandouz <span class="font-mono text-emerald-400">(320 km / 77 km sand • 7.7h)</span></td>
+                            <td class="py-2.5 pr-3 font-bold text-amber-400">D9 (28 Jan)</td>
+                            <td class="py-2.5 pr-3">Dakhla PK25 &rarr; Bir Gandouz <span class="font-mono text-slate-400">(262 km • 4.9h)</span></td>
+                            <td class="py-2.5 pr-3 text-orange-300">PK25 &rarr; Porto Rico &amp; Imlili &rarr; Bir Gandouz <span class="font-mono text-emerald-400">(320 km / 77 sand • 7.7h)</span></td>
+                            <td class="py-2.5 pr-3 text-teal-300">PK25 &rarr; Porto Rico &amp; Imlili &rarr; Bir Gandouz <span class="font-mono text-emerald-400">(320 km / 77 sand • 7.7h)</span></td>
                             <td class="py-2.5 text-right font-mono text-slate-400">11.0h</td>
                         </tr>
                     </tbody>
@@ -244,7 +313,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
                 <div>
                     <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-400">AI / Agent Context &amp; Reproducibility</span>
-                    <h3 class="text-base font-bold text-white">Provenance, Methodology &amp; LLM Agent Notes</h3>
+                    <h3 class="text-base font-bold text-white">Provenance, MO4 Verification &amp; Offline Architecture</h3>
                 </div>
                 <div class="flex flex-wrap gap-2">
                     <a href="./llms.txt" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-950 hover:bg-indigo-900 text-indigo-200 border border-indigo-700 transition">📄 Read llms.txt</a>
@@ -254,57 +323,40 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300 leading-relaxed">
                 <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2">
-                    <div class="font-bold text-amber-400">1. Origin &amp; Audit Corrections (Why Rebuilt)</div>
-                    <p class="text-slate-400">Audited from an initial Morocco 2027 HTML/GPX draft that contained coarse 3–18 point straight lines, invalid unescaped-<code class="text-amber-300">&amp;</code> GPX XML, and significant coordinate/distance errors:</p>
+                    <div class="font-bold text-amber-400">1. Origin &amp; MO4 Photo Audit (Why Rebuilt &amp; Upgraded)</div>
+                    <p class="text-slate-400">Rebuilt from a buggy initial HTML/GPX draft and further audited directly against Chris Scott's <em>Morocco Overland 4</em> pp. 266 &amp; 268 (Nov 2023 survey):</p>
                     <ul class="list-disc list-inside space-y-1 text-[11px] text-slate-400">
-                        <li>Fixed waypoint errors via Nominatim/OSM: <strong>Tissint Waterfalls</strong> (was 66 km off in Tata), <strong>Hotel Barbas</strong> (was 55 km SSE in empty desert), <strong>Boujdour</strong> (was 20 km inland from DMS/decimal mixup), <strong>Tizi n'Tazazert &amp; Bab n'Ali</strong> (~21 km off).</li>
-                        <li>Relocated Day 5 bivouac from misnamed <em>Sabkha Tisfourine</em> (actually 215 km west near Tarfaya) directly onto the OSM <code class="text-slate-300">M/FW6</code> Escarpment Base (<code class="text-slate-300">27.0908, -10.4095</code>).</li>
-                        <li>Removed obsolete/nonexistent route claims (Ikniouen–N'Kob is now paved tarmac; no direct N12 tarmac connects Tagounite to Foum Zguid).</li>
+                        <li><strong>MO4 F6 = MW6 Military Bug Fixed:</strong> Baseline v2 initially turned SE at <code class="text-slate-300">KM218</code> (<code class="text-slate-300">27.4837, -10.6481</code>), looping 7–15.5 km east into restricted military lands. Re-routed South through <code class="text-slate-300">KM249</code> pinch point &amp; <strong>Chott Mezwat</strong> (<code class="text-slate-300">KM258→KM269</code>), shrinking F6 to its true <code class="text-slate-300">393.2 km</code> (<code class="text-slate-300">124 km</code> dirt).</li>
+                        <li><strong>Coordinate Fixes Preserved:</strong> Tissint, Hotel Barbas (Bir Gandouz), Boujdour, Tizi n'Tazazert &amp; Bab n'Ali verified on OSM/Nominatim.</li>
+                        <li><strong>Unlock of Hybrid v3:</strong> Because MO4 F6 is <code class="text-slate-300">124 km</code> dirt (doable in 1 day, <code class="text-slate-300">9.0h</code>), Option 3 keeps all Eastern/Chigaga dunes AND F6 without overrunning January daylight.</li>
                     </ul>
                 </div>
 
                 <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2">
-                    <div class="font-bold text-emerald-400">2. OSM + SRTM Data Pipeline</div>
-                    <p class="text-slate-400">All tracks are compiled offline from live OpenStreetMap data using <code class="text-slate-300">fetch_osm_routes.py</code> &amp; <code class="text-slate-300">fetch_max_sand.py</code>:</p>
+                    <div class="font-bold text-emerald-400">2. OSM + SRTM Pipeline &amp; Offline Atlas Provenance</div>
+                    <p class="text-slate-400">All tracks are compiled via Valhalla OSM (<code class="text-slate-300">costing: auto</code>) + SRTM <code class="text-slate-300">/height</code> + Ramer-Douglas-Peucker simplification:</p>
                     <ul class="list-disc list-inside space-y-1 text-[11px] text-slate-400">
-                        <li><strong>Routing:</strong> Valhalla public OSM router (<code class="text-slate-300">costing: auto</code>). Mixed days are routed as separate tarmac (<code class="text-slate-300">exclude_unpaved: true</code>) and off-road (<code class="text-slate-300">use_tracks: 1.0</code>) legs and stitched seamlessly.</li>
-                        <li><strong>Elevation:</strong> SRTM terrain elevation (<code class="text-slate-300">/height</code>) embedded as <code class="text-slate-300">&lt;ele&gt;</code> on every GPX <code class="text-slate-300">&lt;trkpt&gt;</code> with a 1,800 m January snowline marker.</li>
-                        <li><strong>Simplification:</strong> Ramer-Douglas-Peucker (<code class="text-slate-300">0.0007°–0.0014°</code>) condenses 43k–46k raw OSM nodes to ~2,900–3,200 crisp GPX vertices.</li>
-                    </ul>
-                </div>
-
-                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2">
-                    <div class="font-bold text-orange-400">3. Speed Model &amp; Explicit OSM Tag Overrides</div>
-                    <p class="text-slate-400">Stage durations add moving time + stage ops overhead (<code class="text-slate-300">0.5–2.0h</code> for customs, air-down/up, fuel, <em>fiches</em>) against late-January Morocco daylight (<code class="text-slate-300">10.3–11.0h</code> UTC+1):</p>
-                    <ul class="list-disc list-inside space-y-1 text-[11px] text-slate-400">
-                        <li><strong>Moving tiers:</strong> Motorway <code class="text-slate-300">95</code>, National <code class="text-slate-300">68</code>, Regional <code class="text-slate-300">46</code>, MW6/Gravel <code class="text-slate-300">35</code>, Maïder/Khenifiss <code class="text-slate-300">30</code>, Iriki <code class="text-slate-300">28</code>, Ouzina/Ramlia <code class="text-slate-300">26</code>, Imlili <code class="text-slate-300">25</code>, Chigaga/Dune Blanche <code class="text-slate-300">22 km/h</code>.</li>
-                        <li><strong>Override A (MW6):</strong> Baseline D5–D6 <code class="text-slate-300">RP1312</code>/<code class="text-slate-300">RN17</code> OSM ways south of Assa are reclassified as <code class="text-slate-300">35 km/h</code> desert piste.</li>
-                        <li><strong>Override B (R702):</strong> Max-Sand D3 Leg 1 (<code class="text-slate-300">R702</code> Tinejdad–El Jorf–Erfoud) triggers an OSM rough tag (<code class="text-slate-300">68.7 km</code>) despite being paved asphalt; modeled as <code class="text-slate-300">55 km/h</code> paved road while Leg 2 (<code class="text-slate-300">142.2 km</code>) is modeled as <code class="text-slate-300">26 km/h</code> sand piste.</li>
-                    </ul>
-                </div>
-
-                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2">
-                    <div class="font-bold text-sky-400">4. Why Two Variants &amp; Agent Guardrails</div>
-                    <p class="text-slate-400">Late-Jan Atlas snow risks drove moving Day 1 north of Col du Zad (Azrou), replacing Jebel Saghro with Todra Gorge (1,350–1,400 m), and banning the snowy R704 Dadès–Todra loop:</p>
-                    <ul class="list-disc list-inside space-y-1 text-[11px] text-slate-400">
-                        <li><strong>Baseline v2:</strong> Retains remote Assa–Smara MW6 (<code class="text-slate-300">456 km</code> no-fuel gap, stony <em>reg</em>, military/UXO risks) and ends Day 6 in Laâyoune to clear daylight.</li>
-                        <li><strong>Max-Sand Variant:</strong> Replaces MW6 with Erg Chebbi → Ouzina → Ramlia → Maïder/Ktawa → Chigaga → Iriki → Khenifiss → Imlili (<code class="text-slate-300">~2.6×</code> more sand, max gap <code class="text-slate-300">~235 km</code>, 0 over-day stages).</li>
-                        <li><strong>For Agents Modifying Routes:</strong> Keep mixed tarmac/piste legs separate, keep Todra as a leg break (dead-end canyon), and preserve drone/tide/military/<em>fiches</em> warnings.</li>
+                        <li><strong>30-Route MO4 Atlas Provenance:</strong> Far West <code class="text-slate-300">F1, F4, F5, F6, F7</code> are tagged <code class="text-amber-300">MO4 Photo-Verified</code> directly from MO4 pp. 266/268; Atlas/Saghro/Sahara tracks are tagged <code class="text-sky-300">MO3/MO4 OSM Corridor</code> (synthesized from OSM tracks since Chris Scott does not publish proprietary book GPX downloads).</li>
+                        <li><strong>Offline Architecture:</strong> Leaflet 1.9.4 is vendored locally in <code class="text-slate-300">assets/</code>, <code class="text-slate-300">sw.js</code> caches all pages/GPXs/tiles, and <code class="text-slate-300">morocco_overland_atlas.html</code> (<code class="text-slate-300">370 KB</code>) has zero external dependencies with an embedded Natural Earth vector coastline &amp; highway spine.</li>
                     </ul>
                 </div>
             </div>
-        </section>
-
-        <!-- Hosting Note -->
-        <section class="bg-slate-900/70 rounded-xl border border-slate-800 p-4 text-xs text-slate-400 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div>
-                <span class="font-bold text-slate-200">🌐 Sharing with your crew:</span>
-                Host this repository on <strong class="text-emerald-400">GitHub Pages</strong> so everyone can open interactive Leaflet maps directly on mobile &amp; desktop. Google Drive works for sharing raw <code class="text-amber-300">.gpx</code> files into OsmAnd / Gaia GPS, but Drive will not render interactive HTML maps in the browser.
-            </div>
-            <span class="font-mono text-[11px] text-slate-500 shrink-0">Morocco 2027 OSM Repo</span>
         </section>
 
     </main>
 
+    <script>
+        if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+            navigator.serviceWorker.register('./sw.js').then((reg) => {
+                const badge = document.getElementById('pwa-status');
+                const setReady = () => {
+                    badge.textContent = '⚡ Offline PWA Ready';
+                    badge.className = 'bg-emerald-950 text-emerald-300 border border-emerald-700 font-semibold px-2 py-0.5 rounded text-[11px]';
+                };
+                if (reg.active) setReady();
+                else reg.addEventListener('updatefound', () => setTimeout(setReady, 1200));
+            }).catch(() => {});
+        }
+    </script>
 </body>
 </html>

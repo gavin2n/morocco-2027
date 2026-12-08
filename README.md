@@ -1,46 +1,34 @@
-# Morocco 2027 Off-Road Expedition — OSM-Correlated Topo Maps & GPX
+# Morocco 2027 Off-Road Expedition — OSM Topo Maps, GPX & Offline MO4 Atlas
 
-Interactive Leaflet topographic maps, SRTM elevation profiles, realistic 4x4 stage timing models, and XML-validated GPX 1.1 tracks for **Jan 20–28, 2027** (Tanger Med → Bir Gandouz / Hotel Barbas).
+Interactive topographic maps, SRTM elevation profiles, realistic late-January daylight models, XML-validated GPX 1.1 tracks, and an offline Chris Scott *Morocco Overland* Contingency Piste Atlas for **Jan 20–28, 2027** (Tanger Med → Bir Gandouz / Hotel Barbas).
 
-## Route Variants Included
+## Live Hub & Routes Included
 
-1. **Route Hub:** `index.html` — side-by-side comparison, launch links, direct GPX downloads, and [LLM/Agent Provenance](https://gavin2n.github.io/morocco-2027/#llm-provenance).
-2. **Agent / LLM Context:** `llms.txt` — machine-readable breakdown of audit fixes, Valhalla/SRTM pipeline, speed tiers, and explicit OSM tag overrides (`MW6` & `R702`).
-3. **Max-Sand Variant (Recommended):** `morocco_2027_osm_max_sand.html` + `Morocco_2027_OSM_Max_Sand.gpx`
-   - **3,565.9 km** total | **464.5 km** genuine desert sand/dunes/lagoons (Erg Chebbi, Erg Ouzina, Ramlia / Oued Rheris, Maïder / Piste Ktawa, Erg Chigaga, Lake Iriki, Khenifiss Coastal Dunes, Dune Blanche, Porto Rico & Sebkhet Imlili).
-   - Skips snowy mountain off-roading and skips the high-risk Assa–Smara MW6 military checkpoint corridor.
-4. **Baseline v2 (Classic MW6):** `morocco_2027_osm_expedition_master.html` + `Morocco_2027_OSM_Master_Expedition.gpx`
-   - **3,341.4 km** total | **550.4 km** unpaved (174.9 km dunes/Iriki/lagoon + 375.5 km Assa–Smara MW6 desert hamada).
+- **Route Hub & Provenance:** [https://gavin2n.github.io/morocco-2027/](https://gavin2n.github.io/morocco-2027/) (`index.html`)
+- **Offline MO4 Piste Atlas (`morocco_overland_atlas.html` + `Morocco_Overland_Chris_Scott_OSM_Appendix.gpx`):**
+  - 100% standalone single-file HTML (`370 KB`, zero external CDN dependencies) with embedded Leaflet 1.9.4, vector coastline/highway basemap, **30 OSM-correlated *Morocco Overland* pistes & tarmac escapes**, 6 weather/contingency simulators (Snow / Flood / Military / Tide / Behind Clock), 3-variant overlays, and an offline custom Detour GPX stitcher.
+- **Option 3 — Grand Sahara Hybrid (`morocco_2027_osm_hybrid_v3.html` + `Morocco_2027_OSM_Hybrid_v3.gpx`):**
+  - **3,583.1 km** total | **575.8 km** sand + MO4 F6 dirt/chott (Erg Chebbi, Ouzina, Ramlia, Maïder/Ktawa, Erg Chigaga, Lake Iriki, **1-day MO4 F6 Assa–Chott Mezwat–Smara**, Dune Blanche, Porto Rico & Sebkhet Imlili).
+- **Option 2 — Max-Sand Variant (`morocco_2027_osm_max_sand.html` + `Morocco_2027_OSM_Max_Sand.gpx`):**
+  - **3,565.9 km** total | **464.5 km** genuine desert sand/dunes/lagoons (swaps F6 frontier corridor for Khenifiss Coastal Dunes; ~235 km max fuel gap, low checkpoint risk).
+- **Option 1 — Baseline v2 (`morocco_2027_osm_expedition_master.html` + `Morocco_2027_OSM_Master_Expedition.gpx`):**
+  - **3,276.1 km** total | **298.7 km** unpaved — updated directly from *Morocco Overland 4* pp. 266 & 268 to fix the `KM218` SE military-zone routing error and stage on **Chott Mezwat (KM258)**.
+- **Agent / LLM Context:** `llms.txt` — machine-readable provenance, pipeline details, MO4 photo verification notes, and guardrails.
 
----
+## Offline Field Usage (PWA & Air-Gapped HTML)
 
-## Publish Live in 60 Seconds via GitHub Pages (Recommended)
+1. Open the hub or maps once on phone/tablet before departure — `sw.js` precaches all HTML apps, GPX files, vendored Leaflet assets, and viewed map tiles.
+2. For guaranteed air-gapped access in the Sahara (works even opened directly from phone Files app / iOS Safari without internet), click **`💾 Save Offline HTML`** inside `morocco_overland_atlas.html`.
 
-> **Why GitHub Pages instead of Google Drive?**  
-> Google Drive works great for sharing raw `.gpx` files to import into OsmAnd or Gaia GPS, **but Drive refuses to execute HTML/JavaScript**, so opening an HTML map in Drive only shows source code or a blank preview. **GitHub Pages** serves `index.html` and both interactive Leaflet maps live on phones and laptops for free.
-
-```bash
-# 1. Create a new empty repository on GitHub (e.g., morocco-2027-expedition)
-# 2. Push this local Git repo:
-git remote add origin https://github.com/<YOUR_USERNAME>/morocco-2027-expedition.git
-git push -u origin main
-
-# 3. In GitHub: Settings -> Pages -> Deploy from a branch -> main / (root) -> Save
-# Live URL: https://<YOUR_USERNAME>.github.io/morocco-2027-expedition/
-```
-
-## Local Browser Preview
+## Regenerating Data & Builds
 
 ```bash
-python3 -m http.server 8080
-# Open http://localhost:8080/index.html
-```
-
-## Regenerating OSM Data & Maps
-
-```bash
-python3 fetch_osm_routes.py     # Fetch Baseline v2 tracks via Valhalla + SRTM
-python3 fetch_max_sand.py       # Fetch Max-Sand tracks via Valhalla + SRTM
+python3 fetch_osm_routes.py     # Fetch Baseline v2 (MO4 F6) via Valhalla + SRTM
+python3 fetch_max_sand.py       # Fetch Max-Sand via Valhalla + SRTM
+python3 fetch_hybrid_v3.py      # Fetch Hybrid v3 via Valhalla + SRTM
+python3 fetch_mo_atlas.py       # Fetch 30 MO4 Atlas pistes + Natural Earth outlines
 python3 build_expedition_app.py # Build Baseline v2 HTML + GPX
 python3 build_max_sand_app.py   # Build Max-Sand HTML + GPX
+python3 build_hybrid_v3_app.py  # Build Hybrid v3 HTML + GPX
+python3 build_mo_atlas.py       # Build standalone Offline Atlas HTML + Appendix GPX
 ```

@@ -6,64 +6,36 @@
 
 ## 1. Canonical Files
 - Route Hub & Provenance Overview: `index.html`
-- Max-Sand Variant Map (Recommended): `morocco_2027_osm_max_sand.html`
-- Max-Sand GPX 1.1 Tracklog: `Morocco_2027_OSM_Max_Sand.gpx` (`3,565.9 km` total, `464.5 km` dunes/oueds/lagoons, `53` wpts, `16` tracks, `3,205` `<trkpt>` w/ `<ele>`)
-- Baseline v2 Map (Classic MW6): `morocco_2027_osm_expedition_master.html`
-- Baseline v2 GPX 1.1 Tracklog: `Morocco_2027_OSM_Master_Expedition.gpx` (`3,341.4 km` total, `550.4 km` unpaved, `49` wpts, `15` tracks, `2,903` `<trkpt>` w/ `<ele>`)
-- Cached OSM Geometries & Elevations: `osm_routes.json`, `osm_routes_max_sand.json`
-- Reproducible Pipeline Scripts: `fetch_osm_routes.py`, `fetch_max_sand.py`, `build_expedition_app.py`, `build_max_sand_app.py`
+- Option 3 — Grand Sahara Hybrid (Best of Both): `morocco_2027_osm_hybrid_v3.html` + `Morocco_2027_OSM_Hybrid_v3.gpx` (`3,583.1 km` total, `575.8 km` sand/piste/F6, `57` wpts, `18` tracks, `3,608` `<trkpt>` w/ `<ele>`)
+- Option 2 — Max-Sand Variant (Zero F6 Frontier Gamble): `morocco_2027_osm_max_sand.html` + `Morocco_2027_OSM_Max_Sand.gpx` (`3,565.9 km` total, `464.5 km` dunes/oueds/lagoons, `53` wpts, `16` tracks, `3,205` `<trkpt>` w/ `<ele>`)
+- Option 1 — Baseline v2 (MO4 F6 Corrected): `morocco_2027_osm_expedition_master.html` + `Morocco_2027_OSM_Master_Expedition.gpx` (`3,276.1 km` total, `298.7 km` unpaved, `54` wpts, `15` tracks, `2,958` `<trkpt>` w/ `<ele>`)
+- Offline Appendix — Chris Scott *Morocco Overland* OSM Piste Atlas: `morocco_overland_atlas.html` (`370 KB`, 100% standalone single-file HTML, zero external CDN tags) + `Morocco_Overland_Chris_Scott_OSM_Appendix.gpx` (`260 KB`, `30` routes across 6 zones + `32` hub `<wpt>`)
+- Offline PWA Assets: `manifest.json`, `sw.js`, `assets/leaflet.css`, `assets/leaflet.js`
+- Cached OSM JSONs: `osm_routes.json`, `osm_routes_max_sand.json`, `osm_routes_hybrid_v3.json`, `mo_atlas_data.json`
+- Reproducible Pipeline Scripts: `fetch_osm_routes.py`, `fetch_max_sand.py`, `fetch_hybrid_v3.py`, `fetch_mo_atlas.py`, `build_expedition_app.py`, `build_max_sand_app.py`, `build_hybrid_v3_app.py`, `build_mo_atlas.py`
 
-## 2. Origin & Audit History (Why This Exists)
-This site was created by auditing and rebuilding an initial single-file HTML/GPX expedition draft that had severe geometry, coordinate, timing, and XML bugs:
-1. Coarse straight-line polylines (3–18 points/stage) with no real OpenStreetMap correlation, hiding 80–151 km of actual road/piste distance per stage.
-2. Day 6 (`MW6 -> Smara -> Boujdour`, `581 km` incl. `175 km` piste) exceeded late-January Moroccan daylight (`10.8 h`), estimating `8.0 h` when realistic loaded 4x4 + ops time was `~12.7 h`.
-3. Major waypoint errors fixed via Nominatim/OSM/geographic cross-checks:
-   - `Tissint Waterfalls`: was `29.7012, -7.9754` (66 km west in Tata) -> fixed to `29.9032, -7.3179`.
-   - `Hotel Barbas (Bir Gandouz)`: was `21.6508, -16.4526` (55 km SSE in empty desert) -> fixed to `22.0547, -16.7474`.
-   - `Boujdour`: was `26.1260, -14.2840` (20 km inland from DMS/decimal `14°28'` mixup) -> fixed to `26.1333, -14.4833`.
-   - `Tizi n'Tazazert` & `Bab n'Ali`: were ~21 km off; `Tunnel du Legionnaire`: was ~11 km off.
-   - Day 5 bivouac was misnamed `Sabkha Tisfourine` (actual Sebkha Tisfourine is 215 km west near Tarfaya at `27.77, -12.88`) and placed on a dead-end spur; relocated onto the OSM `Assa to Smara (M/FW6)` Escarpment Base (`27.0908, -10.4095`).
-4. Broken assumptions: `Tizi n'Tazazert` (Ikniouen–N'Kob) is now paved tarmac (no longer rugged 4x4 piste); Day 3's cited `"N12 northern bypass"` from Tagounite to Foum Zguid does not exist (actual paved bypass is `N9 -> R108 -> R111` via Agdz & Tazenakht, `226 km`).
-5. Invalid GPX XML: unescaped `&` characters broke OsmAnd/Gaia/Garmin imports and `<trkpt>` lacked `<ele>`.
+## 2. Origin, Audit History & MO4 Book-Photo Verification (v2 -> v3)
+1. **Initial Draft Audit (v1 -> v2):** Replaced coarse 3–18 point straight lines and broken unescaped-`&` GPX XML; fixed coordinate errors on Tissint, Hotel Barbas, Boujdour, Tizi n'Tazazert, Bab n'Ali, and Tunnel du Legionnaire; moved Day 1 north of Col du Zad (Azrou) to dodge January Atlas snow; ensured every day stays inside late-Jan daylight (`10.3–11.0 h`).
+2. **MO4 F6 Book-Photo Audit (v2 -> v3):** User supplied photos of Chris Scott's *Morocco Overland 4* pp. 266 & 268 (`F6: Assa – Labouriat – Smara`, surveyed Nov 2023 in a Dacia Duster):
+   - Confirmed **`MW6` = `F6`** (prefix changed in Edition 4).
+   - Caught a critical Valhalla routing error in earlier Baseline v2: at `KM218` (`27.4837, -10.6481`, F7 Crossroads), MO4 warns *"Continue S. Going SE here leads into military lands and probable bother."* Earlier Baseline v2 had turned SE (`27.1796, -10.3858 -> 27.0908, -10.4095`), looping 7.0–15.5 km east into military ground and inflating Assa->Smara to `450+ km`.
+   - Re-routed Baseline v2 Days 5–6 (and Hybrid v3 Day 6) directly through the real MO4 F6 waypoints: `KM0` Assa Petrom (`28.6174, -9.4506`) -> `KM39` SW turnoff (avoiding Zag turnback) -> `KM121` Labouriat -> `KM152` leave asphalt (`27.8760, -10.2504`) -> `KM171` Dakar mounds -> `KM194` Oued Afra -> `KM218` S (**not SE**) -> `KM240` Oued Kara -> `KM249` pinch point (`27.2768, -10.7263`) -> `KM258->KM269` **Chott Mezwat** (keep S & W away from E berm) -> `KM273` rejoin N14 (`27.1750, -10.9067`) -> `KM368` Jct -> `KM390` Smara (`26.7443, -11.6875`).
+   - Verified length: `393.2 km` (`152.2 km` paved + `123.8 km` dirt + `117.2 km` N14 tarmac), matching MO4's published `390 km [121 km dirt]` and fitting easily inside a single day (`9.0h / 10.8h` total).
+3. **Why Hybrid v3 Exists:** Because MO4 F6 is only `124 km` dirt and fits in 1 day, Option 3 keeps ALL Eastern/Chigaga sand stages from Max-Sand (Days 1–5 & 9), runs full F6 Assa->Smara on Day 6, splits recovery cleanly at Boujdour on Day 7 (`405 km`), and runs Boujdour -> Dakhla PK25 + Dune Blanche & Dakhla Town servicing on Day 8 (`417 km`).
 
-## 3. Data Generation Pipeline
-1. **OSM Routing (`fetch_osm_routes.py`, `fetch_max_sand.py`):**
-   - Queries Valhalla (`https://valhalla1.openstreetmap.de/route`, `costing="auto"`).
-   - Mixed tarmac + desert stages are split into separate `tarmac` (`offroad=False`, `exclude_unpaved=True`, `use_tracks=0.05`) and `offroad` (`offroad=True`, `exclude_unpaved=False`, `use_tracks=1.0`, `radius=3000`, `search_cutoff=35000`) legs and stitched via `stitch_legs()` so Valhalla neither shortcuts tarmac onto rough tracks nor avoids desert tracks.
-2. **Elevation (`Valhalla /height`):**
-   - SRTM elevation (meters) fetched for all simplified coordinates and embedded as `<ele>` inside every GPX `<trkpt>` and rendered in each map's canvas elevation profile with an `1,800 m` January snowline reference.
-3. **Simplification:**
-   - Iterative Ramer-Douglas-Peucker (`epsilon = 0.0007°–0.0014°`, auto-widened if >360 pts) shrinks 43k–46k raw OSM nodes down to ~2,900–3,200 crisp GPX vertices for fast mobile Leaflet rendering and offline GPS import.
+## 3. Data Generation & Offline Appendix Provenance
+- **Valhalla Routing + SRTM:** Mixed tarmac/piste stages split via `legs` + `stitch_legs()` (`<= 10` waypoints per Valhalla `/route` call, `costing="auto"`), enriched with SRTM `/height` on all `<trkpt>`, and simplified with RDP (`0.0007°–0.0014°`).
+- **30-Route MO4 Piste Atlas (`morocco_overland_atlas.html`):**
+  - Strictly distinguishes **`MO4 Photo-Verified`** (`F1, F4, F5, F6, F7` extracted from pp. 266/268) vs **`MO3/MO4 OSM Corridor`** (regional High Atlas, Jebel Saghro, Ouzina/Ramlia, Chigaga/Iriki, Plage Blanche, Khenifiss, and Atlantic N1 spines reconstructed from OpenStreetMap — Chris Scott does not distribute standalone MO4 GPX track files).
+  - Self-contained (`370 KB`): inlines vendored `assets/leaflet.css` & `assets/leaflet.js`, pure CSS, Natural Earth `MAR`/`ESH` vector coastline polygons, paved tarmac spines, 32 key hubs, 3-variant overlays, pure-SVG SRTM profiles, weather contingency simulator (Snow / Flood / F6 Military / Tide / Time), 6 playbooks, and a client-side Detour GPX builder.
+- **PWA Offline Layer (`sw.js`, `manifest.json`):** Precaches all 4 HTML maps, all 4 GPX master files, local Leaflet assets, and dynamically caches viewed map tiles for offline field use.
 
-## 4. Route Rationale & Variant Trade-offs
-- **Winter Daylight & Snow Constraints (Late Jan, UTC+1):** Daylight is `10.3–11.0 h` (~08:25–18:45 north to ~08:32–19:30 south). Passes >1,800 m risk January snow/black ice.
-- **Snow Mitigation:** Day 1 stops north of Col du Zad (`2,178 m`) in **Azrou** so the plowed `N13` pass is crossed in midday sun on Day 2. Snowy Jebel Saghro (`2,283 m`) and Anti-Atlas mountain tracks are skipped in favor of snow-safe **Todra Gorge** (`1,350–1,400 m`) and low-elevation southern roads. Hard ban on the `R704` Dadès<->Todra mountain loop (`~2,900 m`) in January.
-- **Baseline v2 (`3,341.4 km`, `550.4 km` unpaved):**
-  - Keeps **Assa–Smara MW6** (`456 km` unrefueled gap Assa->Smara; mostly stony *reg*/hamada; carries military checkpoint turn-back & off-piste UXO risks).
-  - Shifts Day 6 overnight from Boujdour to **Laâyoune / Foum El Oued** (`416.1 km`, `10.0 h / 10.8 h`), eliminating the `12.7 h` over-day blowout while still reaching **Dakhla PK25** on Tue 26 Jan.
-- **Max-Sand Variant (`3,565.9 km`, `464.5 km` dunes/oueds/lagoons — Recommended):**
-  - Trades stony MW6 for ~2.6x more genuine sand/dune driving at <1,000 m elevation: **Erg Chebbi -> Taouz -> Erg Ouzina -> Ramlia (Oued Rheris) -> Tafraoute Sidi Ali -> Oum Jrane -> Piste Ktawa -> Erg Chigaga -> Lake Iriki -> Khenifiss (Lagune de Naïla) coastal dunes -> Dune Blanche -> Porto Rico & Sebkhet Imlili**.
-  - Stages Day 2 PM east in **Tinejdad** (no morning backtracking after Todra) and Day 6 in **Tarfaya** so all 9 days remain inside January daylight (`<= 10.1 h / 10.9 h`), capping the max fuel gap at `~235 km` (Taouz->Tagounite) with low military friction.
+## 4. Speed Model & Explicit OSM Overrides
+- Tiers: Motorway `95`, National `68`, Regional/Mountain `46` (`55` on `R702`/`N17`; `58` on paved `R103` north of KM152), MO4 `F6` dirt `35`, Maïder/Ktawa/Khenifiss `30`, Iriki `28`, Ouzina/Ramlia `26`, Imlili `25`, Chigaga/Dune Blanche `22 km/h`, plus stage ops overhead (`0.5–2.0 h`).
+- Override A (`R702` Max-Sand/Hybrid D3 Leg 1): Modeled as `55 km/h` paved road despite OSM flagging ~69 km rough.
+- Override B (`MO4 F6` dirt leg in Baseline D5–D6 & Hybrid D6): Graded `RN17`/`RP1201`/`M/FW6` desert dirt + Chott Mezwat modeled as `35` / `30 km/h` (`piste_all`) while KM0–KM152 (`R103`) is modeled as `58 km/h` paved (`paved_all`).
 
-## 5. Speed Model & Explicit OSM Surface-Tag Overrides
-Moving speeds for loaded expedition 4x4s (adjustable via `0.9x` Heavy Convoy / `1.0x` Standard / `1.15x` Solo UI selector):
-- Motorway (`A5`/`A2`): `95 km/h`
-- National Highway (`N1`/`N9`/`N10`/`N12`/`N13`/`N14`): `68 km/h`
-- Regional / Mountain Paved: `46 km/h` (or `55 km/h` on flat desert `R702`/`N17`)
-- Desert Gravel / MW6 Hamada: `35 km/h`
-- Maïder / Piste Ktawa / Khenifiss Coastal Dunes: `30 km/h`
-- Lake Iriki Dry Pan + Approaches: `28 km/h`
-- Erg Ouzina / Ramlia / Oued Rheris Sand: `26 km/h`
-- Porto Rico / Sebkhet Imlili Sand Tracks: `25 km/h`
-- Erg Chigaga & Dakhla Dune Blanche: `22 km/h`
-- Plus stage-specific ops overhead (`0.5–2.0 h`: Tanger Med TVIP customs/X-ray, air-down/up, fuel, military *fiches* checkpoints).
-
-**Explicit OSM Tag Overrides:**
-1. **Baseline v2 Days 5–6 (Assa–Smara MW6):** OSM tags `RP1312`/`RP1201`/`RN17` south of Assa (`95 km` Day 5, `174.5 km` Day 6) as regional/national highways; physically they are rough desert pistes/graded tracks and are reclassified into the `35 km/h` piste bucket (`extra_piste_km`).
-2. **Max-Sand Day 3 Leg 1 (`R702` Tinejdad -> El Jorf -> Erfoud):** Valhalla `allow_unpaved=True` marks `68.7 km` of `RR702` as `rough=True`, though `R702` is confirmed fully paved asphalt (*goudron*); Leg 1 (`163.6 km`) is modeled as paved regional/national road (`55`/`68 km/h`) while all `142.1 km` of Leg 2 (`Taouz -> Oum Jrane`) is modeled as `26 km/h` sand piste.
-
-## 6. Guardrails for Downstream Agents Modifying This Repo
-- Do NOT route mixed tarmac + piste days in one Valhalla `auto` call — use `legs` + `stitch_legs()`.
-- Do NOT mark dead-end canyons (like Todra Gorge when continuing to Tinejdad) as `type: "through"` inside one leg — split into two legs at the canyon turnaround.
-- Keep `xmlEscape()` and SRTM `<ele>` tags in GPX export, and verify `total_hr <= daylightHr` for every stage.
-- Preserve safety warnings: Morocco's strict **no-drone** customs policy at Tanger Med, **Lake Iriki** flooding mud trap after rain, **Assa–Smara MW6** military turn-backs / UXO risks, **Dakhla Dune Blanche** tidal sand risk, and **50+ printed French *fiches*** for southern checkpoints.
+## 5. Guardrails for Downstream Agents
+- Keep Valhalla legs `<= 10` locations and split tarmac vs piste legs via `stitch_legs()`.
+- Never route southbound past `KM218` (`27.4837, -10.6481`) via SE tracks — always route South to `KM249` & Chott Mezwat (`27.2259, -10.7728 -> 27.1719, -10.8666`).
+- Keep `morocco_overland_atlas.html` zero-external-CDN-dependency so `Save Offline HTML` continues to work completely air-gapped on mobile/desktop.

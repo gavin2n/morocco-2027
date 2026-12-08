@@ -133,16 +133,16 @@ STAGE_META = {
         "piste_speed": 28.0,
         "extra_piste_km": 0.0,
         "overhead_hr": 1.25,
-        "overhead_note": "Foum Zguid air-up & police check (0.5h) + Tata/Assa full refuel & MW6 jerrycan/water staging (0.75h)",
+        "overhead_note": "Foum Zguid air-up & police check (0.5h) + Tata/Assa full refuel & MO4 F6 jerrycan/water staging (0.75h)",
         "daylight_hr": 10.6,
         "daylight_window": "08:26–19:00 UTC+1",
-        "fuel_note": "Refuel in Foum Zguid or Tata, then CRITICAL STAGING IN ASSA: fill ALL main tanks and jerrycans (minimum 550 km off-road range required for Day 5–6 Assa -> Smara MW6).",
-        "primary_desc": "Cross the flat Lake Iriki dry pan and desert hamada from Erg Chigaga to Foum Zguid (83 km piste, ~2.9h drive), air up tires, and run fast N12 tarmac via Tissint, Tata, Akka, and Foum El Hisn to Assa (360 km) — skipping Anti-Atlas mountain detours so you arrive with time to prep for MW6.",
+        "fuel_note": "Refuel in Foum Zguid or Tata, then CRITICAL STAGING IN ASSA (Petrom W end, 28.6174, -9.4506): fill ALL tanks + safety reserve for MO4 F6 (393 km Assa -> Smara: 152 km paved + 124 km dirt + 117 km N14 paved).",
+        "primary_desc": "Cross the flat Lake Iriki dry pan and desert hamada from Erg Chigaga to Foum Zguid (83 km piste, ~2.9h drive), air up tires, and run fast N12 tarmac via Tissint, Tata, Akka, and Foum El Hisn to Assa (360 km) — arriving with time to refuel and prep printed fiches for MO4 F6.",
         "backup_desc": "Flooded Iriki Tarmac Bypass from Zagora via Agdz (N9) -> Tazenakht (R108) -> Foum Zguid (R111) -> N12 to Assa (585 km — split overnight in Tata/Akka if delayed).",
         "backup_label": "Flooded Iriki Bypass",
         "alerts": [
             "Depart Erg Chigaga by 08:15 sharp (~9.5h total vs 10.6h daylight). Skipping the Anti-Atlas W4 mine detour saves ~45 min and sharp-rock tire risk.",
-            "Verify Assa–Lebouirat–Smara military checkpoint clearance locally in Tata/Assa before committing to Day 5.",
+            "Verify MO4 F6 (Assa -> Labouriat -> Chott Mezwat -> Smara) checkpoint status in Assa and carry 50+ printed French fiches.",
             "Backup overnight option if delayed on Lake Iriki: Tata or Akka, then run N12 to Tan-Tan on Day 5."
         ],
         "wikiloc_query": "Chigaga+Iriki+Foum+Zguid+Assa",
@@ -163,70 +163,85 @@ STAGE_META = {
     },
     5: {
         "date": "Sun 24 Jan 2027",
-        "title": "Assa to MW6 Escarpment Bivouac (via Lebouirat)",
-        "subtitle": "Chris Scott MW6 remote desert piste — North Leg (NO FUEL)",
-        "surface": "Remote Desert Piste, Reg & Escarpment Descent",
+        "title": "Assa to Chott Mezwat Bivouac (MO4 F6)",
+        "subtitle": "MO4 Nov 2023 survey — 152 km paved past Labouriat + 106 km Dakar/afra/Oued Kara dirt",
+        "surface": "Paved R103/Asphalt (152 km) + MO4 F6 Dirt & Chott Approach (106 km)",
         "is_sand": False,
-        "piste_label": "Desert Piste",
+        "piste_label": "MO4 F6 Piste",
         "piste_speed": 35.0,
-        "extra_piste_km": 95.0,
-        "overhead_hr": 1.5,
-        "overhead_note": "Assa military exit + Lebouirat outpost (fiches) + escarpment scouting + camp setup before dark",
+        "extra_piste_km": 0.0,
+        "overhead_hr": 1.25,
+        "overhead_note": "Assa Petrom fuel + fiches checkpoints + air-down at KM152 + KM249 scouting & Chott Mezwat camp setup",
         "daylight_hr": 10.7,
         "daylight_window": "08:28–19:08 UTC+1",
-        "fuel_note": "ZERO FUEL between Assa and Smara (456 km combined Day 5 + Day 6 Leg A). Carry minimum 550 km off-road fuel range + 15L water/person.",
-        "primary_desc": "Cross Oued Draa south of Assa onto the OSM-mapped Assa–Smara desert piste (Chris Scott MW6 / RP1312 / RP1201), passing Lebouirat military outpost across open hamada reg, descending the dramatic 250m rocky escarpment (539m -> 291m) to camp at the Escarpment Base Bivouac right on the M/FW6 corridor.",
-        "backup_desc": "Emergency western bailout from Lebouirat via Msied (28.0148, -10.8138) to Tan-Tan on the N1 highway (292 km) — OR if turned back at Assa military post, take tarmac N12/N1 via Guelmim to Tan-Tan (~210 km).",
-        "backup_label": "Msied / Tan-Tan Bailout",
-        "alerts": [
-            "HIGH RISK — MILITARY ACCESS: The Assa–Lebouirat–Smara corridor sits near sensitive border zones; civilian overlanders are periodically turned back at checkpoints without prior clearance. Have printed French fiches (50+ copies) and treat Tan-Tan N1 as an active Plan B.",
-            "STAY STRICTLY ON ESTABLISHED TRACKS: Legacy UXO/landmine hazard exists off-piste in Western Sahara frontier zones.",
-            "Terrain note: MW6 is predominantly corrugated stony reg and gravel hamada rather than sand dunes — consider dropping MW6 if you trade for the Merzouga/Ouzina/Ramlia + Plage Blanche sand variant."
+        "fuel_note": "Top up at Assa Petrom (west end, 28.6174, -9.4506). Total MO4 F6 distance Assa -> Smara is 393 km (only 124 km unpaved + 269 km tarmac; carry spare fuel safety margin).",
+        "primary_desc": "Verified against Morocco Overland 4 (Nov 2023 Dacia Duster survey): take R103/asphalt 152 km SW across Oued Draa (do NOT miss the KM39 SW turnoff!) past deserted Labouriat (KM121) to KM152 (Gnifida mesas). Air down onto Dakar mounds (KM171/174), cross Oued Afra (KM194, well nearby), GO STRAIGHT SOUTH at KM218 F7 Crossroads (never SE into military lands!), cross Oued Kara (KM240), clear the KM249 guelta/sand pinch point, and drop onto the north edge of Chott Mezwat (KM258) to wild camp.",
+        "backup_desc": "MO4 F5 western bailout from KM152 via Msied (28.0148, -10.8138) to Tan-Tan on the N1 highway (294 km total) if turned back at checkpoints or bad weather.",
+        "backup_label": "MO4 F5 Msied Bailout",
+        "leg_speed_rules": [
+            {"mode": "paved_all", "regional_speed": 58.0},
+            {"mode": "piste_all", "piste_speed": 35.0},
         ],
-        "wikiloc_query": "Assa+Lebouirat+Smara",
+        "alerts": [
+            "CRITICAL MO4 F6 MILITARY RULE (KM218): At 27.4837, -10.6481 (F7 Crossroads), continue SOUTH. Going SE leads directly into military lands and probable trouble (fixed in v3).",
+            "DON'T MISS KM39 SW TURNOFF: Carrying straight south down N17/R103 toward Zag gets you cordially turned back by military checkpoints.",
+            "KM249 PINCH POINT (27.2768, -10.7263): Low cliff with guelta or flood-churned sand — do not tackle solo (hill bypass left; well at 27.2816, -10.7300). Quiet alternative bivouacs near Oued Afra (KM194) or Oued Kara (KM240).",
+            "Asphalt crept in from both ends — only 124 km of F6 is now dirt (rest is paved), so MO4 F6 can even be driven in 1 day (~7.2h moving) if pushing straight to Smara."
+        ],
+        "wikiloc_query": "Assa+Labouriat+Smara",
         "live_legs": [
-            {"offroad": True, "waypoints": [[28.6114, -9.4367], [28.3515, -9.3934], [28.1684, -9.8462], [27.7738, -10.3711], [27.1796, -10.3858], [27.0908, -10.4095]]}
+            {"offroad": False, "allow_unpaved": True, "waypoints": [[28.6174, -9.4506], [28.3515, -9.3934], [28.1684, -9.8462], [27.8760, -10.2504]]},
+            {"offroad": True, "waypoints": [[27.8760, -10.2504], [27.7673, -10.3833], [27.6166, -10.5216], [27.4837, -10.6481], [27.4035, -10.6626], [27.2844, -10.6495], [27.2768, -10.7263], [27.2631, -10.7501], [27.2259, -10.7728]]}
         ],
         "waypoints": [
-            {"name": "Assa Departure (FULL TANKS + JERRYCANS)", "lat": 28.6114, "lon": -9.4367, "type": "fuel"},
-            {"name": "Oued Draa Crossing / R103 South", "lat": 28.3515, "lon": -9.3934, "type": "waypoint"},
-            {"name": "Lebouirat Military Outpost (Fiches Required)", "lat": 28.1684, "lon": -9.8462, "type": "danger"},
-            {"name": "Msied Western Bailout Junction", "lat": 27.7738, "lon": -10.3711, "type": "waypoint"},
-            {"name": "MW6 Escarpment Rim (539m — Technical Descent)", "lat": 27.1796, "lon": -10.3858, "type": "danger"},
-            {"name": "MW6 Escarpment Base Bivouac (291m)", "lat": 27.0908, "lon": -10.4095, "type": "camp"},
+            {"name": "Assa Petrom Fuel (KM0 — Fill Tanks + Fiches)", "lat": 28.6174, "lon": -9.4506, "type": "fuel"},
+            {"name": "KM39 SW Turnoff / Draa (Do NOT go S to Zag!)", "lat": 28.3515, "lon": -9.3934, "type": "danger"},
+            {"name": "Deserted Labouriat Outpost (KM121)", "lat": 28.1684, "lon": -9.8462, "type": "waypoint"},
+            {"name": "KM152 Leave Asphalt / Gnifida Dakar Mounds (Air Down)", "lat": 27.8760, "lon": -10.2504, "type": "danger"},
+            {"name": "KM194 Oued Afra & Well (Western Sahara Line)", "lat": 27.6166, "lon": -10.5216, "type": "waypoint"},
+            {"name": "KM218 F7 Crossroads — GO SOUTH (Never SE!)", "lat": 27.4837, "lon": -10.6481, "type": "danger"},
+            {"name": "KM240 Oued Kara South Bank", "lat": 27.2844, "lon": -10.6495, "type": "waypoint"},
+            {"name": "KM249 Guelta / Sand Pinch Point (Not Solo! Well Nearby)", "lat": 27.2768, "lon": -10.7263, "type": "danger"},
+            {"name": "KM258 Chott Mezwat North Edge Bivouac", "lat": 27.2259, "lon": -10.7728, "type": "camp"},
         ],
     },
     6: {
         "date": "Mon 25 Jan 2027",
-        "title": "MW6 Bivouac to Smara & Laâyoune (Foum El Oued)",
-        "subtitle": "Final 175 km MW6 piste to Smara + 242 km N14 tarmac to the Atlantic",
-        "surface": "Desert Piste/Graded RN17 (175 km) + N14 Tarmac (242 km)",
+        "title": "Chott Mezwat to Smara & Laâyoune (Foum El Oued)",
+        "subtitle": "18 km Chott Mezwat pan crossing + 117 km N14 tarmac to Smara + 239 km to Atlantic",
+        "surface": "Chott Mezwat Pan (18 km) + Paved N14 Highway (357 km)",
         "is_sand": False,
-        "piste_label": "Desert Piste",
-        "piste_speed": 35.0,
-        "extra_piste_km": 174.5,
+        "piste_label": "Chott Mezwat Pan",
+        "piste_speed": 30.0,
+        "extra_piste_km": 0.0,
         "overhead_hr": 1.5,
-        "overhead_note": "Smara military perimeter + subsidized fuel stop + N14/Laâyoune checkpoints (3–4 barrages)",
+        "overhead_note": "Air-up at N14 (KM273) + Smara subsidized fuel & checkpoints + N14/Laâyoune police barrages",
         "daylight_hr": 10.8,
         "daylight_window": "08:30–19:16 UTC+1",
-        "fuel_note": "CRITICAL REFUEL AT SMARA (end of 456 km off-road fuel gap!). Subsidized tax-free fuel starts in Western Sahara (Smara, Laâyoune, Foum El Oued).",
-        "primary_desc": "Finish the final 175 km of the OSM M/FW6 corridor west into Smara garrison for subsidized fuel, then push 242 km west on N14 tarmac through Laâyoune to camp by the Atlantic dunes at Foum El Oued — fixing the 12.7h over-daylight blowout of pushing all the way to Boujdour.",
-        "backup_desc": "If MW6 was closed on Day 5 and you bailed out to Tan-Tan, run fast N1 coastal highway via Tarfaya & Laâyoune to Foum El Oued (340 km — plenty of time for coastal Sebkha Tah / Khenifiss dunes).",
+        "fuel_note": "Smara (KM390, 3 fuel stations in a row after the roundabout) ends the 393 km gap and begins subsidized tax-free Western Sahara fuel (Hotel Sahariano next door).",
+        "primary_desc": "Run the plateau across Chott Mezwat S & W (staying away from the berm pushed up on the eastern edge) to KM269 at the Seguia el Hamra, pop 4 km west onto paved N14 at KM273, air up, and cruise past KM368 (F4 junction) into Smara for cheap fuel before rolling west on N14 through Laâyoune to Atlantic camp at Foum El Oued.",
+        "backup_desc": "If F6 was closed on Day 5 and you bailed via F5 to Tan-Tan, run fast N1 coastal highway via Tarfaya & Laâyoune to Foum El Oued (340 km — time for Khenifiss dunes).",
         "backup_label": "Tan-Tan N1 Coastal Bypass",
+        "leg_speed_rules": [
+            {"mode": "piste_all", "piste_speed": 30.0},
+            {"mode": "standard"},
+        ],
         "alerts": [
-            "Daylight fix: Stopping at Laâyoune / Foum El Oued (416 km, ~10.1h total) instead of Boujdour (581 km, ~12.7h) brings Day 6 back inside the 10.8h daylight window. Depart bivouac by 08:15.",
-            "Total Assa -> Smara off-road distance is 456 km (not 380 km) — monitor jerrycans into Smara.",
-            "Optional afternoon sand fix: Foum El Oued sits right next to Atlantic coastal dunes if you arrive early."
+            "CHOTT MEZWAT BERM NOTE (KM258->KM269): Berm pushed up along the east side — string the crossing South & West to 27.1719, -10.8666 where it feeds into Seguia el Hamra, then 4 km W to N14.",
+            "KM273->KM390 N14 runs north of military bases with Humvee patrols — stay strictly on tarmac, keep 50+ printed fiches ready, zero off-piste wandering.",
+            "KM368 junction (26.9195, -11.7722): turn S 22 km for Smara fuel, or head N 83 km to Tan-Tan (F4 cuts NW toward Akhfenir). Stopping at Foum El Oued keeps Day 6 relaxed (~7.6h total vs 10.8h daylight)."
         ],
         "wikiloc_query": "Smara+Laayoune+Foum+El+Oued",
         "live_legs": [
-            {"offroad": True, "waypoints": [[27.0908, -10.4095], [27.1258, -10.8173], [26.7394, -11.6702]]},
-            {"offroad": False, "waypoints": [[26.7394, -11.6702], [27.1536, -13.2033], [27.1736, -13.3989]]}
+            {"offroad": True, "waypoints": [[27.2259, -10.7728], [27.1719, -10.8666], [27.1750, -10.9067]]},
+            {"offroad": False, "waypoints": [[27.1750, -10.9067], [26.9195, -11.7722], [26.7443, -11.6875], [27.1536, -13.2033], [27.1736, -13.3989]]}
         ],
         "waypoints": [
-            {"name": "MW6 Escarpment Base Bivouac (08:15 Sharp)", "lat": 27.0908, "lon": -10.4095, "type": "start"},
-            {"name": "OSM M/FW6 Westbound Track", "lat": 27.1258, "lon": -10.8173, "type": "waypoint"},
-            {"name": "Smara Military Perimeter & Subsidized Fuel", "lat": 26.7394, "lon": -11.6702, "type": "fuel"},
+            {"name": "KM258 Chott Mezwat North Bivouac (Stay S & W)", "lat": 27.2259, "lon": -10.7728, "type": "start"},
+            {"name": "KM269 Chott Mezwat SW Exit (Seguia el Hamra)", "lat": 27.1719, "lon": -10.8666, "type": "waypoint"},
+            {"name": "KM273 Rejoin Paved N14 & Air Up", "lat": 27.1750, "lon": -10.9067, "type": "waypoint"},
+            {"name": "KM368 Smara / Tan-Tan (F4) Junction", "lat": 26.9195, "lon": -11.7722, "type": "waypoint"},
+            {"name": "KM390 Smara (3 Fuels + Hotel Sahariano)", "lat": 26.7443, "lon": -11.6875, "type": "fuel"},
             {"name": "Laâyoune N14/N1 Junction", "lat": 27.1536, "lon": -13.2033, "type": "fuel"},
             {"name": "Foum El Oued Atlantic Camp", "lat": 27.1736, "lon": -13.3989, "type": "camp"},
         ],
@@ -545,8 +560,9 @@ def build_dashboard_and_gpx(osm_json_path, stage_meta, html_out, gpx_out, config
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{page_title}</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="stylesheet" href="./assets/leaflet.css"/>
+    <script src="./assets/leaflet.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -821,6 +837,9 @@ def build_dashboard_and_gpx(osm_json_path, stage_meta, html_out, gpx_out, config
             renderStageButtons();
             selectStage(0);
             window.addEventListener("resize", () => drawElevationProfile(expeditionStages[activeStageIndex]));
+            if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {{
+                navigator.serviceWorker.register('./sw.js').catch(() => {{}});
+            }}
         }});
 
         function initMap() {{
@@ -1204,8 +1223,8 @@ def build_dashboard_and_gpx(osm_json_path, stage_meta, html_out, gpx_out, config
                             costing: "auto",
                             costing_options: {{
                                 auto: {{
-                                    use_tracks: leg.offroad ? 1.0 : 0.05,
-                                    exclude_unpaved: !leg.offroad,
+                                    use_tracks: leg.offroad ? 1.0 : (leg.allow_unpaved ? 0.15 : 0.05),
+                                    exclude_unpaved: !(leg.offroad || leg.allow_unpaved),
                                     use_highways: leg.offroad ? 0.25 : 1.0,
                                     use_tolls: 0.8,
                                     top_speed: 115
@@ -1313,21 +1332,36 @@ def build_dashboard_and_gpx(osm_json_path, stage_meta, html_out, gpx_out, config
     return compiled
 
 
+def make_nav_pills(active_key: str) -> str:
+    """Render shared top navigation pills across all expedition and atlas views."""
+    links = [
+        ("hub", "./index.html", "&larr; Route Hub"),
+        ("baseline", "./morocco_2027_osm_expedition_master.html", "Baseline v2 (F6)"),
+        ("maxsand", "./morocco_2027_osm_max_sand.html", "Max-Sand"),
+        ("hybrid", "./morocco_2027_osm_hybrid_v3.html", "Hybrid v3"),
+        ("atlas", "./morocco_overland_atlas.html", "🗺️ MO4 Piste Atlas"),
+    ]
+    parts = ['<div class="flex flex-wrap items-center gap-1.5">']
+    for key, href, label in links:
+        if key == active_key:
+            cls = "px-2 py-1 rounded text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/60"
+        else:
+            cls = "px-2 py-1 rounded text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition"
+        parts.append(f'<a href="{href}" class="{cls}">{label}</a>')
+    parts.append("</div>")
+    return "".join(parts)
+
+
 def main():
     config = {
-        "page_title": "Morocco 2027 Off-Road Expedition — OSM Baseline v2 Topo & GPX",
-        "badge": "Dakar 2027 • Baseline v2",
+        "page_title": "Morocco 2027 Off-Road Expedition — OSM Baseline v2 (MO4 F6) Topo & GPX",
+        "badge": "Dakar 2027 • Baseline v2 (MO4 F6)",
         "badge_cls": "bg-amber-600 text-amber-950",
-        "header_title": "MOROCCO EXPEDITION — BASELINE v2 (TODRA + CHIGAGA + MW6)",
-        "header_sub": "Real OpenStreetMap Trail Geometry + SRTM Elevation &rarr; Tanger Med &rarr; Todra Gorge &rarr; Erg Chigaga &rarr; MW6 &rarr; La&acirc;youne &rarr; Bir Gandouz",
-        "nav_pills_html": (
-            '<div class="flex items-center gap-1.5">'
-            '<a href="./index.html" class="px-2 py-1 rounded text-[11px] font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">&larr; Route Hub</a>'
-            '<a href="./morocco_2027_osm_max_sand.html" class="px-2 py-1 rounded text-[11px] font-bold bg-orange-950/80 hover:bg-orange-900 text-orange-300 border border-orange-700 transition">Max-Sand Variant &rarr;</a>'
-            '</div>'
-        ),
-        "gpx_name": "Morocco 2027 Off-Road Expedition — OSM Baseline v2",
-        "gpx_desc": "Verified OpenStreetMap trail geometries with SRTM elevation profiles, realistic 4x4 timing, and backup bypasses (Tanger Med to Bir Gandouz).",
+        "header_title": "MOROCCO EXPEDITION — BASELINE v2 (TODRA + CHIGAGA + MO4 F6)",
+        "header_sub": "Real OpenStreetMap Trail Geometry + SRTM Elevation &rarr; Tanger Med &rarr; Todra Gorge &rarr; Erg Chigaga &rarr; MO4 F6 (Chott Mezwat) &rarr; La&acirc;youne &rarr; Bir Gandouz",
+        "nav_pills_html": make_nav_pills("baseline"),
+        "gpx_name": "Morocco 2027 Off-Road Expedition — OSM Baseline v2 (MO4 F6)",
+        "gpx_desc": "Verified OpenStreetMap trail geometries with SRTM elevation profiles, corrected MO4 F6 Assa-Chott Mezwat-Smara track, and backup bypasses.",
         "gpx_prefix": "Morocco_2027_Baseline_v2",
         "master_gpx_filename": "Morocco_2027_OSM_Master_Expedition.gpx",
     }
