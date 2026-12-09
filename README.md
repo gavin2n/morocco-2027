@@ -4,7 +4,7 @@ Interactive topographic maps, SRTM elevation profiles, realistic late-January da
 
 ## Live Hub & Routes Included
 
-- **Route Hub, Provenance & Shopping Guide:** [https://gavin2n.github.io/morocco-2027/](https://gavin2n.github.io/morocco-2027/) (`index.html` + `#shopping-appendix` non-tourist wool cloak / *Farwa* / regional rural buys / customs & souk guide)
+- **Route Hub, Provenance, FX & Fuel Guide:** [https://gavin2n.github.io/morocco-2027/](https://gavin2n.github.io/morocco-2027/) (`index.html` + `#shopping-appendix` non-tourist wool cloak / rural buys / customs guide + `#currency-rates` live 6-currency UK→Gambia FX matrix + `#fuel-prices` regional petrol/diesel prices in local currency & live GBP)
 - **Offline MO4 / TMT / H.A.T Piste Atlas (`morocco_overland_atlas.html` + `Morocco_Overland_Chris_Scott_OSM_Appendix.gpx`):**
   - 100% standalone single-file HTML (`591 KB`, zero external CDN dependencies) with embedded Leaflet 1.9.4, vector coastline/highway basemap, and **105 routes (16,773 km)** spanning **Official Trans Morocco Trail v4.13 (33 tracks, A–Z)**, **High Atlas Traverse v2.27 (6 tracks, H0–H4)**, **66 MO4 8-region OSM corridors**, and **62 danger/fuel POIs**, plus 6 weather/contingency simulators, 3-variant overlays, region filters, and an offline Detour GPX stitcher.
 - **Option 3 — Grand Sahara Hybrid (`morocco_2027_osm_hybrid_v3.html` + `Morocco_2027_OSM_Hybrid_v3.gpx`):**

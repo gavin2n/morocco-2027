@@ -63,6 +63,12 @@
                 <a href="#shopping-appendix" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
                     🧥 Shopping List &darr;
                 </a>
+                <a href="#currency-rates" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition">
+                    💱 Live FX &darr;
+                </a>
+                <a href="#fuel-prices" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition">
+                    ⛽ Fuel Prices &darr;
+                </a>
             </div>
         </div>
     </header>
@@ -397,8 +403,8 @@
                     <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">Field Kit &amp; Souk Intelligence • Non-Tourist Pricing (MAD)</span>
                     <h3 class="text-base font-bold text-white mt-0.5">Expedition Shopping Appendix: Mountain Wool Cloaks, Farwas &amp; Best Non-Tourist Buys in the Sticks</h3>
                 </div>
-                <div class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 font-mono text-[11px] text-amber-300 shrink-0">
-                    100 MAD ≈ £8 / €9.20 / $10 — carry small MAD cash
+                <div id="shopping-mad-live" class="bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 font-mono text-[11px] text-amber-300 shrink-0">
+                    100 MAD ≈ £7.58 / €9.09 — carry small MAD cash
                 </div>
             </div>
 
@@ -645,6 +651,141 @@
             </div>
         </section>
 
+        <!-- Live Currency Cross-Rates Matrix (GBP • EUR • MAD • MRU • XOF • GMD) -->
+        <section id="currency-rates" class="bg-slate-900 rounded-2xl border border-emerald-500/40 p-5 shadow-xl space-y-5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-800 pb-3.5">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">Live Multi-Currency Exchange • UK / EU &rarr; Morocco &rarr; Mauritania &rarr; Senegal &rarr; The Gambia</span>
+                    <h3 class="text-base font-bold text-white mt-0.5">Live Currency Cross-Rates Matrix (GBP • EUR • MAD • MRU • XOF • GMD)</h3>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <span id="fx-status" class="bg-slate-950 border border-slate-700 text-slate-300 font-mono text-[11px] px-2.5 py-1.5 rounded-lg">⏳ Loading FX...</span>
+                    <button id="fx-refresh-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-700 hover:bg-emerald-600 text-white transition shadow cursor-pointer">
+                        🔄 Refresh
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive Quick Converter -->
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3.5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label for="fx-amount" class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Convert:</label>
+                        <input id="fx-amount" type="number" value="100" min="0" step="any" class="w-28 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 font-mono text-sm font-bold text-white focus:outline-none focus:border-emerald-400">
+                        <select id="fx-from" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-emerald-300 focus:outline-none focus:border-emerald-400">
+                            <option value="GBP">🇬🇧 GBP (UK Pound)</option>
+                            <option value="EUR">🇪🇺 EUR (Euro)</option>
+                            <option value="MAD">🇲🇦 MAD (Moroccan Dirham)</option>
+                            <option value="MRU">🇲🇷 MRU (Mauritanian Ouguiya)</option>
+                            <option value="XOF">🇸🇳 XOF (Senegal CFA Franc)</option>
+                            <option value="GMD">🇬🇲 GMD (Gambian Dalasi)</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                        <span class="text-slate-500 font-semibold mr-1">Quick:</span>
+                        <button type="button" data-fx-preset="1" class="px-2 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 font-mono text-slate-300 transition cursor-pointer">1</button>
+                        <button type="button" data-fx-preset="10" class="px-2 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 font-mono text-slate-300 transition cursor-pointer">10</button>
+                        <button type="button" data-fx-preset="50" class="px-2 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 font-mono text-slate-300 transition cursor-pointer">50</button>
+                        <button type="button" data-fx-preset="100" class="px-2 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 font-mono text-slate-300 transition cursor-pointer">100</button>
+                        <button type="button" data-fx-preset="500" class="px-2 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 font-mono text-slate-300 transition cursor-pointer">500</button>
+                        <button type="button" data-fx-preset="1000" class="px-2 py-1 rounded bg-slate-900 hover:bg-slate-800 border border-slate-700 font-mono text-slate-300 transition cursor-pointer">1000</button>
+                    </div>
+                </div>
+                <div id="fx-cards" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+            </div>
+
+            <!-- 6x6 Cross-Rate Matrix -->
+            <div class="space-y-2">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h4 class="text-xs font-bold text-slate-200 uppercase tracking-wider">6 &times; 6 Atlantic Corridor Cross-Rate Table (Read Row &rarr; Column)</h4>
+                    <div class="flex items-center gap-1.5 text-[11px]">
+                        <button id="fx-mode-unit" type="button" class="px-2.5 py-1 rounded-lg font-bold bg-emerald-600 text-white transition cursor-pointer">1 Unit</button>
+                        <button id="fx-mode-cash" type="button" class="px-2.5 py-1 rounded-lg font-bold bg-slate-950 text-slate-300 border border-slate-700 hover:bg-slate-800 transition cursor-pointer">Handy Cash Notes</button>
+                    </div>
+                </div>
+                <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/80">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="border-b border-slate-800 text-slate-400 uppercase text-[10px] bg-slate-950">
+                                <th class="py-2.5 px-3">From \ To</th>
+                                <th class="py-2.5 px-3 text-right text-amber-300">🇬🇧 GBP</th>
+                                <th class="py-2.5 px-3 text-right text-cyan-300">🇪🇺 EUR</th>
+                                <th class="py-2.5 px-3 text-right">🇲🇦 MAD</th>
+                                <th class="py-2.5 px-3 text-right">🇲🇷 MRU</th>
+                                <th class="py-2.5 px-3 text-right">🇸🇳 XOF</th>
+                                <th class="py-2.5 px-3 text-right">🇬🇲 GMD</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fx-matrix-body" class="divide-y divide-slate-800/80 text-[11px]"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 3-Column Corridor FX Field Notes -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-[11px]">
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-1">
+                    <div class="font-bold text-rose-300">1. Mauritania MRU vs Old MRO (10&times; Trap)</div>
+                    <p class="text-slate-400">Banknotes are new <code class="text-slate-200">MRU</code>, yet street vendors, mechanics, and even news reports routinely quote <code class="text-slate-200">10&times;</code> old <code class="text-slate-200">MRO</code> (e.g., "650" for <code class="text-slate-200">65 MRU</code>). Always confirm <em>"new ouguiya"</em> before paying.</p>
+                </div>
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-1">
+                    <div class="font-bold text-cyan-300">2. Closed Currencies &amp; XOF Fixed Peg</div>
+                    <p class="text-slate-400"><code class="text-slate-200">1 EUR = 655.957 XOF</code> (fixed Euro peg). Both <code class="text-slate-200">MAD</code> and <code class="text-slate-200">MRU</code> are closed currencies — spend or change surplus <code class="text-slate-200">MAD</code> at/before Guerguerat and surplus <code class="text-slate-200">MRU</code> before crossing into Senegal.</p>
+                </div>
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-1">
+                    <div class="font-bold text-emerald-300">3. Cash Backup Strategy</div>
+                    <p class="text-slate-400">Carry crisp <strong class="text-white">EUR</strong> notes as your universal reserve (Morocco, Mauritania &amp; Senegal) plus <strong class="text-white">GBP</strong> (widely exchanged in The Gambia); ATMs south of Dakhla and across Mauritania are often offline or empty.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Regional Fuel Prices (Local Currency & Live GBP/L) -->
+        <section id="fuel-prices" class="bg-slate-900 rounded-2xl border border-amber-500/40 p-5 shadow-xl space-y-5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-800 pb-3.5">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">Regional Pump Benchmarks &amp; Live GBP Conversion • UK &rarr; The Gambia</span>
+                    <h3 class="text-base font-bold text-white mt-0.5">Current Fuel Prices by Region (Local Currency &amp; Live GBP/L)</h3>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 shrink-0 text-[11px]">
+                    <label for="fuel-tank-litres" class="text-slate-400 font-bold uppercase text-[10px]">Tank (L):</label>
+                    <input id="fuel-tank-litres" type="number" value="80" min="1" max="500" step="1" class="w-16 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 font-mono text-xs font-bold text-amber-300 text-center focus:outline-none focus:border-amber-400">
+                    <button type="button" data-tank-preset="60" class="px-2 py-1 rounded bg-slate-950 hover:bg-slate-800 border border-slate-700 font-mono text-slate-300 transition cursor-pointer">60L</button>
+                    <button type="button" data-tank-preset="80" class="px-2 py-1 rounded bg-slate-950 hover:bg-slate-800 border border-slate-700 font-mono text-slate-300 transition cursor-pointer">80L</button>
+                    <button type="button" data-tank-preset="120" class="px-2 py-1 rounded bg-slate-950 hover:bg-slate-800 border border-slate-700 font-mono text-slate-300 transition cursor-pointer">120L</button>
+                    <button id="fuel-reset-btn" type="button" class="px-2.5 py-1 rounded-lg font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+                        ↺ Reset Pump Prices
+                    </button>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/80">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="border-b border-slate-800 text-slate-400 uppercase text-[10px] bg-slate-950">
+                            <th class="py-2.5 px-3">Region &amp; Corridor</th>
+                            <th class="py-2.5 px-3">Petrol (Local / L)</th>
+                            <th class="py-2.5 px-3 text-right text-amber-300">Petrol (Live GBP / L)</th>
+                            <th class="py-2.5 px-3">Diesel (Local / L)</th>
+                            <th class="py-2.5 px-3 text-right text-teal-300">Diesel (Live GBP / L)</th>
+                            <th class="py-2.5 px-3 text-right">Full Tank (<span id="fuel-tank-label">80</span> L in GBP)</th>
+                            <th class="py-2.5 px-3">Notes &amp; Fuel Strategy</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fuel-table-body" class="divide-y divide-slate-800/80 text-[11px]"></tbody>
+                </table>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-[11px] leading-relaxed">
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1">
+                    <div class="font-bold text-sky-300">Live FX vs. Regional Pump Benchmarks</div>
+                    <p class="text-slate-400">Every <strong class="text-white">GBP/L</strong>, <strong class="text-white">EUR/L</strong>, and tank-fill total updates live from the FX engine above. Local pump prices default to verified <strong class="text-slate-200">December 2026</strong> benchmarks (RAC Fuel Watch, GlobalPetrolPrices, Mauritania CNH &amp; national ministry tariffs) since no free browser API covers regional forecourts — click any local price input above to edit forecourt signs on the road (saved offline).</p>
+                </div>
+                <div class="bg-slate-950 border border-amber-500/40 rounded-xl p-3.5 space-y-1">
+                    <div class="font-bold text-amber-300">Golden Refuelling Strategy (UK &rarr; Banjul)</div>
+                    <p class="text-slate-400">Board Tanger Med light on Spanish fuel. <strong class="text-white">Brim main tanks &amp; jerrycans in Western Sahara</strong> (<code class="text-slate-200">Laâyoune / Dakhla / Bir Gandouz</code> TIC tax-free zone — cheapest fuel of the whole trip), carry a <code class="text-slate-200">20–40 L</code> reserve across Mauritania's cash-only rural pumps, and for Diesel rigs refill again in Senegal (<code class="text-slate-200">755 XOF/L</code>) before entering The Gambia.</p>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <script>
@@ -659,6 +800,641 @@
                 else reg.addEventListener('updatefound', () => setTimeout(setReady, 1200));
             }).catch(() => {});
         }
+
+        (() => {
+            const FX_STORAGE_KEY = 'morocco_2027_fx_v1';
+            const FUEL_STORAGE_KEY = 'morocco_2027_fuel_v1';
+
+            const CURRENCIES = [
+                { code: 'GBP', flag: '🇬🇧', name: 'UK Pound', symbol: '£', noteAmt: 10 },
+                { code: 'EUR', flag: '🇪🇺', name: 'Euro', symbol: '€', noteAmt: 10 },
+                { code: 'MAD', flag: '🇲🇦', name: 'Moroccan Dirham', symbol: 'MAD', noteAmt: 100 },
+                { code: 'MRU', flag: '🇲🇷', name: 'Mauritanian Ouguiya', symbol: 'MRU', noteAmt: 100 },
+                { code: 'XOF', flag: '🇸🇳', name: 'Senegal CFA Franc', symbol: 'CFA', noteAmt: 5000 },
+                { code: 'GMD', flag: '🇬🇲', name: 'Gambian Dalasi', symbol: 'D', noteAmt: 100 }
+            ];
+
+            const CURRENCY_CODES = CURRENCIES.map((c) => c.code);
+
+            // Verified mid-market Dec 2026 baseline rates expressed per 1 GBP
+            const FALLBACK_FX = {
+                GBP: 1,
+                EUR: 1.20,
+                MAD: 13.20,
+                MRU: 53.00,
+                XOF: 787.15,
+                GMD: 97.00
+            };
+
+            const FUEL_REGIONS = [
+                {
+                    id: 'uk',
+                    region: 'United Kingdom',
+                    badge: 'Baseline',
+                    badgeClass: 'bg-slate-800 text-slate-300 border-slate-700',
+                    currency: 'GBP',
+                    petrol: 1.56,
+                    diesel: 1.89,
+                    step: '0.01',
+                    notes: 'RAC Fuel Watch early Dec 2026 home baseline for direct trip comparison.'
+                },
+                {
+                    id: 'es',
+                    region: 'Spain / Algeciras',
+                    badge: 'Ferry Staging',
+                    badgeClass: 'bg-sky-950/80 text-sky-300 border-sky-700/60',
+                    currency: 'EUR',
+                    petrol: 1.47,
+                    diesel: 1.70,
+                    step: '0.01',
+                    notes: 'Dec 2026 average (incl. 20c relief). Still pricier than Morocco — board Tanger Med ferry light.'
+                },
+                {
+                    id: 'ma_north',
+                    region: 'Morocco — North & Central',
+                    badge: 'Deregulated',
+                    badgeClass: 'bg-amber-950/70 text-amber-300 border-amber-700/60',
+                    currency: 'MAD',
+                    petrol: 14.35,
+                    diesel: 15.55,
+                    step: '0.05',
+                    notes: 'GlobalPetrolPrices Dec 2026 (adjusted ~1st & 16th). Use major stations (Afriquia, Total, Shell, Winxo, Petrom).'
+                },
+                {
+                    id: 'ma_south',
+                    region: 'Western Sahara / Southern Morocco',
+                    badge: 'Tax-Free TIC Zone',
+                    badgeClass: 'bg-emerald-950/80 text-emerald-300 border-emerald-700/60',
+                    currency: 'MAD',
+                    petrol: 11.85,
+                    diesel: 12.55,
+                    step: '0.05',
+                    notes: 'South of Tan-Tan/Tarfaya (Smara, Laâyoune, Dakhla, Bir Gandouz) runs ~2–4 MAD/L below North Morocco via TIC exemption. Brim tanks before Guerguerat!'
+                },
+                {
+                    id: 'mr',
+                    region: 'Mauritania (Nouadhibou / Nouakchott)',
+                    badge: 'State Regulated',
+                    badgeClass: 'bg-rose-950/70 text-rose-300 border-rose-700/60',
+                    currency: 'MRU',
+                    petrol: 65.02,
+                    diesel: 62.13,
+                    step: '0.10',
+                    notes: 'CNH Nouakchott tariff (active H2 2026; verbally quoted as 650.2 / 621.3 old MRO). Cash-only rural pumps; carry 20–40 L reserve.'
+                },
+                {
+                    id: 'sn',
+                    region: 'Senegal',
+                    badge: 'State Regulated',
+                    badgeClass: 'bg-teal-950/70 text-teal-300 border-teal-700/60',
+                    currency: 'XOF',
+                    petrol: 990,
+                    diesel: 755,
+                    step: '5',
+                    notes: 'GlobalPetrolPrices Dec 2026 fixed nationwide tariff. Diesel is ~24% cheaper than Petrol — fill Diesel rigs before Gambia.'
+                },
+                {
+                    id: 'gm',
+                    region: 'The Gambia',
+                    badge: 'State Regulated',
+                    badgeClass: 'bg-indigo-950/70 text-indigo-300 border-indigo-700/60',
+                    currency: 'GMD',
+                    petrol: 109.80,
+                    diesel: 120.00,
+                    step: '0.10',
+                    notes: 'Regulated monthly Ministry tariff (Dec 2026: Petrol ~104–110, Diesel ~117–120 GMD/L).'
+                }
+            ];
+
+            function loadJson(key, fallback) {
+                try {
+                    const raw = localStorage.getItem(key);
+                    return raw ? JSON.parse(raw) : fallback;
+                } catch (_) {
+                    return fallback;
+                }
+            }
+
+            function saveJson(key, value) {
+                try {
+                    localStorage.setItem(key, JSON.stringify(value));
+                } catch (_) {}
+            }
+
+            function getValidatedRates(rawObj) {
+                if (!rawObj || typeof rawObj !== 'object') return null;
+                const clean = { GBP: 1 };
+                for (const code of CURRENCY_CODES) {
+                    if (code === 'GBP') continue;
+                    const v = Number(rawObj[code] ?? rawObj[code.toLowerCase()]);
+                    if (!Number.isFinite(v) || v <= 0) return null;
+                    clean[code] = v;
+                }
+                return clean;
+            }
+
+            function defaultFuelState() {
+                const prices = {};
+                for (const r of FUEL_REGIONS) {
+                    prices[r.id] = { petrol: r.petrol, diesel: r.diesel };
+                }
+                return { tankLitres: 80, prices };
+            }
+
+            const cachedFx = loadJson(FX_STORAGE_KEY, null);
+            const cachedRates = cachedFx ? getValidatedRates(cachedFx.rates) : null;
+
+            const fxState = {
+                rates: cachedRates || { ...FALLBACK_FX },
+                mode: 'unit',
+                statusType: cachedRates ? 'cached' : 'snapshot',
+                source: cachedRates ? (cachedFx.source || 'Cache') : 'Dec 2026 Snapshot',
+                updatedLabel: cachedRates ? (cachedFx.updatedLabel || 'cached') : 'Dec 2026'
+            };
+
+            const savedFuel = loadJson(FUEL_STORAGE_KEY, null);
+            const fuelState = defaultFuelState();
+            if (savedFuel && typeof savedFuel === 'object') {
+                const t = Number(savedFuel.tankLitres);
+                if (Number.isFinite(t) && t >= 1 && t <= 500) fuelState.tankLitres = t;
+                if (savedFuel.prices && typeof savedFuel.prices === 'object') {
+                    for (const r of FUEL_REGIONS) {
+                        const ov = savedFuel.prices[r.id];
+                        if (ov && typeof ov === 'object') {
+                            const p = Number(ov.petrol);
+                            const d = Number(ov.diesel);
+                            if (Number.isFinite(p) && p >= 0) fuelState.prices[r.id].petrol = p;
+                            if (Number.isFinite(d) && d >= 0) fuelState.prices[r.id].diesel = d;
+                        }
+                    }
+                }
+            }
+
+            function fmtAmount(n, code, fixedTwo) {
+                if (!Number.isFinite(n)) return '—';
+                if (fixedTwo) {
+                    return n.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                }
+                const abs = Math.abs(n);
+                if (abs === 0) return '0';
+                let minD = 2, maxD = 2;
+                if (code === 'XOF' && abs >= 20) {
+                    minD = 0; maxD = 0;
+                } else if (abs < 0.05) {
+                    minD = 4; maxD = 4;
+                } else if (abs < 1) {
+                    minD = 3; maxD = 3;
+                } else if (abs >= 1000) {
+                    minD = 0; maxD = 0;
+                }
+                return n.toLocaleString('en-GB', { minimumFractionDigits: minD, maximumFractionDigits: maxD });
+            }
+
+            function formatLocalPrice(n, code) {
+                if (!Number.isFinite(n)) return '—';
+                const dec = code === 'XOF' ? 0 : 2;
+                return n.toLocaleString('en-GB', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+            }
+
+            function convertCurrency(amount, fromCode, toCode) {
+                return (amount / fxState.rates[fromCode]) * fxState.rates[toCode];
+            }
+
+            function setFxStatusBadge() {
+                const el = document.getElementById('fx-status');
+                if (!el) return;
+                const styles = {
+                    loading: 'bg-slate-950 border border-slate-700 text-slate-300',
+                    live: 'bg-emerald-950/90 border border-emerald-600/70 text-emerald-300',
+                    cached: 'bg-amber-950/80 border border-amber-600/70 text-amber-300',
+                    snapshot: 'bg-orange-950/80 border border-orange-600/70 text-orange-300'
+                };
+                const labels = {
+                    loading: '⏳ Fetching live FX...',
+                    live: `🟢 Live FX (${fxState.source} • ${fxState.updatedLabel})`,
+                    cached: `🟡 Offline Cache (${fxState.updatedLabel})`,
+                    snapshot: `🟠 ${fxState.source}`
+                };
+                el.className = `font-mono text-[11px] px-2.5 py-1.5 rounded-lg ${styles[fxState.statusType] || styles.snapshot}`;
+                el.textContent = labels[fxState.statusType] || labels.snapshot;
+            }
+
+            function updateShoppingMadPill() {
+                const el = document.getElementById('shopping-mad-live');
+                if (!el) return;
+                const gbp100 = convertCurrency(100, 'MAD', 'GBP');
+                const eur100 = convertCurrency(100, 'MAD', 'EUR');
+                el.textContent = `100 MAD ≈ £${fmtAmount(gbp100, 'GBP', true)} / €${fmtAmount(eur100, 'EUR', true)} — carry small MAD cash`;
+            }
+
+            function renderFxConverter() {
+                const amountInput = document.getElementById('fx-amount');
+                const fromSelect = document.getElementById('fx-from');
+                const cardsEl = document.getElementById('fx-cards');
+                if (!amountInput || !fromSelect || !cardsEl) return;
+
+                const rawAmt = Number(amountInput.value);
+                const amount = Number.isFinite(rawAmt) && rawAmt >= 0 ? rawAmt : 0;
+                const fromCode = fromSelect.value;
+
+                cardsEl.replaceChildren();
+                for (const cur of CURRENCIES) {
+                    const converted = convertCurrency(amount, fromCode, cur.code);
+                    const isActive = cur.code === fromCode;
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = isActive
+                        ? 'text-left rounded-xl p-3 bg-emerald-950/60 border-2 border-emerald-400/80 shadow transition cursor-pointer'
+                        : 'text-left rounded-xl p-3 bg-slate-900 border border-slate-800 hover:border-slate-600 transition cursor-pointer';
+                    btn.addEventListener('click', () => {
+                        fromSelect.value = cur.code;
+                        renderFxConverter();
+                    });
+
+                    const top = document.createElement('div');
+                    top.className = 'flex items-center justify-between text-[11px]';
+                    const titleSpan = document.createElement('span');
+                    titleSpan.className = isActive ? 'font-extrabold text-emerald-300' : 'font-bold text-slate-300';
+                    titleSpan.textContent = `${cur.flag} ${cur.code}`;
+                    top.appendChild(titleSpan);
+                    if (isActive) {
+                        const badge = document.createElement('span');
+                        badge.className = 'text-[9px] uppercase font-bold text-emerald-400';
+                        badge.textContent = 'Source';
+                        top.appendChild(badge);
+                    }
+
+                    const val = document.createElement('div');
+                    val.className = 'font-mono text-sm sm:text-base font-extrabold text-white mt-1 truncate';
+                    val.textContent = fmtAmount(converted, cur.code, false);
+
+                    const sub = document.createElement('div');
+                    sub.className = 'text-[10px] text-slate-400 mt-0.5 truncate';
+                    sub.textContent = cur.name;
+
+                    btn.append(top, val, sub);
+
+                    if (cur.code === 'MRU') {
+                        const mro = document.createElement('div');
+                        mro.className = 'font-mono text-[10px] text-rose-300 mt-0.5 truncate';
+                        mro.textContent = `Street ×10: ${fmtAmount(converted * 10, 'XOF', false)} old MRO`;
+                        btn.appendChild(mro);
+                    }
+
+                    cardsEl.appendChild(btn);
+                }
+            }
+
+            function renderFxMatrix() {
+                const body = document.getElementById('fx-matrix-body');
+                if (!body) return;
+                const cashMode = fxState.mode === 'cash';
+
+                body.replaceChildren();
+                for (const rowCur of CURRENCIES) {
+                    const tr = document.createElement('tr');
+                    const rowBase = cashMode ? rowCur.noteAmt : 1;
+
+                    const labelTd = document.createElement('td');
+                    labelTd.className = 'py-2.5 px-3 font-bold text-white whitespace-nowrap';
+                    labelTd.textContent = cashMode
+                        ? `${rowCur.flag} ${fmtAmount(rowBase, rowCur.code, false)} ${rowCur.code}`
+                        : `${rowCur.flag} 1 ${rowCur.code}`;
+                    tr.appendChild(labelTd);
+
+                    for (const colCur of CURRENCIES) {
+                        const td = document.createElement('td');
+                        const same = rowCur.code === colCur.code;
+                        if (same && !cashMode) {
+                            td.className = 'py-2.5 px-3 text-right font-mono text-slate-600';
+                            td.textContent = '—';
+                        } else {
+                            const val = convertCurrency(rowBase, rowCur.code, colCur.code);
+                            const colorCls = same
+                                ? 'text-slate-500'
+                                : colCur.code === 'GBP'
+                                    ? 'text-amber-300 font-semibold'
+                                    : colCur.code === 'EUR'
+                                        ? 'text-cyan-300 font-semibold'
+                                        : 'text-slate-200';
+                            td.className = `py-2.5 px-3 text-right font-mono whitespace-nowrap ${colorCls}`;
+                            td.textContent = fmtAmount(val, colCur.code, false);
+                        }
+                        tr.appendChild(td);
+                    }
+                    body.appendChild(tr);
+                }
+            }
+
+            const fuelDomRows = {};
+
+            function initFuelTable() {
+                const tbody = document.getElementById('fuel-table-body');
+                if (!tbody) return;
+                tbody.replaceChildren();
+
+                for (const r of FUEL_REGIONS) {
+                    const tr = document.createElement('tr');
+
+                    // 1. Region & badge
+                    const regTd = document.createElement('td');
+                    regTd.className = 'py-2.5 px-3 align-top';
+                    const regName = document.createElement('div');
+                    regName.className = 'font-bold text-white';
+                    regName.textContent = r.region;
+                    const badge = document.createElement('span');
+                    badge.className = `inline-block mt-1 px-1.5 py-0.5 rounded border text-[9px] font-bold uppercase ${r.badgeClass}`;
+                    badge.textContent = `${r.badge} • ${r.currency}`;
+                    regTd.append(regName, badge);
+
+                    // Helper for local editable fuel cell
+                    function makeLocalInputCell(kind) {
+                        const td = document.createElement('td');
+                        td.className = 'py-2.5 px-3 align-top';
+                        const wrap = document.createElement('div');
+                        wrap.className = 'flex items-center gap-1';
+                        const input = document.createElement('input');
+                        input.type = 'number';
+                        input.min = '0';
+                        input.step = r.step;
+                        input.value = String(fuelState.prices[r.id][kind]);
+                        input.setAttribute('aria-label', `${r.region} ${kind} price in ${r.currency}`);
+                        input.className = 'w-20 bg-slate-900 border border-slate-700 rounded px-2 py-1 font-mono text-xs font-bold text-white focus:outline-none focus:border-amber-400';
+                        input.addEventListener('input', () => {
+                            const v = Number(input.value);
+                            if (Number.isFinite(v) && v >= 0) {
+                                fuelState.prices[r.id][kind] = v;
+                                saveJson(FUEL_STORAGE_KEY, fuelState);
+                                updateFuelOutputs();
+                            }
+                        });
+                        const unit = document.createElement('span');
+                        unit.className = 'font-mono text-[10px] text-slate-400';
+                        unit.textContent = r.currency;
+                        wrap.append(input, unit);
+                        td.appendChild(wrap);
+                        return { td, input };
+                    }
+
+                    // Helper for live GBP output cell
+                    function makeGbpOutCell(textColor) {
+                        const td = document.createElement('td');
+                        td.className = 'py-2.5 px-3 text-right align-top whitespace-nowrap';
+                        const main = document.createElement('div');
+                        main.className = `font-mono text-xs font-extrabold ${textColor}`;
+                        const sub = document.createElement('div');
+                        sub.className = 'font-mono text-[10px] text-slate-400';
+                        const badgeEl = document.createElement('div');
+                        badgeEl.className = 'mt-0.5 hidden';
+                        td.append(main, sub, badgeEl);
+                        return { td, main, sub, badgeEl };
+                    }
+
+                    const petrolLocal = makeLocalInputCell('petrol');
+                    const petrolOut = makeGbpOutCell('text-amber-300');
+                    const dieselLocal = makeLocalInputCell('diesel');
+                    const dieselOut = makeGbpOutCell('text-teal-300');
+
+                    // Tank cost cell
+                    const tankTd = document.createElement('td');
+                    tankTd.className = 'py-2.5 px-3 text-right align-top whitespace-nowrap font-mono';
+                    const tankP = document.createElement('div');
+                    tankP.className = 'text-[11px] font-bold text-amber-200';
+                    const tankD = document.createElement('div');
+                    tankD.className = 'text-[11px] font-bold text-teal-200';
+                    const tankLocal = document.createElement('div');
+                    tankLocal.className = 'text-[9px] text-slate-500 mt-0.5';
+                    tankTd.append(tankP, tankD, tankLocal);
+
+                    // Notes cell
+                    const notesTd = document.createElement('td');
+                    notesTd.className = 'py-2.5 px-3 text-slate-400 align-top min-w-[210px]';
+                    notesTd.textContent = r.notes;
+
+                    tr.append(regTd, petrolLocal.td, petrolOut.td, dieselLocal.td, dieselOut.td, tankTd, notesTd);
+                    tbody.appendChild(tr);
+
+                    fuelDomRows[r.id] = {
+                        meta: r,
+                        petrolInput: petrolLocal.input,
+                        dieselInput: dieselLocal.input,
+                        petrolOut,
+                        dieselOut,
+                        tankP,
+                        tankD,
+                        tankLocal
+                    };
+                }
+            }
+
+            function updateFuelOutputs() {
+                const tankLabel = document.getElementById('fuel-tank-label');
+                if (tankLabel) tankLabel.textContent = String(fuelState.tankLitres);
+
+                let minPetrolId = null, minPetrolGbp = Infinity;
+                let minDieselId = null, minDieselGbp = Infinity;
+
+                const computed = {};
+                for (const r of FUEL_REGIONS) {
+                    const pLocal = fuelState.prices[r.id].petrol;
+                    const dLocal = fuelState.prices[r.id].diesel;
+                    const pGbp = convertCurrency(pLocal, r.currency, 'GBP');
+                    const dGbp = convertCurrency(dLocal, r.currency, 'GBP');
+                    const pEur = convertCurrency(pLocal, r.currency, 'EUR');
+                    const dEur = convertCurrency(dLocal, r.currency, 'EUR');
+                    computed[r.id] = { pLocal, dLocal, pGbp, dGbp, pEur, dEur };
+                    if (pGbp > 0 && pGbp < minPetrolGbp) { minPetrolGbp = pGbp; minPetrolId = r.id; }
+                    if (dGbp > 0 && dGbp < minDieselGbp) { minDieselGbp = dGbp; minDieselId = r.id; }
+                }
+
+                for (const r of FUEL_REGIONS) {
+                    const dom = fuelDomRows[r.id];
+                    const c = computed[r.id];
+                    if (!dom || !c) continue;
+
+                    dom.petrolOut.main.textContent = `£${fmtAmount(c.pGbp, 'GBP', true)} / L`;
+                    dom.petrolOut.sub.textContent = `€${fmtAmount(c.pEur, 'EUR', true)} / L`;
+                    dom.dieselOut.main.textContent = `£${fmtAmount(c.dGbp, 'GBP', true)} / L`;
+                    dom.dieselOut.sub.textContent = `€${fmtAmount(c.dEur, 'EUR', true)} / L`;
+
+                    if (r.id === minPetrolId) {
+                        dom.petrolOut.badgeEl.className = 'inline-block mt-0.5 px-1.5 py-0.5 rounded bg-emerald-950 border border-emerald-600/70 text-[9px] font-bold text-emerald-300';
+                        dom.petrolOut.badgeEl.textContent = '🏆 Cheapest Petrol';
+                    } else {
+                        dom.petrolOut.badgeEl.className = 'hidden';
+                    }
+
+                    if (r.id === minDieselId) {
+                        dom.dieselOut.badgeEl.className = 'inline-block mt-0.5 px-1.5 py-0.5 rounded bg-emerald-950 border border-emerald-600/70 text-[9px] font-bold text-emerald-300';
+                        dom.dieselOut.badgeEl.textContent = '🏆 Cheapest Diesel';
+                    } else {
+                        dom.dieselOut.badgeEl.className = 'hidden';
+                    }
+
+                    const L = fuelState.tankLitres;
+                    dom.tankP.textContent = `P: £${fmtAmount(c.pGbp * L, 'GBP', true)}`;
+                    dom.tankD.textContent = `D: £${fmtAmount(c.dGbp * L, 'GBP', true)}`;
+                    dom.tankLocal.textContent = `D: ${formatLocalPrice(c.dLocal * L, r.currency)} ${r.currency}`;
+                }
+            }
+
+            function renderAllRates() {
+                setFxStatusBadge();
+                renderFxConverter();
+                renderFxMatrix();
+                updateShoppingMadPill();
+                updateFuelOutputs();
+            }
+
+            async function fetchLiveFX() {
+                const providers = [
+                    {
+                        name: 'open.er-api',
+                        url: 'https://open.er-api.com/v6/latest/GBP',
+                        parse: (data) => {
+                            if (!data || data.result !== 'success') return null;
+                            const rates = getValidatedRates(data.rates);
+                            if (!rates) return null;
+                            const dt = data.time_last_update_utc ? new Date(data.time_last_update_utc) : new Date();
+                            const label = Number.isNaN(dt.getTime()) ? 'today' : dt.toISOString().slice(0, 10);
+                            return { rates, updatedLabel: label };
+                        }
+                    },
+                    {
+                        name: 'currency-api jsDelivr',
+                        url: 'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/gbp.json',
+                        parse: (data) => {
+                            if (!data || !data.gbp) return null;
+                            const rates = getValidatedRates(data.gbp);
+                            return rates ? { rates, updatedLabel: data.date || 'today' } : null;
+                        }
+                    },
+                    {
+                        name: 'currency-api Cloudflare',
+                        url: 'https://latest.currency-api.pages.dev/v1/currencies/gbp.json',
+                        parse: (data) => {
+                            if (!data || !data.gbp) return null;
+                            const rates = getValidatedRates(data.gbp);
+                            return rates ? { rates, updatedLabel: data.date || 'today' } : null;
+                        }
+                    }
+                ];
+
+                const prevType = fxState.statusType;
+                fxState.statusType = 'loading';
+                setFxStatusBadge();
+
+                for (const prov of providers) {
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 8000);
+                    try {
+                        const resp = await fetch(prov.url, { cache: 'no-store', signal: controller.signal });
+                        clearTimeout(timer);
+                        if (!resp.ok) continue;
+                        const data = await resp.json();
+                        const parsed = prov.parse(data);
+                        if (parsed) {
+                            fxState.rates = parsed.rates;
+                            fxState.statusType = 'live';
+                            fxState.source = prov.name;
+                            fxState.updatedLabel = parsed.updatedLabel;
+                            saveJson(FX_STORAGE_KEY, {
+                                rates: parsed.rates,
+                                source: prov.name,
+                                updatedLabel: parsed.updatedLabel,
+                                fetchedAt: Date.now()
+                            });
+                            renderAllRates();
+                            return;
+                        }
+                    } catch (_) {
+                        clearTimeout(timer);
+                    }
+                }
+
+                fxState.statusType = prevType === 'live' || cachedRates ? 'cached' : 'snapshot';
+                renderAllRates();
+            }
+
+            // Wire up FX controls
+            const fxAmount = document.getElementById('fx-amount');
+            const fxFrom = document.getElementById('fx-from');
+            const fxRefresh = document.getElementById('fx-refresh-btn');
+            const fxModeUnit = document.getElementById('fx-mode-unit');
+            const fxModeCash = document.getElementById('fx-mode-cash');
+
+            if (fxAmount) fxAmount.addEventListener('input', renderFxConverter);
+            if (fxFrom) fxFrom.addEventListener('change', renderFxConverter);
+            if (fxRefresh) fxRefresh.addEventListener('click', fetchLiveFX);
+
+            document.querySelectorAll('[data-fx-preset]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    if (fxAmount) fxAmount.value = btn.getAttribute('data-fx-preset');
+                    renderFxConverter();
+                });
+            });
+
+            function setMatrixMode(mode) {
+                fxState.mode = mode;
+                const activeCls = 'px-2.5 py-1 rounded-lg font-bold bg-emerald-600 text-white transition cursor-pointer';
+                const idleCls = 'px-2.5 py-1 rounded-lg font-bold bg-slate-950 text-slate-300 border border-slate-700 hover:bg-slate-800 transition cursor-pointer';
+                if (fxModeUnit) fxModeUnit.className = mode === 'unit' ? activeCls : idleCls;
+                if (fxModeCash) fxModeCash.className = mode === 'cash' ? activeCls : idleCls;
+                renderFxMatrix();
+            }
+            if (fxModeUnit) fxModeUnit.addEventListener('click', () => setMatrixMode('unit'));
+            if (fxModeCash) fxModeCash.addEventListener('click', () => setMatrixMode('cash'));
+
+            // Wire up Fuel controls
+            const tankInput = document.getElementById('fuel-tank-litres');
+            const resetFuelBtn = document.getElementById('fuel-reset-btn');
+            if (tankInput) {
+                tankInput.value = String(fuelState.tankLitres);
+                tankInput.addEventListener('input', () => {
+                    const v = Number(tankInput.value);
+                    if (Number.isFinite(v) && v >= 1 && v <= 500) {
+                        fuelState.tankLitres = v;
+                        saveJson(FUEL_STORAGE_KEY, fuelState);
+                        updateFuelOutputs();
+                    }
+                });
+            }
+
+            document.querySelectorAll('[data-tank-preset]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const v = Number(btn.getAttribute('data-tank-preset'));
+                    if (Number.isFinite(v) && tankInput) {
+                        tankInput.value = String(v);
+                        fuelState.tankLitres = v;
+                        saveJson(FUEL_STORAGE_KEY, fuelState);
+                        updateFuelOutputs();
+                    }
+                });
+            });
+
+            if (resetFuelBtn) {
+                resetFuelBtn.addEventListener('click', () => {
+                    const def = defaultFuelState();
+                    fuelState.tankLitres = def.tankLitres;
+                    fuelState.prices = def.prices;
+                    try { localStorage.removeItem(FUEL_STORAGE_KEY); } catch (_) {}
+                    if (tankInput) tankInput.value = String(def.tankLitres);
+                    for (const r of FUEL_REGIONS) {
+                        const dom = fuelDomRows[r.id];
+                        if (dom) {
+                            dom.petrolInput.value = String(r.petrol);
+                            dom.dieselInput.value = String(r.diesel);
+                        }
+                    }
+                    updateFuelOutputs();
+                });
+            }
+
+            initFuelTable();
+            renderAllRates();
+            fetchLiveFX();
+        })();
     </script>
 </body>
 </html>
