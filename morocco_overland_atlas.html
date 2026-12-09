@@ -987,6 +987,20 @@ button { cursor: pointer; }
         <div class="metric-box"><span class="metric-lbl">Fuel Gap</span><span id="d-fuel" class="metric-val mono" style="color:#fda4af;">-</span></div>
       </div>
 
+      <!-- Visual 3-Way Terrain Mix Guide -->
+      <div style="background:#020617;border:1px solid #1e293b;border-radius:8px;padding:6px 8px;margin-bottom:8px;">
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:#94a3b8;margin-bottom:4px;">
+          <span>Terrain Mix (Rough Est.)</span>
+          <span id="d-terrain-txt" class="mono" style="color:#cbd5e1;">-</span>
+        </div>
+        <div id="d-terrain-bar"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:10px;color:#94a3b8;margin-top:4px;">
+          <span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#64748b;margin-right:3px;"></span>🛣️ Tarmac</span>
+          <span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#c2410c;margin-right:3px;"></span>🪨 Trail / Pan</span>
+          <span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#fbbf24;margin-right:3px;"></span>🏜️ Sand / Dunes</span>
+        </div>
+      </div>
+
       <!-- Pure-SVG SRTM Elevation Graph (Zero external deps) -->
       <div style="background:#020617;border:1px solid #1e293b;border-radius:8px;padding:6px;">
         <div style="display:flex;justify-content:space-between;font-size:10px;color:#94a3b8;margin-bottom:3px;">
@@ -1028,6 +1042,7 @@ button { cursor: pointer; }
         <span class="mono" id="builder-stats">0 tracks • 0 km</span>
         <span class="mono" id="builder-dl-status" style="font-weight:700;color:#34d399;">Jan Daylight: 10.5h</span>
       </div>
+      <div id="builder-terrain-wrap" style="margin-top:5px;"></div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px;">
         <button class="btn" style="justify-content:center;" onclick="zoomDetourChain()">🎯 Preview on Map</button>
@@ -1390,6 +1405,48 @@ function getFilteredRoutes() {
   });
 }
 
+function calcTerrainMixFromKm(tarmacKm, trailKm, sandKm) {
+  const tar = Math.max(0, +tarmacKm.toFixed(1));
+  const trl = Math.max(0, +trailKm.toFixed(1));
+  const snd = Math.max(0, +sandKm.toFixed(1));
+  const tot = tar + trl + snd;
+  if (tot <= 0.01) {
+    return { tarmacKm: 0, trailKm: 0, sandKm: 0, tarmacPct: 100, trailPct: 0, sandPct: 0 };
+  }
+  let pTar = Math.round((100 * tar) / tot);
+  const pSnd = Math.round((100 * snd) / tot);
+  const pTrl = Math.max(0, 100 - pTar - pSnd);
+  if (pTar + pTrl + pSnd !== 100) pTar = Math.max(0, 100 - pTrl - pSnd);
+  return { tarmacKm: tar, trailKm: trl, sandKm: snd, tarmacPct: pTar, trailPct: pTrl, sandPct: pSnd };
+}
+
+function getRouteTerrainMix(rt) {
+  const unp = Math.max(0, rt.unpaved_km || 0);
+  const pav = Math.max(0, (rt.total_km || 0) - unp);
+  if (unp <= 0.01) return calcTerrainMixFromKm(pav, 0, 0);
+  const tags = rt.surface_tags || [];
+  let sandShare = 0.0;
+  if (tags.includes("sand")) {
+    if (tags.length === 1) sandShare = 0.85;
+    else if (tags.includes("tidal")) sandShare = 0.80;
+    else sandShare = 0.60;
+  } else if (tags.includes("chott")) {
+    sandShare = 0.25;
+  }
+  const snd = unp * sandShare;
+  const trl = unp - snd;
+  return calcTerrainMixFromKm(pav, trl, snd);
+}
+
+function renderTerrainBarHTML(mix, heightPx = 5) {
+  const tip = `Tarmac ${mix.tarmacPct}% (${mix.tarmacKm}km) | Trail ${mix.trailPct}% (${mix.trailKm}km) | Sand ${mix.sandPct}% (${mix.sandKm}km)`;
+  return `<div style="display:flex;width:100%;height:${heightPx}px;border-radius:99px;overflow:hidden;background:#1e293b;" title="${tip}">`
+    + (mix.tarmacPct > 0 ? `<div style="width:${mix.tarmacPct}%;background:#64748b;"></div>` : "")
+    + (mix.trailPct > 0 ? `<div style="width:${mix.trailPct}%;background:#c2410c;"></div>` : "")
+    + (mix.sandPct > 0 ? `<div style="width:${mix.sandPct}%;background:#fbbf24;"></div>` : "")
+    + `</div>`;
+}
+
 function onFilterChange() {
   renderRouteList();
   renderAllRoutes();
@@ -1471,6 +1528,7 @@ function renderRouteList() {
     const srcBadge = rt.source === "tmt" ? `<span class="tag tag-tarmac">TMT</span>` : (rt.source === "hat" ? `<span class="tag tag-bonus">H.A.T</span>` : "");
     const statusBadge = status === "avoid" ? `<span class="tag tag-avoid">AVOID</span>` : (status === "safe" ? `<span class="tag tag-safe">SAFE</span>` : "");
 
+    const mix = getRouteTerrainMix(rt);
     btn.innerHTML = `
       <div class="rt-top">
         <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
@@ -1482,6 +1540,7 @@ function renderRouteList() {
         <span class="mono" style="color:#94a3b8;white-space:nowrap;">${rt.total_km}km</span>
       </div>
       <div class="rt-name">${rt.name}</div>
+      ${renderTerrainBarHTML(mix, 4)}
     `;
     container.appendChild(btn);
   });
@@ -1512,6 +1571,11 @@ function selectRoute(id, doZoom = true) {
   document.getElementById("d-hr").textContent = `~${rt.est_hr}h`;
   document.getElementById("d-ele").textContent = `${rt.max_ele_m}m`;
   document.getElementById("d-fuel").textContent = `${rt.fuel_gap_km} km`;
+
+  const mix = getRouteTerrainMix(rt);
+  document.getElementById("d-terrain-txt").textContent =
+    `${mix.tarmacPct}%T (${mix.tarmacKm}km) • ${mix.trailPct}%Tr (${mix.trailKm}km) • ${mix.sandPct}%S (${mix.sandKm}km)`;
+  document.getElementById("d-terrain-bar").innerHTML = renderTerrainBarHTML(mix, 9);
 
   document.getElementById("d-summary").textContent = rt.summary;
   document.getElementById("d-notes").textContent = `⚠️ ${rt.field_notes}`;
@@ -1619,10 +1683,12 @@ function renderBuilder() {
     document.getElementById("builder-stats").textContent = "0 tracks • 0 km";
     document.getElementById("builder-dl-status").textContent = "Jan Daylight: 10.5h";
     document.getElementById("builder-dl-status").style.color = "#34d399";
+    document.getElementById("builder-terrain-wrap").innerHTML = "";
     return;
   }
 
   let totKm = 0, unpKm = 0, totHr = 0;
+  let sumTar = 0, sumTrl = 0, sumSnd = 0;
   list.innerHTML = "";
   detourChain.forEach((id, i) => {
     const rt = ROUTES_BY_ID[id];
@@ -1630,6 +1696,10 @@ function renderBuilder() {
     totKm += rt.total_km;
     unpKm += rt.unpaved_km;
     totHr += rt.est_hr;
+    const m = getRouteTerrainMix(rt);
+    sumTar += m.tarmacKm;
+    sumTrl += m.trailKm;
+    sumSnd += m.sandKm;
 
     L.polyline(rt.coords_ele.map(c => [c[0], c[1]]), {
       color: "#2dd4bf", weight: 6, opacity: 0.85
@@ -1646,6 +1716,10 @@ function renderBuilder() {
 
   document.getElementById("builder-stats").textContent =
     `${detourChain.length} seg • ${totKm.toFixed(1)} km (${unpKm.toFixed(1)} dirt) • ~${totHr.toFixed(1)}h`;
+  const comboMix = calcTerrainMixFromKm(sumTar, sumTrl, sumSnd);
+  document.getElementById("builder-terrain-wrap").innerHTML =
+    renderTerrainBarHTML(comboMix, 6)
+    + `<div class="mono" style="font-size:10px;color:#94a3b8;margin-top:3px;">Combined Mix: ${comboMix.tarmacPct}% tarmac • ${comboMix.trailPct}% trail • ${comboMix.sandPct}% sand</div>`;
   const dl = document.getElementById("builder-dl-status");
   if (totHr > 10.5) {
     dl.textContent = `⚠️ ${totHr.toFixed(1)}h > 10.5h (Split 2 Days!)`;

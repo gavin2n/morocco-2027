@@ -22,6 +22,7 @@ STAGE_META = {
         "subtitle": "Autoroute transit & Middle Atlas foothills (north of Col du Zad)",
         "surface": "100% Tarmac (A5 / A2 / N13)",
         "is_sand": False,
+        "sand_share": 0.0,
         "piste_label": "Desert Piste",
         "piste_speed": 35.0,
         "extra_piste_km": 0.0,
@@ -55,6 +56,7 @@ STAGE_META = {
         "subtitle": "Midday Col du Zad crossing, Ziz Canyon & 300m Todra limestone slot",
         "surface": "100% Tarmac (N13 / N10 / R703)",
         "is_sand": False,
+        "sand_share": 0.0,
         "piste_label": "Desert Piste",
         "piste_speed": 35.0,
         "extra_piste_km": 0.0,
@@ -91,6 +93,7 @@ STAGE_META = {
         "subtitle": "Low-altitude R113/N12 transit + 73 km Sahara sand piste into the dunes",
         "surface": "Low Tarmac (346 km) + Deep Sand & Dunes (73 km)",
         "is_sand": True,
+        "sand_share": 0.65,
         "piste_label": "Sand & Dunes",
         "piste_speed": 22.0,
         "extra_piste_km": 0.0,
@@ -129,6 +132,7 @@ STAGE_META = {
         "subtitle": "83 km Lake Iriki dry-pan crossing + 360 km fast N12 MW6 staging",
         "surface": "Iriki Pan & Piste (83 km) + Fast N12 Tarmac (360 km)",
         "is_sand": True,
+        "sand_share": 0.25,
         "piste_label": "Iriki Pan & Piste",
         "piste_speed": 28.0,
         "extra_piste_km": 0.0,
@@ -167,6 +171,7 @@ STAGE_META = {
         "subtitle": "MO4 Nov 2023 survey — 152 km paved past Labouriat + 106 km Dakar/afra/Oued Kara dirt",
         "surface": "Paved R103/Asphalt (152 km) + MO4 F6 Dirt & Chott Approach (106 km)",
         "is_sand": False,
+        "sand_share": 0.35,
         "piste_label": "MO4 F6 Piste",
         "piste_speed": 35.0,
         "extra_piste_km": 0.0,
@@ -211,6 +216,7 @@ STAGE_META = {
         "subtitle": "18 km Chott Mezwat pan crossing + 117 km N14 tarmac to Smara + 239 km to Atlantic",
         "surface": "Chott Mezwat Pan (18 km) + Paved N14 Highway (357 km)",
         "is_sand": False,
+        "sand_share": 0.25,
         "piste_label": "Chott Mezwat Pan",
         "piste_speed": 30.0,
         "extra_piste_km": 0.0,
@@ -252,6 +258,7 @@ STAGE_META = {
         "subtitle": "531 km N1 Atlantic coastal cruise via Boujdour to link up with rally",
         "surface": "100% Tarmac (N1 / RN3) + Lagoon Sand Entry",
         "is_sand": False,
+        "sand_share": 0.0,
         "piste_label": "Desert Piste",
         "piste_speed": 35.0,
         "extra_piste_km": 0.0,
@@ -286,6 +293,7 @@ STAGE_META = {
         "subtitle": "Mechanical check, air filters, provisioning & lagoon sand loop",
         "surface": "Tarmac + Lagoon Sand Tracks (19 km unpaved)",
         "is_sand": True,
+        "sand_share": 0.85,
         "piste_label": "Sand & Dunes",
         "piste_speed": 22.0,
         "extra_piste_km": 0.0,
@@ -317,6 +325,7 @@ STAGE_META = {
         "subtitle": "Final N1 southern leg to Mauritania border staging & guide briefing",
         "surface": "100% Tarmac (RN3 / N1 — TAH 1)",
         "is_sand": False,
+        "sand_share": 0.0,
         "piste_label": "Desert Piste",
         "piste_speed": 35.0,
         "extra_piste_km": 0.0,
@@ -346,8 +355,31 @@ STAGE_META = {
 }
 
 
+def calc_terrain_mix(tarmac_km: float, unp_km: float, sand_share: float = 0.0) -> dict:
+    """Split distance into rough 3-tier Tarmac / Trail-Pan / Sand km & percentages."""
+    tarmac = round(max(0.0, tarmac_km), 1)
+    sand = round(max(0.0, unp_km * sand_share), 1)
+    trail = round(max(0.0, unp_km - sand), 1)
+    tot = tarmac + trail + sand
+    if tot <= 0.01:
+        return {"tarmac_km": 0.0, "trail_km": 0.0, "sand_km": 0.0, "tarmac_pct": 100, "trail_pct": 0, "sand_pct": 0}
+    p_tar = int(round(100.0 * tarmac / tot))
+    p_snd = int(round(100.0 * sand / tot))
+    p_trl = max(0, 100 - p_tar - p_snd)
+    if p_tar + p_trl + p_snd != 100:
+        p_tar = max(0, 100 - p_trl - p_snd)
+    return {
+        "tarmac_km": tarmac,
+        "trail_km": trail,
+        "sand_km": sand,
+        "tarmac_pct": p_tar,
+        "trail_pct": p_trl,
+        "sand_pct": p_snd,
+    }
+
+
 def compute_realistic_time(
-    brk, is_sand, extra_piste_km, overhead_hr, piste_speed=35.0, is_primary=True, leg_rules=None, legs_meta=None
+    brk, is_sand, extra_piste_km, overhead_hr, piste_speed=35.0, is_primary=True, leg_rules=None, legs_meta=None, sand_share=0.0
 ):
     """Compute realistic 4x4 overland driving & total times from OSM road breakdown."""
     if is_primary and leg_rules and legs_meta and len(leg_rules) == len(legs_meta):
@@ -380,6 +412,7 @@ def compute_realistic_time(
             "drive_hr": round(drive_hr, 1),
             "total_hr": round(drive_hr + oh, 1),
             "overhead_hr": round(oh, 1),
+            "terrain_mix": calc_terrain_mix(mot + nat + reg, unp, sand_share),
             "effective_breakdown": {
                 "motorway_km": round(mot, 1),
                 "national_km": round(nat, 1),
@@ -409,6 +442,7 @@ def compute_realistic_time(
         "drive_hr": round(drive_hr, 1),
         "total_hr": round(drive_hr + oh, 1),
         "overhead_hr": round(oh, 1),
+        "terrain_mix": calc_terrain_mix(mot + nat + reg, unp, sand_share if is_primary else 0.0),
         "effective_breakdown": {
             "motorway_km": round(mot, 1),
             "national_km": round(nat, 1),
@@ -489,6 +523,7 @@ def build_dashboard_and_gpx(osm_json_path, stage_meta, html_out, gpx_out, config
             is_primary=True,
             leg_rules=meta.get("leg_speed_rules"),
             legs_meta=p.get("legs_meta"),
+            sand_share=meta.get("sand_share", 0.0),
         )
         stage_obj = {
             "day": day,
@@ -686,6 +721,19 @@ def build_dashboard_and_gpx(osm_json_path, stage_meta, html_out, gpx_out, config
                         <div id="detail-dl-bar" class="h-full rounded-full transition-all duration-300" style="width: 50%"></div>
                     </div>
                     <div id="detail-overhead-note" class="text-[10px] text-slate-400 leading-snug"></div>
+                    <!-- Visual 3-Way Terrain Mix Guide -->
+                    <div class="pt-1.5 border-t border-slate-800/80 space-y-1">
+                        <div class="flex justify-between items-center text-[10px]">
+                            <span class="text-slate-400 font-semibold">Terrain Mix (Rough Est.)</span>
+                            <span id="detail-terrain-text" class="font-mono text-slate-300">-</span>
+                        </div>
+                        <div id="detail-terrain-bar" class="w-full h-2.5 rounded-full overflow-hidden flex bg-slate-800"></div>
+                        <div class="flex flex-wrap gap-3 text-[10px] text-slate-400">
+                            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-sm inline-block" style="background:#64748b"></span>🛣️ Tarmac</span>
+                            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-sm inline-block" style="background:#c2410c"></span>🪨 Trail / Pan</span>
+                            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-sm inline-block" style="background:#fbbf24"></span>🏜️ Sand / Dunes</span>
+                        </div>
+                    </div>
                     <!-- Surface Breakdown Pills -->
                     <div id="detail-surface-pills" class="flex flex-wrap gap-1.5 pt-1 border-t border-slate-800/80 text-[10px] font-mono"></div>
                 </div>
@@ -889,6 +937,7 @@ def build_dashboard_and_gpx(osm_json_path, stage_meta, html_out, gpx_out, config
                     : "bg-slate-950 border-slate-800 text-slate-300 hover:bg-slate-800"
                 }}`;
                 const shortDest = stage.title.includes(' to ') ? stage.title.split(' to ')[1] : stage.title;
+                const tm = stage.primary.timing.terrain_mix || {{tarmac_pct:100, trail_pct:0, sand_pct:0}};
                 btn.innerHTML = `
                     <div class="flex items-center justify-between text-[10px]">
                         <span class="font-extrabold text-amber-400 flex items-center gap-1">
@@ -897,6 +946,11 @@ def build_dashboard_and_gpx(osm_json_path, stage_meta, html_out, gpx_out, config
                         <span class="text-slate-400 font-mono">${{Math.round(stage.primary.total_km)}}km</span>
                     </div>
                     <div class="text-[11px] font-semibold truncate mt-0.5">${{shortDest}}</div>
+                    <div class="w-full h-1 rounded-full overflow-hidden flex bg-slate-800 mt-1" title="Tarmac ${{tm.tarmac_pct}}% | Trail ${{tm.trail_pct}}% | Sand ${{tm.sand_pct}}%">
+                        ${{tm.tarmac_pct > 0 ? `<div style="width:${{tm.tarmac_pct}}%;background:#64748b"></div>` : ''}}
+                        ${{tm.trail_pct > 0 ? `<div style="width:${{tm.trail_pct}}%;background:#c2410c"></div>` : ''}}
+                        ${{tm.sand_pct > 0 ? `<div style="width:${{tm.sand_pct}}%;background:#fbbf24"></div>` : ''}}
+                    </div>
                 `;
                 container.appendChild(btn);
             }});
@@ -948,6 +1002,15 @@ def build_dashboard_and_gpx(osm_json_path, stage_meta, html_out, gpx_out, config
             }}
             bar.style.width = `${{pct}}%`;
             document.getElementById("detail-overhead-note").innerText = `Includes +${{adj.overhead}}h ops overhead: ${{stage.overheadNote}}`;
+
+            // Terrain Mix Visual Guide
+            const tm = stage.primary.timing.terrain_mix || {{tarmac_km: stage.primary.total_km, trail_km: 0, sand_km: 0, tarmac_pct: 100, trail_pct: 0, sand_pct: 0}};
+            document.getElementById("detail-terrain-text").innerText =
+                `${{tm.tarmac_pct}}% tarmac (${{tm.tarmac_km}}km) • ${{tm.trail_pct}}% trail (${{tm.trail_km}}km) • ${{tm.sand_pct}}% sand (${{tm.sand_km}}km)`;
+            document.getElementById("detail-terrain-bar").innerHTML =
+                (tm.tarmac_pct > 0 ? `<div style="width:${{tm.tarmac_pct}}%;background:#64748b" title="Tarmac: ${{tm.tarmac_km}} km"></div>` : '') +
+                (tm.trail_pct > 0 ? `<div style="width:${{tm.trail_pct}}%;background:#c2410c" title="Trail/Pan: ${{tm.trail_km}} km"></div>` : '') +
+                (tm.sand_pct > 0 ? `<div style="width:${{tm.sand_pct}}%;background:#fbbf24" title="Sand/Dunes: ${{tm.sand_km}} km"></div>` : '');
 
             // Surface Breakdown Pills
             const brk = stage.primary.timing.effective_breakdown;
@@ -1317,18 +1380,23 @@ def build_dashboard_and_gpx(osm_json_path, stage_meta, html_out, gpx_out, config
     print(f"Wrote upgraded HTML dashboard: {html_out} ({len(html_doc)//1024} KB)")
 
     print(f"\n=== VERIFIED SUMMARY ({badge}) ===")
-    tot_km = 0.0
+    tot_km = tot_tar = tot_trl = tot_snd = 0.0
     for st in compiled:
         p = st["primary"]
         t = p["timing"]
+        tm = t["terrain_mix"]
         tot_km += p["total_km"]
+        tot_tar += tm["tarmac_km"]
+        tot_trl += tm["trail_km"]
+        tot_snd += tm["sand_km"]
         flag = "OVER-DAY" if t["total_hr"] > st["daylightHr"] else ("TIGHT" if t["total_hr"] > st["daylightHr"] - 1.0 else "OK")
         print(
             f"Day {st['day']}: {p['total_km']:5.1f} km | Drive {t['drive_hr']:4.1f}h + Ops {t['overhead_hr']:3.1f}h = "
             f"{t['total_hr']:4.1f}h / {st['daylightHr']}h dl [{flag:8s}] | "
-            f"MaxEle {p['max_ele_m']:4d}m (+{p['ascent_m']:4d}m) | Pts={len(p['coords_ele']):3d} (raw {p['raw_osm_pts']})"
+            f"Mix {tm['tarmac_pct']:3d}%T/{tm['trail_pct']:2d}%Tr/{tm['sand_pct']:2d}%S ({tm['tarmac_km']:.0f}/{tm['trail_km']:.0f}/{tm['sand_km']:.0f}km)"
         )
-    print(f"TOTAL PRIMARY OSM DISTANCE: {tot_km:.1f} km")
+    all_mix = calc_terrain_mix(tot_tar, tot_trl + tot_snd, tot_snd / max(0.01, tot_trl + tot_snd) if (tot_trl + tot_snd) > 0 else 0.0)
+    print(f"TOTAL PRIMARY OSM DISTANCE: {tot_km:.1f} km | TERRAIN: Tarmac {tot_tar:.1f}km ({all_mix['tarmac_pct']}%) | Trail {tot_trl:.1f}km ({all_mix['trail_pct']}%) | Sand {tot_snd:.1f}km ({all_mix['sand_pct']}%)")
     return compiled
 
 
