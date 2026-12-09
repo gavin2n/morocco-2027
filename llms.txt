@@ -5,7 +5,7 @@
 > Dates: Jan 20–28, 2027 (9 days, Tanger Med -> Bir Gandouz / Hotel Barbas, Mauritania border staging)
 
 ## 1. Canonical Files
-- Route Hub & Provenance Overview: `index.html`
+- Route Hub & Provenance Overview: `index.html` (including `#shopping-appendix` field shopping & non-tourist souk guide)
 - Option 3 — Grand Sahara Hybrid (Best of Both): `morocco_2027_osm_hybrid_v3.html` + `Morocco_2027_OSM_Hybrid_v3.gpx` (`3,583.1 km` total, `575.8 km` sand/piste/F6, `57` wpts, `18` tracks, `3,608` `<trkpt>` w/ `<ele>`)
 - Option 2 — Max-Sand Variant (Zero F6 Frontier Gamble): `morocco_2027_osm_max_sand.html` + `Morocco_2027_OSM_Max_Sand.gpx` (`3,565.9 km` total, `464.5 km` dunes/oueds/lagoons, `53` wpts, `16` tracks, `3,205` `<trkpt>` w/ `<ele>`)
 - Option 1 — Baseline v2 (MO4 F6 Corrected): `morocco_2027_osm_expedition_master.html` + `Morocco_2027_OSM_Master_Expedition.gpx` (`3,276.1 km` total, `298.7 km` unpaved, `54` wpts, `15` tracks, `2,958` `<trkpt>` w/ `<ele>`)
