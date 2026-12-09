@@ -5,8 +5,8 @@ Interactive topographic maps, SRTM elevation profiles, realistic late-January da
 ## Live Hub & Routes Included
 
 - **Route Hub & Provenance:** [https://gavin2n.github.io/morocco-2027/](https://gavin2n.github.io/morocco-2027/) (`index.html`)
-- **Offline MO4 Piste Atlas (`morocco_overland_atlas.html` + `Morocco_Overland_Chris_Scott_OSM_Appendix.gpx`):**
-  - 100% standalone single-file HTML (`370 KB`, zero external CDN dependencies) with embedded Leaflet 1.9.4, vector coastline/highway basemap, **30 OSM-correlated *Morocco Overland* pistes & tarmac escapes**, 6 weather/contingency simulators (Snow / Flood / Military / Tide / Behind Clock), 3-variant overlays, and an offline custom Detour GPX stitcher.
+- **Offline MO4 / TMT / H.A.T Piste Atlas (`morocco_overland_atlas.html` + `Morocco_Overland_Chris_Scott_OSM_Appendix.gpx`):**
+  - 100% standalone single-file HTML (`591 KB`, zero external CDN dependencies) with embedded Leaflet 1.9.4, vector coastline/highway basemap, and **105 routes (16,773 km)** spanning **Official Trans Morocco Trail v4.13 (33 tracks, A–Z)**, **High Atlas Traverse v2.27 (6 tracks, H0–H4)**, **66 MO4 8-region OSM corridors**, and **62 danger/fuel POIs**, plus 6 weather/contingency simulators, 3-variant overlays, region filters, and an offline Detour GPX stitcher.
 - **Option 3 — Grand Sahara Hybrid (`morocco_2027_osm_hybrid_v3.html` + `Morocco_2027_OSM_Hybrid_v3.gpx`):**
   - **3,583.1 km** total | **575.8 km** sand + MO4 F6 dirt/chott (Erg Chebbi, Ouzina, Ramlia, Maïder/Ktawa, Erg Chigaga, Lake Iriki, **1-day MO4 F6 Assa–Chott Mezwat–Smara**, Dune Blanche, Porto Rico & Sebkhet Imlili).
 - **Option 2 — Max-Sand Variant (`morocco_2027_osm_max_sand.html` + `Morocco_2027_OSM_Max_Sand.gpx`):**
@@ -26,7 +26,7 @@ Interactive topographic maps, SRTM elevation profiles, realistic late-January da
 python3 fetch_osm_routes.py     # Fetch Baseline v2 (MO4 F6) via Valhalla + SRTM
 python3 fetch_max_sand.py       # Fetch Max-Sand via Valhalla + SRTM
 python3 fetch_hybrid_v3.py      # Fetch Hybrid v3 via Valhalla + SRTM
-python3 fetch_mo_atlas.py       # Fetch 30 MO4 Atlas pistes + Natural Earth outlines
+python3 fetch_mo_atlas.py       # Fetch 66 8-region MO4 corridors + ingest official TMT v4.13 & HAT v2.27 GPXs
 python3 build_expedition_app.py # Build Baseline v2 HTML + GPX
 python3 build_max_sand_app.py   # Build Max-Sand HTML + GPX
 python3 build_hybrid_v3_app.py  # Build Hybrid v3 HTML + GPX

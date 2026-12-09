@@ -25,12 +25,13 @@ def xml_esc(s: str) -> str:
 
 def build_appendix_gpx(atlas: dict) -> str:
     """Build and XML-validate a strict GPX 1.1 containing all 30 Atlas routes + hubs."""
+    title = f"Morocco Overland — Chris Scott Piste Atlas ({len(atlas['routes'])} Routes)"
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<gpx version="1.1" creator="Morocco 2027 Chris Scott OSM Piste Atlas" '
         'xmlns="http://www.topografix.com/GPX/1/1">',
         "  <metadata>",
-        f"    <name>{xml_esc('Morocco Overland — Chris Scott OSM Piste Appendix (30 Routes)')}</name>",
+        f"    <name>{xml_esc(title)}</name>",
         f"    <desc>{xml_esc('OpenStreetMap-correlated pistes, bailouts, and tarmac escape spines with SRTM <ele> profiles for offline contingency planning.')}</desc>",
         "  </metadata>",
     ]
@@ -292,11 +293,11 @@ button { cursor: pointer; }
       </div>
       <div class="title-block">
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-          <span class="badge-title">Offline Piste Atlas • 30 Routes</span>
+          <span id="hdr-route-badge" class="badge-title">Offline Piste Atlas • 105 Routes</span>
           <span id="net-status" class="status-chip">Checking network...</span>
         </div>
-        <h1>Chris Scott <em>Morocco Overland</em> OSM Appendix &amp; Contingency Planner</h1>
-        <p>Verified MO4 Far West (F1–F7) + High Atlas, Saghro, Ouzina/Ramlia, Chigaga/Iriki &amp; Atlantic escape corridors • Works 100% offline</p>
+        <h1>Chris Scott <em>Morocco Overland</em>, TMT &amp; H.A.T Offline Piste Atlas</h1>
+        <p>Official TMT v4.13 (33) + High Atlas Traverse v2.27 (6) + 8-Region MO4 OSM Corridors (66, incl. photo-verified Far West F1–F8)</p>
       </div>
     </div>
 
@@ -307,7 +308,7 @@ button { cursor: pointer; }
         <option value="sat">🛰️ Esri World Satellite (Online)</option>
         <option value="osm">🗺️ OpenStreetMap (Online)</option>
       </select>
-      <button class="btn btn-emerald" onclick="downloadAllAtlasGPX()">📥 All 30 Pistes GPX</button>
+      <button id="btn-all-gpx" class="btn btn-emerald" onclick="downloadAllAtlasGPX()">📥 All Pistes GPX</button>
       <button class="btn btn-indigo" onclick="saveOfflineHTML()">💾 Save Offline HTML</button>
     </div>
   </div>
@@ -316,20 +317,27 @@ button { cursor: pointer; }
 <section class="control-strip">
   <div class="control-inner">
     <div class="chip-group">
-      <span class="strip-lbl">Weather / Contingency Simulator:</span>
-      <button class="chip active-normal" id="scen-none" onclick="setScenario('none')">✨ Normal (All 30)</button>
-      <button class="chip" id="scen-snow" onclick="setScenario('snow')">❄️ Atlas Snow (&gt;1,800m)</button>
-      <button class="chip" id="scen-flood" onclick="setScenario('flood')">🌧️ Desert Rain / Flood</button>
-      <button class="chip" id="scen-military" onclick="setScenario('military')">🚧 F6 Checkpoint Turnback</button>
+      <span class="strip-lbl">Scenario:</span>
+      <button class="chip active-normal" id="scen-none" onclick="setScenario('none')">✨ Normal</button>
+      <button class="chip" id="scen-snow" onclick="setScenario('snow')">❄️ Snow (&gt;1.8km)</button>
+      <button class="chip" id="scen-flood" onclick="setScenario('flood')">🌧️ Flood</button>
+      <button class="chip" id="scen-military" onclick="setScenario('military')">🚧 F6 Check</button>
       <button class="chip" id="scen-tide" onclick="setScenario('tide')">🌊 High Tide</button>
-      <button class="chip" id="scen-time" onclick="setScenario('time')">⏱️ Behind Clock / Recovery</button>
+      <button class="chip" id="scen-time" onclick="setScenario('time')">⏱️ Fast Escape</button>
     </div>
     <div class="chip-group">
-      <span class="strip-lbl">Expedition Overlay:</span>
+      <span class="strip-lbl">Layers:</span>
+      <button class="chip active-overlay" id="src-mo4_osm" onclick="toggleSource('mo4_osm')">🟠 MO4/OSM</button>
+      <button class="chip active-overlay" id="src-tmt" onclick="toggleSource('tmt')">🩵 TMT v4.13</button>
+      <button class="chip active-overlay" id="src-hat" onclick="toggleSource('hat')">🟣 H.A.T v2.27</button>
+      <button class="chip" id="src-pois" onclick="toggleFieldPois()">⚠️ Field POIs</button>
+    </div>
+    <div class="chip-group">
+      <span class="strip-lbl">Ref:</span>
       <button class="chip active-overlay" id="ov-hybrid" onclick="setOverlay('hybrid')">Hybrid v3</button>
       <button class="chip" id="ov-maxsand" onclick="setOverlay('maxsand')">Max-Sand</button>
       <button class="chip" id="ov-baseline" onclick="setOverlay('baseline')">Baseline v2</button>
-      <button class="chip" id="ov-none" onclick="setOverlay('none')">Hide Overlay</button>
+      <button class="chip" id="ov-none" onclick="setOverlay('none')">Hide</button>
     </div>
   </div>
 </section>
@@ -340,17 +348,29 @@ button { cursor: pointer; }
     <!-- Filter & List -->
     <div class="card">
       <div class="filter-row">
-        <input id="search-input" class="search-input" type="text" placeholder="Search piste, MO4 code (F6, Ouzina, Saghro, Iriki)..." oninput="renderRouteList()">
-        <button class="btn" onclick="fitAllRoutes()">Fit All</button>
+        <input id="search-input" class="search-input" type="text" placeholder="Search piste, MO4/TMT code (F6, S1, TMT K, Saghro, Figuig)..." oninput="onFilterChange()">
+        <button class="btn" onclick="fitFilteredRoutes()">Fit</button>
+        <button class="btn btn-emerald" title="Export currently filtered routes as GPX" onclick="downloadFilteredGPX()">📥 Filter GPX</button>
+      </div>
+      <div class="filter-row" style="align-items:center;">
+        <select id="zone-select" class="select-dark" style="flex:1;min-width:0;" onchange="onFilterChange()">
+          <option value="all">All 8 MO4 Regions + TMT &amp; H.A.T</option>
+        </select>
+        <label style="font-size:10px;color:#cbd5e1;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;cursor:pointer;">
+          <input type="checkbox" id="isolate-map-cb" onchange="renderAllRoutes()"> Map matches filter
+        </label>
       </div>
       <div class="role-tabs">
-        <button class="role-tab active" id="tab-all" onclick="setRoleFilter('all')">All (30)</button>
-        <button class="role-tab" id="tab-primary_piste" onclick="setRoleFilter('primary_piste')">Primary Pistes</button>
+        <button class="role-tab active" id="tab-all" onclick="setRoleFilter('all')">All</button>
+        <button class="role-tab" id="tab-primary_piste" onclick="setRoleFilter('primary_piste')">Primary</button>
         <button class="role-tab" id="tab-bailout" onclick="setRoleFilter('bailout')">Bailouts</button>
-        <button class="role-tab" id="tab-tarmac_escape" onclick="setRoleFilter('tarmac_escape')">Tarmac Escapes</button>
-        <button class="role-tab" id="tab-bonus_loop" onclick="setRoleFilter('bonus_loop')">Bonus Loops</button>
-        <button class="role-tab" id="tab-mo4" onclick="setRoleFilter('mo4')">MO4 Book-Verified</button>
+        <button class="role-tab" id="tab-tarmac_escape" onclick="setRoleFilter('tarmac_escape')">Tarmac</button>
+        <button class="role-tab" id="tab-bonus_loop" onclick="setRoleFilter('bonus_loop')">Loops</button>
+        <button class="role-tab" id="tab-mo4" onclick="setRoleFilter('mo4')">MO4 Verified</button>
+        <button class="role-tab" id="tab-tmt" onclick="setRoleFilter('tmt')">TMT (33)</button>
+        <button class="role-tab" id="tab-hat" onclick="setRoleFilter('hat')">H.A.T (6)</button>
       </div>
+      <div id="route-list-count" style="font-size:10px;color:#94a3b8;margin-bottom:4px;" class="mono">-</div>
       <div id="route-list" class="route-list"></div>
     </div>
 
@@ -450,19 +470,20 @@ button { cursor: pointer; }
     <div class="map-wrap">
       <div id="map"></div>
       <div class="map-legend">
-        <div style="font-weight:800;color:#fff;border-bottom:1px solid #334155;padding-bottom:3px;margin-bottom:3px;">MO4 Piste Atlas Legend</div>
-        <div class="leg-row"><span class="leg-line" style="background:#fbbf24;height:4px;"></span> Selected Piste / Escape</div>
-        <div class="leg-row"><span class="leg-line" style="background:#f97316;border-top:2px dashed #fdba74;"></span> Primary Desert Piste</div>
-        <div class="leg-row"><span class="leg-line" style="background:#10b981;"></span> Bailout / Safe Contingency</div>
+        <div style="font-weight:800;color:#fff;border-bottom:1px solid #334155;padding-bottom:3px;margin-bottom:3px;">Piste Atlas Legend</div>
+        <div class="leg-row"><span class="leg-line" style="background:#fbbf24;height:4px;"></span> Selected Route</div>
+        <div class="leg-row"><span class="leg-line" style="background:#f97316;border-top:2px dashed #fdba74;"></span> MO4 / OSM Piste</div>
+        <div class="leg-row"><span class="leg-line" style="background:#06b6d4;"></span> Official TMT v4.13 (A–Z)</div>
+        <div class="leg-row"><span class="leg-line" style="background:#d946ef;"></span> Official H.A.T v2.27 (H0–H4)</div>
+        <div class="leg-row"><span class="leg-line" style="background:#10b981;"></span> Bailout / Safe Escape</div>
         <div class="leg-row"><span class="leg-line" style="background:#38bdf8;"></span> All-Weather Tarmac Spine</div>
-        <div class="leg-row"><span class="leg-line" style="background:#a855f7;"></span> Bonus Sand / Tide Loop</div>
-        <div class="leg-row"><span class="leg-line" style="background:#14b8a6;border-top:2px dashed #5eead4;"></span> Active Expedition Reference</div>
+        <div class="leg-row"><span class="leg-line" style="background:#14b8a6;border-top:2px dashed #5eead4;"></span> Expedition Reference</div>
       </div>
     </div>
 
     <div class="card" style="font-size:11px;color:#94a3b8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">
-      <span><strong>Provenance:</strong> Far West F1, F4, F5, F6 &amp; F7 cross-checked against <em>Morocco Overland 4</em> pp. 266 &amp; 268 (Nov 2023 survey); Atlas/Saghro/Sahara corridors compiled via Valhalla OpenStreetMap + SRTM (<a href="./llms.txt" style="color:#818cf8;text-decoration:underline;">llms.txt</a>).</span>
-      <span class="mono">Offline Vector Topo + PWA Ready</span>
+      <span><strong>Sources &amp; Credits:</strong> Official GPX tracks for <strong>Trans Morocco Trail (v4.13)</strong> &amp; <strong>High Atlas Traverse (v2.27)</strong> by <strong>Chris Scott &amp; Ed Gill</strong> (<a href="https://transmoroccotrail.org" target="_blank" style="color:#38bdf8;text-decoration:underline;">transmoroccotrail.org</a>, <a href="https://motorcycleadventures.eu/tmt/" target="_blank" style="color:#38bdf8;text-decoration:underline;">motorcycleadventures.eu</a>); Far West F1–F8 photo-verified from <em>Morocco Overland 4</em> pp. 266/268; regional corridors routed via Valhalla OSM + SRTM (<a href="./llms.txt" style="color:#818cf8;text-decoration:underline;">llms.txt</a>).</span>
+      <span class="mono">Offline Vector + PWA Ready</span>
     </div>
   </section>
 </main>
@@ -483,6 +504,7 @@ let map;
 let tileLayerOnline = null;
 let offlineLandGroup = L.layerGroup();
 let hubsGroup = L.layerGroup();
+let poisGroup = L.layerGroup();
 let overlayGroup = L.layerGroup();
 let routesGroup = L.layerGroup();
 let builderGroup = L.layerGroup();
@@ -492,6 +514,8 @@ let activeScenario = "none";
 let activePlaybookId = "pb-snow";
 let activeRoleFilter = "all";
 let activeOverlay = "hybrid";
+let visibleSources = { mo4_osm: true, tmt: true, hat: true };
+let showFieldPois = false;
 let detourChain = [];
 
 const TILE_URLS = {
@@ -501,6 +525,7 @@ const TILE_URLS = {
 };
 
 document.addEventListener("DOMContentLoaded", () => {
+  initCountsAndZones();
   initMap();
   updateNetStatus();
   window.addEventListener("online", updateNetStatus);
@@ -517,6 +542,34 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
+function initCountsAndZones() {
+  const cMo4 = ROUTES.filter(r => r.source === "mo4_osm").length;
+  const cTmt = ROUTES.filter(r => r.source === "tmt").length;
+  const cHat = ROUTES.filter(r => r.source === "hat").length;
+  const cPois = (ATLAS.field_pois || []).length;
+
+  document.getElementById("hdr-route-badge").textContent = `Offline Piste Atlas • ${ROUTES.length} Routes`;
+  document.getElementById("btn-all-gpx").textContent = `📥 All ${ROUTES.length} GPX`;
+  document.getElementById("src-mo4_osm").textContent = `🟠 MO4/OSM (${cMo4})`;
+  document.getElementById("src-tmt").textContent = `🩵 TMT v4.13 (${cTmt})`;
+  document.getElementById("src-hat").textContent = `🟣 H.A.T v2.27 (${cHat})`;
+  document.getElementById("src-pois").textContent = `⚠️ POIs (${cPois})`;
+  document.getElementById("tab-all").textContent = `All (${ROUTES.length})`;
+  document.getElementById("tab-tmt").textContent = `TMT (${cTmt})`;
+  document.getElementById("tab-hat").textContent = `H.A.T (${cHat})`;
+
+  const sel = document.getElementById("zone-select");
+  const zoneCounts = new Map();
+  ROUTES.forEach(r => zoneCounts.set(r.zone, (zoneCounts.get(r.zone) || 0) + 1));
+  sel.innerHTML = `<option value="all">All Regions + Official TMT/H.A.T (${ROUTES.length})</option>`;
+  for (const [z, cnt] of zoneCounts.entries()) {
+    const opt = document.createElement("option");
+    opt.value = z;
+    opt.textContent = `${z} (${cnt})`;
+    sel.appendChild(opt);
+  }
+}
+
 function updateNetStatus() {
   const el = document.getElementById("net-status");
   if (navigator.onLine) {
@@ -531,8 +584,9 @@ function updateNetStatus() {
 }
 
 function initMap() {
-  map = L.map("map", { center: [28.6, -9.2], zoom: 6, preferCanvas: true });
+  map = L.map("map", { center: [29.6, -7.8], zoom: 6, preferCanvas: true });
   buildOfflineVectorLayer();
+  buildFieldPoisLayer();
   overlayGroup.addTo(map);
   routesGroup.addTo(map);
   builderGroup.addTo(map);
@@ -577,6 +631,37 @@ function buildOfflineVectorLayer() {
     m.bindTooltip(`<b>${h.name}</b><br>${h.note}`, { direction: "top" });
     m.addTo(hubsGroup);
   });
+}
+
+function buildFieldPoisLayer() {
+  poisGroup.clearLayers();
+  (ATLAS.field_pois || []).forEach(p => {
+    const isHaz = p.kind === "hazard";
+    const m = L.circleMarker([p.lat, p.lon], {
+      radius: isHaz ? 4 : 3.5,
+      color: "#020617",
+      weight: 1,
+      fillColor: isHaz ? "#fb7185" : "#22c55e",
+      fillOpacity: 0.9
+    });
+    m.bindTooltip(`<b>[${p.src} ${isHaz ? "⚠️ Hazard" : "⛽ Fuel"}]</b> ${p.name}`, { direction: "top" });
+    m.addTo(poisGroup);
+  });
+}
+
+function toggleSource(src) {
+  visibleSources[src] = !visibleSources[src];
+  const el = document.getElementById(`src-${src}`);
+  el.className = visibleSources[src] ? "chip active-overlay" : "chip";
+  renderAllRoutes();
+}
+
+function toggleFieldPois() {
+  showFieldPois = !showFieldPois;
+  const el = document.getElementById("src-pois");
+  el.className = showFieldPois ? "chip active-scen" : "chip";
+  if (showFieldPois) poisGroup.addTo(map);
+  else map.removeLayer(poisGroup);
 }
 
 function switchBaseLayer(key) {
@@ -691,31 +776,62 @@ function renderOverlay() {
   });
 }
 
-function roleColor(role) {
-  if (role === "primary_piste") return "#f97316";
-  if (role === "bailout") return "#10b981";
-  if (role === "tarmac_escape") return "#38bdf8";
+function getFilteredRoutes() {
+  const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
+  const zoneVal = (document.getElementById("zone-select").value || "all");
+  return ROUTES.filter(rt => {
+    if (zoneVal !== "all" && rt.zone !== zoneVal) return false;
+    if (activeRoleFilter === "mo4" && rt.mo_badge !== "MO4 Photo-Verified") return false;
+    else if (activeRoleFilter === "tmt" && rt.source !== "tmt") return false;
+    else if (activeRoleFilter === "hat" && rt.source !== "hat") return false;
+    else if (!["all", "mo4", "tmt", "hat"].includes(activeRoleFilter) && rt.role !== activeRoleFilter) return false;
+    if (q) {
+      const hay = `${rt.id} ${rt.code} ${rt.name} ${rt.mo_ref} ${rt.zone} ${rt.summary} ${rt.field_notes}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function onFilterChange() {
+  renderRouteList();
+  renderAllRoutes();
+}
+
+function roleColor(rt) {
+  if (rt.source === "tmt") return rt.role === "bailout" ? "#10b981" : "#06b6d4";
+  if (rt.source === "hat") return rt.role === "bailout" ? "#10b981" : "#d946ef";
+  if (rt.role === "primary_piste") return "#f97316";
+  if (rt.role === "bailout") return "#10b981";
+  if (rt.role === "tarmac_escape") return "#38bdf8";
   return "#a855f7";
 }
 
 function renderAllRoutes() {
   routesGroup.clearLayers();
+  const isolate = document.getElementById("isolate-map-cb").checked;
+  const allowedIds = isolate ? new Set(getFilteredRoutes().map(r => r.id)) : null;
+
   ROUTES.forEach(rt => {
     const isSel = rt.id === selectedId;
+    if (!isSel) {
+      if (!visibleSources[rt.source]) return;
+      if (allowedIds && !allowedIds.has(rt.id)) return;
+    }
     const status = getScenarioRule(rt);
-    let color = roleColor(rt.role);
-    let weight = isSel ? 5 : 2.8;
-    let opacity = isSel ? 1.0 : 0.72;
-    let dashArray = rt.role === "primary_piste" ? "7, 5" : (rt.role === "bonus_loop" ? "4, 4" : null);
+    let color = roleColor(rt);
+    let weight = isSel ? 5.5 : (rt.source === "mo4_osm" ? 2.5 : 2.8);
+    let opacity = isSel ? 1.0 : (rt.source === "mo4_osm" ? 0.65 : 0.78);
+    let dashArray = (rt.role === "primary_piste" && rt.source === "mo4_osm") ? "7, 5" : (rt.role === "bonus_loop" ? "4, 4" : null);
 
     if (status === "avoid") {
-      color = "#f43f5e"; dashArray = "5, 6"; opacity = isSel ? 1.0 : 0.75;
+      color = "#f43f5e"; dashArray = "5, 6"; opacity = isSel ? 1.0 : 0.78;
     } else if (status === "safe") {
       color = "#10b981"; weight = isSel ? 5.5 : 3.8; opacity = 0.95; dashArray = null;
     }
     if (isSel) {
       L.polyline(rt.coords_ele.map(c => [c[0], c[1]]), {
-        color: "#020617", weight: 8, opacity: 0.8
+        color: "#020617", weight: 8, opacity: 0.85
       }).addTo(routesGroup);
       color = "#fbbf24";
     }
@@ -723,7 +839,7 @@ function renderAllRoutes() {
       color, weight, opacity, dashArray
     });
     line.on("click", () => selectRoute(rt.id, false));
-    line.bindTooltip(`<b>${rt.code}</b> — ${rt.name} (${rt.total_km} km | ${rt.unpaved_km} unpaved)`, { sticky: true });
+    line.bindTooltip(`<b>${rt.code}</b> — ${rt.name} (${rt.total_km} km | ${rt.unpaved_km} dirts)`, { sticky: true });
     line.addTo(routesGroup);
   });
 }
@@ -732,23 +848,16 @@ function setRoleFilter(role) {
   activeRoleFilter = role;
   document.querySelectorAll(".role-tab").forEach(el => el.classList.remove("active"));
   document.getElementById(`tab-${role}`).classList.add("active");
-  renderRouteList();
+  onFilterChange();
 }
 
 function renderRouteList() {
-  const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
   const container = document.getElementById("route-list");
   container.innerHTML = "";
-
-  const filtered = ROUTES.filter(rt => {
-    if (activeRoleFilter === "mo4" && rt.mo_badge !== "MO4 Photo-Verified") return false;
-    if (activeRoleFilter !== "all" && activeRoleFilter !== "mo4" && rt.role !== activeRoleFilter) return false;
-    if (q) {
-      const hay = `${rt.id} ${rt.code} ${rt.name} ${rt.mo_ref} ${rt.zone} ${rt.summary} ${rt.field_notes}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
+  const filtered = getFilteredRoutes();
+  const totKm = filtered.reduce((s, r) => s + r.total_km, 0);
+  document.getElementById("route-list-count").textContent =
+    `Showing ${filtered.length} / ${ROUTES.length} routes • ${Math.round(totKm).toLocaleString()} cumulative km`;
 
   if (!filtered.length) {
     container.innerHTML = `<div style="padding:12px;font-size:11px;color:#94a3b8;text-align:center;">No matching pistes found.</div>`;
@@ -762,16 +871,18 @@ function renderRouteList() {
     btn.onclick = () => selectRoute(rt.id, true);
 
     const roleTagCls = rt.role === "primary_piste" ? "tag-primary" : (rt.role === "bailout" ? "tag-bailout" : (rt.role === "tarmac_escape" ? "tag-tarmac" : "tag-bonus"));
-    const statusBadge = status === "avoid" ? `<span class="tag tag-avoid">AVOID</span>` : (status === "safe" ? `<span class="tag tag-safe">SAFE ESCAPE</span>` : "");
+    const srcBadge = rt.source === "tmt" ? `<span class="tag tag-tarmac">TMT</span>` : (rt.source === "hat" ? `<span class="tag tag-bonus">H.A.T</span>` : "");
+    const statusBadge = status === "avoid" ? `<span class="tag tag-avoid">AVOID</span>` : (status === "safe" ? `<span class="tag tag-safe">SAFE</span>` : "");
 
     btn.innerHTML = `
       <div class="rt-top">
-        <div style="display:flex;align-items:center;gap:4px;">
+        <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
           <span class="rt-code mono">${rt.code}</span>
+          ${srcBadge}
           <span class="tag ${roleTagCls}">${rt.role.replace("_", " ")}</span>
           ${statusBadge}
         </div>
-        <span class="mono" style="color:#94a3b8;">${rt.total_km}km (${rt.unpaved_km} dirt)</span>
+        <span class="mono" style="color:#94a3b8;white-space:nowrap;">${rt.total_km}km</span>
       </div>
       <div class="rt-name">${rt.name}</div>
     `;
@@ -871,9 +982,18 @@ function renderEleSVG(rt) {
   `;
 }
 
-function fitAllRoutes() {
-  const pts = ROUTES.flatMap(r => r.coords_ele.map(c => [c[0], c[1]]));
-  map.flyToBounds(L.latLngBounds(pts), { padding: [20, 20], duration: 0.8 });
+function fitFilteredRoutes() {
+  const list = getFilteredRoutes();
+  const rts = list.length ? list : ROUTES;
+  const pts = rts.flatMap(r => r.coords_ele.map(c => [c[0], c[1]]));
+  if (pts.length) map.flyToBounds(L.latLngBounds(pts), { padding: [20, 20], duration: 0.8 });
+}
+
+function downloadFilteredGPX() {
+  const rts = getFilteredRoutes();
+  if (!rts.length) { alert("No matching routes in filter."); return; }
+  const gpx = buildGPXFromRoutes(rts, `Morocco Overland Filtered (${rts.length} Routes)`, true);
+  triggerBlobDownload(gpx, `Morocco_Overland_Filtered_${rts.length}.gpx`);
 }
 
 /* Custom Detour Builder */
@@ -998,7 +1118,7 @@ function exportDetourGPX() {
 }
 
 function downloadAllAtlasGPX() {
-  const gpx = buildGPXFromRoutes(ROUTES, "Morocco Overland — Chris Scott OSM Piste Appendix (30 Routes)", true);
+  const gpx = buildGPXFromRoutes(ROUTES, `Morocco Overland — Chris Scott Piste Atlas (${ROUTES.length} Routes)`, true);
   triggerBlobDownload(gpx, "Morocco_Overland_Chris_Scott_OSM_Appendix.gpx");
 }
 

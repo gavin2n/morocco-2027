@@ -9,7 +9,7 @@
 - Option 3 — Grand Sahara Hybrid (Best of Both): `morocco_2027_osm_hybrid_v3.html` + `Morocco_2027_OSM_Hybrid_v3.gpx` (`3,583.1 km` total, `575.8 km` sand/piste/F6, `57` wpts, `18` tracks, `3,608` `<trkpt>` w/ `<ele>`)
 - Option 2 — Max-Sand Variant (Zero F6 Frontier Gamble): `morocco_2027_osm_max_sand.html` + `Morocco_2027_OSM_Max_Sand.gpx` (`3,565.9 km` total, `464.5 km` dunes/oueds/lagoons, `53` wpts, `16` tracks, `3,205` `<trkpt>` w/ `<ele>`)
 - Option 1 — Baseline v2 (MO4 F6 Corrected): `morocco_2027_osm_expedition_master.html` + `Morocco_2027_OSM_Master_Expedition.gpx` (`3,276.1 km` total, `298.7 km` unpaved, `54` wpts, `15` tracks, `2,958` `<trkpt>` w/ `<ele>`)
-- Offline Appendix — Chris Scott *Morocco Overland* OSM Piste Atlas: `morocco_overland_atlas.html` (`370 KB`, 100% standalone single-file HTML, zero external CDN tags) + `Morocco_Overland_Chris_Scott_OSM_Appendix.gpx` (`260 KB`, `30` routes across 6 zones + `32` hub `<wpt>`)
+- Offline Appendix — Chris Scott *Morocco Overland*, TMT & H.A.T Piste Atlas: `morocco_overland_atlas.html` (`591 KB`, 100% standalone single-file HTML, zero external CDN tags) + `Morocco_Overland_Chris_Scott_OSM_Appendix.gpx` (`668 KB`, `105` routes / `16,773.2 km` cumulative + `32` hub `<wpt>`, `9,686` `<trkpt>` w/ `<ele>`)
 - Offline PWA Assets: `manifest.json`, `sw.js`, `assets/leaflet.css`, `assets/leaflet.js`
 - Cached OSM JSONs: `osm_routes.json`, `osm_routes_max_sand.json`, `osm_routes_hybrid_v3.json`, `mo_atlas_data.json`
 - Reproducible Pipeline Scripts: `fetch_osm_routes.py`, `fetch_max_sand.py`, `fetch_hybrid_v3.py`, `fetch_mo_atlas.py`, `build_expedition_app.py`, `build_max_sand_app.py`, `build_hybrid_v3_app.py`, `build_mo_atlas.py`
@@ -25,9 +25,9 @@
 
 ## 3. Data Generation & Offline Appendix Provenance
 - **Valhalla Routing + SRTM:** Mixed tarmac/piste stages split via `legs` + `stitch_legs()` (`<= 10` waypoints per Valhalla `/route` call, `costing="auto"`), enriched with SRTM `/height` on all `<trkpt>`, and simplified with RDP (`0.0007°–0.0014°`).
-- **30-Route MO4 Piste Atlas (`morocco_overland_atlas.html`):**
-  - Strictly distinguishes **`MO4 Photo-Verified`** (`F1, F4, F5, F6, F7` extracted from pp. 266/268) vs **`MO3/MO4 OSM Corridor`** (regional High Atlas, Jebel Saghro, Ouzina/Ramlia, Chigaga/Iriki, Plage Blanche, Khenifiss, and Atlantic N1 spines reconstructed from OpenStreetMap — Chris Scott does not distribute standalone MO4 GPX track files).
-  - Self-contained (`370 KB`): inlines vendored `assets/leaflet.css` & `assets/leaflet.js`, pure CSS, Natural Earth `MAR`/`ESH` vector coastline polygons, paved tarmac spines, 32 key hubs, 3-variant overlays, pure-SVG SRTM profiles, weather contingency simulator (Snow / Flood / F6 Military / Tide / Time), 6 playbooks, and a client-side Detour GPX builder.
+- **105-Route Chris Scott / TMT / H.A.T Piste Atlas (`morocco_overland_atlas.html`):**
+  - Strictly distinguishes 3 provenance tiers: **`Official TMT v4.13 GPX`** (`33` tracks A–Z + diversions, `3,213.2 km`) & **`Official H.A.T v2.27 GPX`** (`6` tracks H0–H4 + `62` field Danger/Gas POIs, `1,003.4 km`, credited to Chris Scott, Ed Gill, and Motorcycle Adventures), **`MO4 Photo-Verified`** (`F1, F2, F4, F5, F6, F7, F8` from MO4 pp. 266/268 & Updates), and **`MO3/MO4 OSM Corridor`** (`59` regional corridors across Middle Atlas/Rekkam/Figuig, High Atlas, Saghro/Siroua, Ziz/Kem Kem, Sahara/Iriki, Anti-Atlas A/W, and Deep South — synthesized via Valhalla OSM because Chris Scott does not distribute standalone MO4 book GPXs).
+  - Self-contained (`591 KB`): inlines vendored `assets/leaflet.css` & `assets/leaflet.js`, pure CSS, Natural Earth `MAR`/`ESH` vector coastline polygons, paved tarmac spines, 32 key hubs, 62 field hazard/fuel POIs, 3-variant overlays, pure-SVG SRTM profiles, weather contingency simulator (Snow / Flood / F6 Military / Tide / Time), 6 playbooks, source/zone filters, filtered GPX export, and client-side Detour GPX builder.
 - **PWA Offline Layer (`sw.js`, `manifest.json`):** Precaches all 4 HTML maps, all 4 GPX master files, local Leaflet assets, and dynamically caches viewed map tiles for offline field use.
 
 ## 4. Speed Model & Explicit OSM Overrides

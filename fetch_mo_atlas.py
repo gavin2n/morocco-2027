@@ -7,8 +7,12 @@ expedition overlays for 100% offline usage.
 """
 
 import json
+import math
+import re
+import sys
 import time
 import urllib.request
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from fetch_osm_routes import route_entry, rdp_simplify
 
@@ -561,7 +565,7 @@ ROUTES_SPEC = [
         "code": "DS-N1-SPINE",
         "mo_ref": "Tarmac Escape • N1 (TAH 1) Atlantic Coastal Express",
         "mo_badge": "MO3/MO4 OSM Corridor",
-        "zone": "Zone 6: Deep South & Mauritania Staging",
+        "zone": "Zone 8: Deep South & Mauritania Staging",
         "name": "Tan-Tan to Tarfaya, Laâyoune, Boujdour, Dakhla & Bir Gandouz (N1)",
         "role": "tarmac_escape",
         "surface_tags": ["tarmac"],
@@ -578,6 +582,670 @@ ROUTES_SPEC = [
                 {"offroad": False, "waypoints": [(26.1333, -14.4833), (24.8912, -14.8210), (23.9017, -15.7851), (22.0547, -16.7474)]},
             ]
         },
+    },
+
+    # ================= ZONE 0: MIDDLE ATLAS & ORIENTAL / REKKAM =================
+    {
+        "id": "M-CEDAR-AZROU",
+        "code": "M-CEDAR",
+        "mo_ref": "Middle Atlas • Azrou Cedar Forests – Ouiouane – Oum Er-Rbia",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 0: Middle Atlas & East / Rekkam",
+        "name": "Azrou to Aïn Leuh, Lac Ouiouane & Sources Oum Er-Rbia",
+        "role": "primary_piste",
+        "surface_tags": ["rock", "mud"],
+        "hazards": ["snow", "flood"],
+        "piste_speed": 30.0,
+        "fuel_gap_km": 95,
+        "off_ramps": [],
+        "re_entries": ["H-JAFFAR"],
+        "summary": "Forested Middle Atlas volcanic plateaus (~1,600–2,050m) past Barbary macaque cedar groves, crater lakes, and limestone karst.",
+        "field_notes": "Wet clay and deep winter snowdrifts above 1,800m in January — stick to plowed N13/N8 if winter fronts sit over Azrou.",
+        "route": {"offroad": True, "waypoints": [(33.4342, -5.2213), (33.2890, -5.3830), (33.1330, -5.3440), (33.0460, -5.2350), (33.0530, -5.4080)]},
+    },
+    {
+        "id": "M-BOU-IBLANE",
+        "code": "M-IBLANE",
+        "mo_ref": "Middle Atlas • Taza – Bou Iblane – Missour Traverse",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 0: Middle Atlas & East / Rekkam",
+        "name": "Taza to Bou Iblane Massif & Missour (Moulouya Valley)",
+        "role": "primary_piste",
+        "surface_tags": ["rock", "mud"],
+        "hazards": ["snow"],
+        "piste_speed": 28.0,
+        "fuel_gap_km": 160,
+        "off_ramps": ["E-REKKAM-NORTH"],
+        "re_entries": ["E-REKKAM-NORTH"],
+        "summary": "Remote northern Middle Atlas crossing over Jebel Bou Iblane (~2,200m+ passes) dropping south into arid Missour.",
+        "field_notes": "Heavy snow risk Dec–Mar on northern flanks of Jebel Bou Iblane; paved N15/R507 bypasses west if closed.",
+        "route": {"offroad": True, "waypoints": [(34.2130, -4.0100), (34.0840, -4.1780), (33.6600, -4.1000), (33.0490, -3.9890)]},
+    },
+    {
+        "id": "E-REKKAM-NORTH",
+        "code": "E-REKKAM",
+        "mo_ref": "Eastern High Plateaus • Plateau du Rekkam (MO4 E-series)",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 0: Middle Atlas & East / Rekkam",
+        "name": "Missour to Matarka, Tendrara & Bouarfa (Plateau du Rekkam)",
+        "role": "primary_piste",
+        "surface_tags": ["rock", "sand"],
+        "hazards": ["time"],
+        "piste_speed": 40.0,
+        "fuel_gap_km": 210,
+        "off_ramps": ["E-FIGUIG-BOUARFA"],
+        "re_entries": ["E-ANOUAL-BOUDNIB"],
+        "summary": "Vast empty 1,200m stony alfa-grass steppe spanning the Plateau du Rekkam to the eastern garrison crossroads of Bouarfa.",
+        "field_notes": "Big-horizon isolation with long 200+ km fuel stretches; carry full spares. Watch sudden chott mud near Tendrara after rain.",
+        "route": {"offroad": True, "waypoints": [(33.0490, -3.9890), (33.3680, -2.7280), (33.0480, -2.0020), (32.5330, -1.9640)]},
+    },
+    {
+        "id": "E-FIGUIG-BOUARFA",
+        "code": "E-FIGUIG",
+        "mo_ref": "Eastern Sahara • Bouarfa – Figuig Oasis – Beni Tadjit",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 0: Middle Atlas & East / Rekkam",
+        "name": "Bouarfa to Figuig Border Oasis & Beni Tadjit",
+        "role": "primary_piste",
+        "surface_tags": ["tarmac", "rock"],
+        "hazards": ["military"],
+        "piste_speed": 42.0,
+        "fuel_gap_km": 170,
+        "off_ramps": ["E-ANOUAL-BOUDNIB"],
+        "re_entries": ["E-ANOUAL-BOUDNIB"],
+        "summary": "Eastern borderloop visiting Figuig's seven ancient ksar palm oases against the Algerian frontier before cutting west to Beni Tadjit.",
+        "field_notes": "Keep passport & fiches handy near Algerian border posts east of Bouarfa/Figuig.",
+        "route": {"offroad": True, "waypoints": [(32.5330, -1.9640), (32.2700, -2.3500), (32.1090, -1.2290), (32.3370, -3.4280)]},
+    },
+    {
+        "id": "E-ANOUAL-BOUDNIB",
+        "code": "E-ANOUAL",
+        "mo_ref": "Eastern High Atlas • Anoual – Talsint – Boudnib",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 0: Middle Atlas & East / Rekkam",
+        "name": "Anoual to Talsint, Bouanane & Boudnib",
+        "role": "primary_piste",
+        "surface_tags": ["rock", "oued"],
+        "hazards": ["flood"],
+        "piste_speed": 36.0,
+        "fuel_gap_km": 140,
+        "off_ramps": ["E-BOUDNIB-MERZOUGA"],
+        "re_entries": ["Z-ZIZ-MESKI"],
+        "summary": "Red-rock desert canyons and pre-Saharan passes dropping from the High Atlas eastern tail into Boudnib oasis.",
+        "field_notes": "Follows TMT Stages F–H corridor; check Col Belkacem stony descent conditions near Boudnib.",
+        "route": {"offroad": True, "waypoints": [(32.6770, -3.0950), (32.5340, -3.4490), (32.0380, -3.0540), (31.9460, -3.6060)]},
+    },
+    {
+        "id": "E-BOUDNIB-MERZOUGA",
+        "code": "E-BOUDNIB",
+        "mo_ref": "Sahara East • Boudnib – Oued Guir – Merzouga (Erg Chebbi)",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 0: Middle Atlas & East / Rekkam",
+        "name": "Boudnib to Oued Guir & Merzouga (Eastern Erg Entry)",
+        "role": "primary_piste",
+        "surface_tags": ["sand", "oued"],
+        "hazards": ["flood", "time"],
+        "piste_speed": 30.0,
+        "fuel_gap_km": 150,
+        "off_ramps": ["Z-ZIZ-MESKI"],
+        "re_entries": ["E-ERG-CHEBBI"],
+        "summary": "Direct southbound Sahara piste from Boudnib past Sahara Cafe sand patches and Oued Ziz/Guir flats straight into Erg Chebbi.",
+        "field_notes": "Replaces paved N13 down the Ziz if arriving from eastern Morocco / Nador.",
+        "route": {"offroad": True, "waypoints": [(31.9460, -3.6060), (31.5900, -3.7700), (31.0991, -4.0116)]},
+    },
+
+    # ================= ZONE 1: HIGH ATLAS & GORGES EXPANDED =================
+    {
+        "id": "H-TEST-TAROUDANT",
+        "code": "H-TEST",
+        "mo_ref": "High Atlas West • Asni – Ijoukak – Tizi n'Test – Taroudant",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 1: High Atlas & Gorges (H1–H10)",
+        "name": "Asni to Ijoukak & Tizi n'Test (2,100m) to Taroudant",
+        "role": "primary_piste",
+        "surface_tags": ["tarmac", "rock"],
+        "hazards": ["snow", "flood"],
+        "piste_speed": 36.0,
+        "fuel_gap_km": 110,
+        "off_ramps": ["W-TAROUDANT-IGHERM-TATA"],
+        "re_entries": ["J-SIROUA-ASKAUN"],
+        "summary": "Famous western trans-Atlas pass (R203, 2,100m) dropping steeply into the Souss Valley after Tin Mal Mosque.",
+        "field_notes": "Affected by 2023 earthquake repairs & occasional winter snow/mudslides — check R203 status in Marrakech/Asni before committing.",
+        "route": {"offroad": True, "waypoints": [(31.2490, -7.9820), (30.9960, -8.1610), (30.8690, -8.3810), (30.4700, -8.8770)]},
+    },
+    {
+        "id": "H-TELOUET-OUNILA",
+        "code": "H-TELOUET",
+        "mo_ref": "High Atlas • Tichka – Telouet Kasbah – Anmiter – Aït Benhaddou (H2)",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 1: High Atlas & Gorges (H1–H10)",
+        "name": "Tizi n'Tichka to Telouet, Ounila Valley & Aït Benhaddou",
+        "role": "primary_piste",
+        "surface_tags": ["tarmac", "rock"],
+        "hazards": ["snow", "flood"],
+        "piste_speed": 38.0,
+        "fuel_gap_km": 85,
+        "off_ramps": ["H-FINT-TAZENAKHT"],
+        "re_entries": ["H-BOUGUEMEZ-SKOURA"],
+        "summary": "Spectacular former salt-caravan valley (P1506) bypassing the main N9 Tichka south ramp past El Glaoui's Telouet kasbah.",
+        "field_notes": "Now paved for much of Ounila canyon, though upper mountain spurs (MO4 H2 Anmiter) stay rough & snowy above 2,000m in winter.",
+        "route": {"offroad": True, "waypoints": [(31.2860, -7.3810), (31.2890, -7.2370), (31.2170, -7.1770), (31.0470, -7.1300)]},
+    },
+    {
+        "id": "H-BOUGUEMEZ-SKOURA",
+        "code": "H-AÏT-IMI",
+        "mo_ref": "High Atlas • Aït Bouguemez – Tizi n'Aït Imi (2,910m) – Skoura (H4)",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 1: High Atlas & Gorges (H1–H10)",
+        "name": "Aït Bouguemez to Megdaz & Skoura via Tizi n'Aït Imi",
+        "role": "primary_piste",
+        "surface_tags": ["rock"],
+        "hazards": ["snow", "flood"],
+        "piste_speed": 24.0,
+        "fuel_gap_km": 120,
+        "off_ramps": ["H-TESSAOUT-MGOUNA"],
+        "re_entries": ["J-SAGHRO-WEST"],
+        "summary": "High-mountain classic climbing out of the Happy Valley over 2,910m Tizi n'Aït Imi into the remote mudbrick fortress village of Megdaz.",
+        "field_notes": "WINTER CLOSURE: Regularly snowed in Dec–Apr above 2,400m. Dry summer/autumn jewel for high-clearance 4x4s.",
+        "route": {"offroad": True, "waypoints": [(31.6380, -6.4730), (31.5250, -6.4670), (31.4250, -6.5030), (31.0610, -6.5550)]},
+    },
+    {
+        "id": "H-CATHEDRAL-AHANSAL",
+        "code": "H-AHANSAL",
+        "mo_ref": "High Atlas • Imilchil – Zaouia Ahansal – Cathédrale Imsfrane (H6/H7)",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 1: High Atlas & Gorges (H1–H10)",
+        "name": "Imilchil to Zaouia Ahansal, Cathédrale Imsfrane & Bin el Ouidane",
+        "role": "primary_piste",
+        "surface_tags": ["tarmac", "rock"],
+        "hazards": ["snow", "flood"],
+        "piste_speed": 30.0,
+        "fuel_gap_km": 135,
+        "off_ramps": ["H-IMILCHIL-AGOUDAL"],
+        "re_entries": ["H-R704"],
+        "summary": "Towering 1,872m sandstone massif (Cathédrale Imsfrane) and remote Ahansal river gorges linking Central Atlas to Beni Mellal lakes.",
+        "field_notes": "Crosses passes over 2,400m east of Zaouia Ahansal — check January snow status before leaving Imilchil.",
+        "route": {"offroad": True, "waypoints": [(32.1560, -5.6350), (31.8390, -6.1030), (31.9940, -6.1440), (32.0250, -6.2150), (32.1060, -6.4630)]},
+    },
+    {
+        "id": "H-TESSAOUT-MGOUNA",
+        "code": "H-TESSAOUT",
+        "mo_ref": "High Atlas • Demnate – Tizi n'Fedrhate – Tessaout – Kelâat M'Gouna",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 1: High Atlas & Gorges (H1–H10)",
+        "name": "Demnate across Central High Atlas & Tessaout Valley to Kelâat M'Gouna",
+        "role": "primary_piste",
+        "surface_tags": ["rock", "tarmac"],
+        "hazards": ["snow", "flood"],
+        "piste_speed": 28.0,
+        "fuel_gap_km": 130,
+        "off_ramps": ["H-BOUGUEMEZ-SKOURA"],
+        "re_entries": ["J-BOUTHARAR-AMESKAR"],
+        "summary": "Wild trans-Atlas gorge axis from Demnate's Imi n'Ifri natural bridge through red-walled Tessaout terraced valleys to the Valley of Roses.",
+        "field_notes": "Heavy snow above 2,200m on Tizi n'Fedrhate / Oulaoun in January.",
+        "route": {"offroad": True, "waypoints": [(31.7340, -7.0050), (31.4870, -6.6300), (31.4250, -6.5030), (31.2460, -6.1330)]},
+    },
+    {
+        "id": "H-IMILCHIL-AGOUDAL",
+        "code": "H-TISLIT",
+        "mo_ref": "High Atlas • Imilchil – Lac Tislit – Agoudal (H8/H9 Connector)",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 1: High Atlas & Gorges (H1–H10)",
+        "name": "Imilchil to Lac Tislit & Agoudal (Plateau des Lacs)",
+        "role": "bailout",
+        "surface_tags": ["tarmac", "rock"],
+        "hazards": ["snow"],
+        "piste_speed": 42.0,
+        "fuel_gap_km": 60,
+        "off_ramps": ["H-R704"],
+        "re_entries": ["H-JAFFAR"],
+        "summary": "Short high-plateau connector linking Cirque de Jaffar & Ahansal hubs with Agoudal (head of R704 Todra/Dadès).",
+        "field_notes": "Above 2,200m throughout; crisp tarmac across Plateau des Lacs unless snowplows haven't cleared Agoudal.",
+        "route": {"offroad": True, "waypoints": [(32.1560, -5.6350), (32.1950, -5.6390), (32.0080, -5.4950)]},
+    },
+    {
+        "id": "H-FINT-TAZENAKHT",
+        "code": "H-FINT",
+        "mo_ref": "Pre-Sahara • Ouarzazate – Oasis de Fint – Tazenakht",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 1: High Atlas & Gorges (H1–H10)",
+        "name": "Ouarzazate to Oasis de Fint & Tazenakht (Anti-Atlas North Gate)",
+        "role": "bailout",
+        "surface_tags": ["rock", "tarmac"],
+        "hazards": [],
+        "piste_speed": 42.0,
+        "fuel_gap_km": 95,
+        "off_ramps": ["S-ZAGORA-FG-TARMAC"],
+        "re_entries": ["A-AGDZ-BLEIDA-A11", "J-SIROUA-ASKAUN"],
+        "summary": "Low-altitude volcanic valley track past lush film-famous Oasis de Fint linking Ouarzazate toward Tazenakht & Foum Zguid.",
+        "field_notes": "Below 1,500m and usable year-round as a mild sandy/stony connector around the N10/R108.",
+        "route": {"offroad": True, "waypoints": [(30.9189, -6.8934), (30.8220, -6.9240), (30.5730, -7.2040)]},
+    },
+
+    # ================= ZONE 2: JEBEL SAGHRO & SIROUA EXPANDED =================
+    {
+        "id": "J-BOUTHARAR-AMESKAR",
+        "code": "J-BOUTHARAR",
+        "mo_ref": "Saghro / Mgoun • Kelâat M'Gouna – Bou Tharar – Dadès (H2/J-series)",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 2: Jebel Saghro & Siroua (J1–J8)",
+        "name": "Kelâat M'Gouna to Bou Tharar, Alemdoun & Dadès Gorge",
+        "role": "primary_piste",
+        "surface_tags": ["tarmac", "rock"],
+        "hazards": ["flood"],
+        "piste_speed": 36.0,
+        "fuel_gap_km": 70,
+        "off_ramps": ["H-DADES-SPUR"],
+        "re_entries": ["A-SAGHRO-N"],
+        "summary": "Red canyon kasbahs and almond-blossom loop north of N10 tying Valley of Roses directly into Dadès Gorge.",
+        "field_notes": "Mostly sealed now except upper Alemdoun–Ameskar rock spurs (~1,700–1,900m); watch oued washouts.",
+        "route": {"offroad": True, "waypoints": [(31.2460, -6.1330), (31.3840, -6.2350), (31.4640, -6.1210), (31.4710, -6.0040), (31.3728, -5.9840)]},
+    },
+    {
+        "id": "J-SIROUA-ASKAUN",
+        "code": "J-SIROUA",
+        "mo_ref": "Jebel Siroua • Taliouine – Askaoun – Tazenakht (MO4 J8)",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 2: Jebel Saghro & Siroua (J1–J8)",
+        "name": "Taliouine to Askaoun & Tazenakht (Volcanic Jebel Siroua)",
+        "role": "primary_piste",
+        "surface_tags": ["rock", "tarmac"],
+        "hazards": ["snow"],
+        "piste_speed": 32.0,
+        "fuel_gap_km": 115,
+        "off_ramps": ["H-FINT-TAZENAKHT"],
+        "re_entries": ["S-ZAGORA-FG-TARMAC"],
+        "summary": "Saffron-growing volcanic massif between High Atlas and Anti-Atlas with towering basalt dikes and 2,300m passes.",
+        "field_notes": "Cold & snow-dusted above 2,000m in winter; main R106/N10 south skirts below snowline between Taliouine and Tazenakht.",
+        "route": {"offroad": True, "waypoints": [(30.5310, -7.9240), (30.7290, -7.7680), (30.6920, -7.5500), (30.5730, -7.2040)]},
+    },
+    {
+        "id": "J-SAGHRO-WEST",
+        "code": "J-SAGHRO-W",
+        "mo_ref": "Jebel Saghro • Skoura – Toundoute – Tizi n'Tazazert – N'Kob (J4/J6)",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 2: Jebel Saghro & Siroua (J1–J8)",
+        "name": "Skoura to N'Kob via Western Saghro & Tazazert",
+        "role": "primary_piste",
+        "surface_tags": ["rock"],
+        "hazards": ["snow"],
+        "piste_speed": 26.0,
+        "fuel_gap_km": 140,
+        "off_ramps": ["A-SAGHRO-N"],
+        "re_entries": ["A-AGDZ-ZAGORA-EAST"],
+        "summary": "Wild western approach across Saghro basalt plains from Skoura palmery over 2,283m Tazazert down to N'Kob.",
+        "field_notes": "Rough stony shelves; check snow above 2,000m in January or bail via N9 through Agdz.",
+        "route": {"offroad": True, "waypoints": [(31.0610, -6.5550), (31.2580, -6.5310), (31.1480, -5.7750), (30.8690, -5.8640)]},
+    },
+    {
+        "id": "J-NKOB-TAZZARINE",
+        "code": "J-NKOB-TZ",
+        "mo_ref": "Saghro South • N'Kob – Tazzarine – Taghbalt",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 2: Jebel Saghro & Siroua (J1–J8)",
+        "name": "N'Kob to Tazzarine & Taghbalt (Southern Saghro Foothills)",
+        "role": "bailout",
+        "surface_tags": ["tarmac", "rock"],
+        "hazards": [],
+        "piste_speed": 48.0,
+        "fuel_gap_km": 95,
+        "off_ramps": ["A-ALNIF-N12"],
+        "re_entries": ["A-TAZARINE-MHARECH"],
+        "summary": "Snow-free pre-Saharan corridor linking Jebel Saghro south exits cleanly to Mharech & Maïder.",
+        "field_notes": "Clean fast link (~700–1,000m elevation) connecting N'Kob kasbahs straight into A-TAZARINE-MHARECH.",
+        "route": {"offroad": True, "waypoints": [(30.8690, -5.8640), (30.7722, -5.5458), (30.6000, -5.2500)]},
+    },
+
+    # ================= ZONE 3: ZIZ, KEM KEM & EASTERN ERG EXPANDED =================
+    {
+        "id": "Z-KEM-KEM",
+        "code": "Z-KEMKEM",
+        "mo_ref": "Tafilalet South • Taouz – Kem Kem Plateau – Tafraoute Sidi Ali",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 3: Ziz, Erg Chebbi & Dakar (Z1–Z10)",
+        "name": "Taouz across Kem Kem Escarpment to Tafraoute Sidi Ali",
+        "role": "bonus_loop",
+        "surface_tags": ["rock", "sand"],
+        "hazards": ["military", "time"],
+        "piste_speed": 26.0,
+        "fuel_gap_km": 120,
+        "off_ramps": ["S-OUZINA-RAMLIA"],
+        "re_entries": ["S-RAMLIA-MAIDER"],
+        "summary": "Southern border-hugging dinosaur-bed flat plateau loop south of Ouzina/Ramlia avoiding the worst of Oued Rheris mud.",
+        "field_notes": "Remote border-zone track — don't stray SE of the plateau track near the Algerian frontier berm.",
+        "route": {"offroad": True, "waypoints": [(30.9067, -3.9961), (30.6500, -4.1500), (30.5600, -4.5000), (30.6735, -4.6890)]},
+    },
+    {
+        "id": "Z-ZIZ-MESKI",
+        "code": "Z-ZIZ",
+        "mo_ref": "Ziz Corridor • Rich – Tunnel du Légionnaire – Errachidia – Erfoud",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 3: Ziz, Erg Chebbi & Dakar (Z1–Z10)",
+        "name": "Rich to Errachidia, Blue Source of Meski & Erfoud (Ziz Valley)",
+        "role": "tarmac_escape",
+        "surface_tags": ["tarmac"],
+        "hazards": [],
+        "piste_speed": 65.0,
+        "fuel_gap_km": 70,
+        "off_ramps": ["H-AMELLAGO", "E-BOUDNIB-MERZOUGA"],
+        "re_entries": ["E-ERG-CHEBBI"],
+        "summary": "All-weather paved N13 Ziz Gorge transit connecting the Middle Atlas south to R702/Erfoud dunes.",
+        "field_notes": "Reliable year-round transit; stops at Ziz Gorge overlooks & Source Bleue de Meski.",
+        "route": {"offroad": False, "waypoints": [(32.2660, -4.4960), (32.1721, -4.3685), (31.9314, -4.4266), (31.8550, -4.2810), (31.4319, -4.2325)]},
+    },
+    {
+        "id": "Z-OUGNAT-ALNIF",
+        "code": "Z-OUGNAT",
+        "mo_ref": "Tafilalet • Tinejdad – Jebel Ougnat – Alnif",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 3: Ziz, Erg Chebbi & Dakar (Z1–Z10)",
+        "name": "Tinejdad across Jebel Ougnat Copper Trails to Alnif",
+        "role": "bailout",
+        "surface_tags": ["rock", "tarmac"],
+        "hazards": [],
+        "piste_speed": 36.0,
+        "fuel_gap_km": 85,
+        "off_ramps": ["A-ALNIF-N12"],
+        "re_entries": ["S-TAFRAOUTE-ALNIF"],
+        "summary": "Short rugged dark-slate pass link cutting straight south from Tinejdad/N10 to Alnif & Maïder approaches.",
+        "field_notes": "Great shortcut between Day 2 Tinejdad and Alnif if skipping Erfoud/Ouzina.",
+        "route": {"offroad": True, "waypoints": [(31.5128, -5.0234), (31.2900, -5.0800), (31.1170, -5.1670)]},
+    },
+
+    # ================= ZONE 4: DRAA, CHIGAGA & IRIKI EXPANDED =================
+    {
+        "id": "S-ZAGORA-LIHOUDI-MHAMID",
+        "code": "S2-LIHOUDI",
+        "mo_ref": "Draa • Zagora – Tamegroute – Erg Lihoudi – M'Hamid (MO4 S2)",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 4: Draa, Chigaga & Iriki (S1–S5)",
+        "name": "Zagora to M'Hamid via Oued Draa East Bank & Erg Lihoudi Dunes",
+        "role": "bonus_loop",
+        "surface_tags": ["sand", "tarmac"],
+        "hazards": ["time"],
+        "piste_speed": 32.0,
+        "fuel_gap_km": 95,
+        "off_ramps": ["S-CHIGAGA-N"],
+        "re_entries": ["S-CHIGAGA-S"],
+        "summary": "Off-pavement Draa east-bank run parallel to N9 dropping past Tamegroute potteries into Erg Lihoudi's small camp dunes above M'Hamid.",
+        "field_notes": "Good quick 30-min dune taste if Chigaga isn't in your schedule, or fun morning warm-up before M'Hamid fuel.",
+        "route": {"offroad": True, "waypoints": [(30.3324, -5.8383), (30.2620, -5.6750), (29.8840, -5.7020), (29.8256, -5.7230)]},
+    },
+    {
+        "id": "S-RAMLIA-MHARECH-ZAGORA",
+        "code": "S-MHARECH",
+        "mo_ref": "Sahara • Ramlia – Mharech Gorge – Tizi n'Tafilalet – Zagora",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 4: Draa, Chigaga & Iriki (S1–S5)",
+        "name": "Ramlia through Mharech Gorge & Tizi n'Tafilalet to Zagora",
+        "role": "primary_piste",
+        "surface_tags": ["sand", "rock", "oued"],
+        "hazards": ["flood", "time"],
+        "piste_speed": 26.0,
+        "fuel_gap_km": 175,
+        "off_ramps": ["S-TAFRAOUTE-ALNIF", "S-OUMJRANE-KTAWA"],
+        "re_entries": ["S-CHIGAGA-N"],
+        "summary": "Classic 180 km Paris-Dakar connecting Ramlia via Passe de Mharech directly into Zagora hotels & mechanics.",
+        "field_notes": "Combines soft Rheris/Mharech approaches with fast stony plains west of Oum Jrane.",
+        "route": {"offroad": True, "waypoints": [(30.6853, -4.4155), (30.6550, -4.8700), (30.4300, -5.4800), (30.3324, -5.8383)]},
+    },
+
+    # ================= ZONE 5: CENTRAL ANTI-ATLAS (A1-A11) =================
+    {
+        "id": "A-AGDZ-BLEIDA-A11",
+        "code": "A11",
+        "mo_ref": "Central Anti-Atlas • Agdz – Bleida Mines – Bou Azzer – Tazenakht (MO4 A11)",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 5: Central Anti-Atlas (A1–A11)",
+        "name": "Agdz across Bleida & Bou Azzer Mining Tracks to Tazenakht",
+        "role": "primary_piste",
+        "surface_tags": ["rock", "oued"],
+        "hazards": ["flood"],
+        "piste_speed": 30.0,
+        "fuel_gap_km": 125,
+        "off_ramps": ["S-ZAGORA-FG-TARMAC"],
+        "re_entries": ["A-FOUMZGUID-TISSINT-PISTE"],
+        "summary": "Highlighted in MO4 Updates (A11): colourful mineral hills south of Agdz through remote Bleida & cobalt mines into Tazenakht.",
+        "field_notes": "Low elevation (800–1,400m, snow-safe) rocky piste parallel to R108 tarmac — fun dry shortcut if skipping Chigaga.",
+        "route": {"offroad": True, "waypoints": [(30.6950, -6.4460), (30.4220, -6.5020), (30.5200, -6.9150), (30.5730, -7.2040)]},
+    },
+    {
+        "id": "A-AGDZ-ZAGORA-EAST",
+        "code": "A-DRAA-E",
+        "mo_ref": "Central Anti-Atlas • Agdz – Tamnougalt – Tinzouline – Zagora",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 5: Central Anti-Atlas (A1–A11)",
+        "name": "Agdz to Zagora along Left Bank Draa Palm Oases",
+        "role": "bailout",
+        "surface_tags": ["tarmac", "rock"],
+        "hazards": [],
+        "piste_speed": 42.0,
+        "fuel_gap_km": 95,
+        "off_ramps": ["A-AGDZ-BLEIDA-A11"],
+        "re_entries": ["S-ZAGORA-LIHOUDI-MHAMID"],
+        "summary": "Scenic date-palm oases & pisé kasbahs along the eastern Draa riverbank opposite busy N9 tarmac.",
+        "field_notes": "Mostly quiet village tarmac & smooth dirt lanes; zero snow risk.",
+        "route": {"offroad": True, "waypoints": [(30.6950, -6.4460), (30.6760, -6.3860), (30.5110, -6.1030), (30.3324, -5.8383)]},
+    },
+    {
+        "id": "A-FOUMZGUID-TISSINT-PISTE",
+        "code": "A-TISSINT",
+        "mo_ref": "Central Anti-Atlas • Foum Zguid – Jebel Bani Track – Tissint",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 5: Central Anti-Atlas (A1–A11)",
+        "name": "Foum Zguid to Tissint Oasis via Jebel Bani Back Piste",
+        "role": "bonus_loop",
+        "surface_tags": ["rock", "oued"],
+        "hazards": ["flood"],
+        "piste_speed": 34.0,
+        "fuel_gap_km": 75,
+        "off_ramps": ["S-TISSINT-ASSA"],
+        "re_entries": ["A-TATA-AKKA-IGHANE"],
+        "summary": "Rocky desert shelf parallel to N12 along Jebel Bani ridges linking Foum Zguid west to Tissint salt-waterfalls.",
+        "field_notes": "Short low-commitment dirt leg parallel to N12 highway if you have 1–2 extra hours leaving Iriki.",
+        "route": {"offroad": True, "waypoints": [(30.0764, -6.8778), (29.9950, -7.1200), (29.9032, -7.3179)]},
+    },
+    {
+        "id": "A-TATA-AKKA-IGHANE",
+        "code": "A5/A6",
+        "mo_ref": "Central Anti-Atlas • Tata – Akka Ighane – Tissint Canyon (MO4 A5/A6)",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 5: Central Anti-Atlas (A1–A11)",
+        "name": "Tata to Akka Ighane & Tissint (Interior Anti-Atlas Canyons)",
+        "role": "primary_piste",
+        "surface_tags": ["rock", "oued"],
+        "hazards": ["flood"],
+        "piste_speed": 30.0,
+        "fuel_gap_km": 105,
+        "off_ramps": ["S-TISSINT-ASSA"],
+        "re_entries": ["A-TATA-ICHT-BANI"],
+        "summary": "Dramatic folded limestone cliffs north of N12 (MO4 A5/A6): watch September 2024 flood repairs around Oued Anissi.",
+        "field_notes": "MO4 Updates note heavy flood damage & sandy stretches near Akka Ighane / Oued Anissi — confirm local passability in Tata.",
+        "route": {"offroad": True, "waypoints": [(29.7428, -7.9725), (29.9960, -7.5890), (29.9032, -7.3179)]},
+    },
+    {
+        "id": "A-TATA-ICHT-BANI",
+        "code": "A-BANI",
+        "mo_ref": "Central Anti-Atlas • Tata – Akka – Tamanart – Icht – Foum El Hisn",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 5: Central Anti-Atlas (A1–A11)",
+        "name": "Tata to Icht & Foum El Hisn via Tamanart Gorges",
+        "role": "bailout",
+        "surface_tags": ["tarmac", "rock"],
+        "hazards": [],
+        "piste_speed": 48.0,
+        "fuel_gap_km": 120,
+        "off_ramps": ["W-TAFRAOUTE-AMTOUDI-ICHT"],
+        "re_entries": ["S-TISSINT-ASSA"],
+        "summary": "Prehistoric rock-carving palm gorges (Tamanart) & historic Borj Biramane bivouac hub at Icht along the Bani foothills.",
+        "field_notes": "Mostly sealed oasis lanes with optional stony Bani ridge overlooks.",
+        "route": {"offroad": True, "waypoints": [(29.7428, -7.9725), (29.3919, -8.2568), (29.1800, -8.6800), (29.0630, -8.8560), (29.0170, -8.8900)]},
+    },
+
+    # ================= ZONE 6: WESTERN ANTI-ATLAS (W1-W9) =================
+    {
+        "id": "W-TAROUDANT-IGHERM-TATA",
+        "code": "W5/W6",
+        "mo_ref": "Western Anti-Atlas • Taroudant – Igherm – Tagmoute – Tata (MO4 W5/W6)",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 6: Western Anti-Atlas (W1–W9)",
+        "name": "Taroudant to Igherm & Tata (Anti-Atlas Granite Plateau)",
+        "role": "primary_piste",
+        "surface_tags": ["tarmac", "rock"],
+        "hazards": ["flood"],
+        "piste_speed": 38.0,
+        "fuel_gap_km": 130,
+        "off_ramps": ["W-TAFRAOUTE-AITMANSOUR"],
+        "re_entries": ["S-TISSINT-ASSA"],
+        "summary": "Argan hills up to 1,700m Igherm plateau descending past fortified Agadir Igounane granaries to Tata.",
+        "field_notes": "Mostly paved R109 + spectacular rough rock/piste shelf variants (W5/W6) dropping into Tagmoute & Tata.",
+        "route": {"offroad": True, "waypoints": [(30.4700, -8.8770), (30.0880, -8.4640), (29.9100, -8.1900), (29.7428, -7.9725)]},
+    },
+    {
+        "id": "W-TAFRAOUTE-AITMANSOUR",
+        "code": "W-MANSOUR",
+        "mo_ref": "Western Anti-Atlas • Tafraoute – Aït Mansour Gorge – Tata",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 6: Western Anti-Atlas (W1–W9)",
+        "name": "Tafraoute through Aït Mansour Oasis Gorge to Tata",
+        "role": "primary_piste",
+        "surface_tags": ["tarmac", "rock"],
+        "hazards": ["flood"],
+        "piste_speed": 38.0,
+        "fuel_gap_km": 140,
+        "off_ramps": ["W-TAFRAOUTE-KERDOUS"],
+        "re_entries": ["A-TATA-ICHT-BANI"],
+        "summary": "Tight vertical palm-filled quartzite canyon south of Tafraoute continuing east past desert agadirs to Tata.",
+        "field_notes": "Narrow canyon shelves; watch flash flooding in Aït Mansour after Atlantic storms.",
+        "route": {"offroad": True, "waypoints": [(29.7240, -8.9750), (29.5550, -8.8790), (29.6050, -8.4500), (29.7428, -7.9725)]},
+    },
+    {
+        "id": "W-TAFRAOUTE-KERDOUS",
+        "code": "W-KERDOUS",
+        "mo_ref": "Western Anti-Atlas • Tafraoute – Ameln – Col du Kerdous – Tiznit",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 6: Western Anti-Atlas (W1–W9)",
+        "name": "Tafraoute to Ameln Valley, Col du Kerdous & Tiznit (Atlantic Link)",
+        "role": "tarmac_escape",
+        "surface_tags": ["tarmac"],
+        "hazards": [],
+        "piste_speed": 52.0,
+        "fuel_gap_km": 95,
+        "off_ramps": ["W-SIDI-IFNI-GUELMIM"],
+        "re_entries": ["W-TAFRAOUTE-AMTOUDI-ICHT"],
+        "summary": "Classic winding paved mountain link (R104) between Tafraoute's pink granite boulders and the Atlantic coastal N1 at Tiznit.",
+        "field_notes": "Fast clean bailout if pulling out of the Anti-Atlas toward Agadir or coastal N1.",
+        "route": {"offroad": False, "waypoints": [(29.7240, -8.9750), (29.7480, -9.0150), (29.5530, -9.3420), (29.6970, -9.7310)]},
+    },
+    {
+        "id": "W-TAFRAOUTE-AMTOUDI-ICHT",
+        "code": "W7/W8",
+        "mo_ref": "Western Anti-Atlas • Tafraoute – Amtoudi Canyon – Taghjijt – Icht (MO4 W7/W8)",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 6: Western Anti-Atlas (W1–W9)",
+        "name": "Tafraoute to Amtoudi Cliff Agadir, Taghjijt & Icht",
+        "role": "primary_piste",
+        "surface_tags": ["rock", "tarmac"],
+        "hazards": ["flood"],
+        "piste_speed": 32.0,
+        "fuel_gap_km": 150,
+        "off_ramps": ["W-SIDI-IFNI-GUELMIM"],
+        "re_entries": ["F1-GUELMIM-ASSA"],
+        "summary": "Home to Morocco's most photogenic hilltop fortified granary (Agadir Id Aïssa) above emerald rock pools at Amtoudi.",
+        "field_notes": "MO4 Updates note heavy flood damage at Azrar gorge south of W8 — confirm southern pistes or run sealed road via Taghjijt.",
+        "route": {"offroad": True, "waypoints": [(29.7240, -8.9750), (29.2470, -9.1820), (29.0640, -9.4230), (29.0630, -8.8560)]},
+    },
+    {
+        "id": "W-SIDI-IFNI-GUELMIM",
+        "code": "W-IFNI",
+        "mo_ref": "Atlantic Coast North • Tiznit – Mirleft – Legzira – Sidi Ifni – Guelmim",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 6: Western Anti-Atlas (W1–W9)",
+        "name": "Tiznit to Legzira Arches, Sidi Ifni, Fort Bou Jerif & Guelmim",
+        "role": "bonus_loop",
+        "surface_tags": ["tarmac", "rock"],
+        "hazards": [],
+        "piste_speed": 50.0,
+        "fuel_gap_km": 85,
+        "off_ramps": ["F-PLAGE-BLANCHE"],
+        "re_entries": ["F1-GUELMIM-ASSA"],
+        "summary": "Scenic wild coastal cliff highway connecting Legzira's red sea-arches and Spanish-colonial Sidi Ifni straight down to Plage Blanche.",
+        "field_notes": "Direct Atlantic staging into Fort Bou Jerif (Plage Blanche entry).",
+        "route": {"offroad": True, "waypoints": [(29.6970, -9.7310), (29.5780, -10.0360), (29.4450, -10.1150), (29.3790, -10.1720), (29.0800, -10.3300), (28.9870, -10.0574)]},
+    },
+
+    # ================= ZONE 7 & 8 EXTRA FAR WEST & DEEP SOUTH =================
+    {
+        "id": "F2-ASSA-LABOURIAT-KM152",
+        "code": "F2",
+        "mo_ref": "MO4 F2 • Assa – KM39 – Labouriat – KM152 (Gnifida Mesas)",
+        "mo_badge": "MO4 Photo-Verified",
+        "zone": "Zone 7: Far West & Frontier (MO4 F1–F8)",
+        "name": "Assa to Labouriat & KM152 (Shared F2/F5/F6 Paved Approach)",
+        "role": "bailout",
+        "surface_tags": ["tarmac"],
+        "hazards": ["military"],
+        "piste_speed": 58.0,
+        "fuel_gap_km": 152,
+        "off_ramps": ["F5-MSIED-TANTAN"],
+        "re_entries": ["F6-ASSA-SMARA"],
+        "summary": "First 152 km tarmac trunk referenced on MO4 p. 266 ('reversing F5 to Msied, then reversing F2 to KM152').",
+        "field_notes": "Remember the KM39 SW turnoff (don't continue down N17/R103 to Zag!). Links right into F5 or F6 at KM152.",
+        "route": {"offroad": False, "allow_unpaved": True, "waypoints": [(28.6174, -9.4506), (28.3515, -9.3934), (28.1684, -9.8462), (27.8760, -10.2504)]},
+    },
+    {
+        "id": "F8-SMARA-LAAYOUNE-SOUTH",
+        "code": "F8",
+        "mo_ref": "MO4 F8 • Smara – Boucraa – Laâyoune (MO4 p. 272)",
+        "mo_badge": "MO4 Photo-Verified",
+        "zone": "Zone 7: Far West & Frontier (MO4 F1–F8)",
+        "name": "Smara to Laâyoune via Boucraa Southern Track (MO4 F8)",
+        "role": "primary_piste",
+        "surface_tags": ["tarmac", "rock", "sand"],
+        "hazards": ["military"],
+        "piste_speed": 42.0,
+        "fuel_gap_km": 220,
+        "off_ramps": ["DS-N1-SPINE"],
+        "re_entries": ["DS-N1-SPINE"],
+        "summary": "Southern alternative out of Smara skirting the Boucraa phosphate belt toward Laâyoune instead of paved northern N14.",
+        "field_notes": "Close to Western Sahara security berms & phosphate conveyor — check Smara gendarmerie clearance and carry 50+ fiches; N14 is fastest.",
+        "route": {"offroad": True, "waypoints": [(26.7443, -11.6875), (26.3300, -12.8500), (27.1536, -13.2033)]},
+    },
+    {
+        "id": "F-TARFAYA-LAAYOUNE-COAST",
+        "code": "F-COAST",
+        "mo_ref": "Ocean / Far West • Tarfaya – Sebkha Tah (-55m) – Foum El Oued (p. 278)",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 7: Far West & Frontier (MO4 F1–F8)",
+        "name": "Tarfaya to Laâyoune Plage via Sebkha Tah & Shipwreck Beaches",
+        "role": "bonus_loop",
+        "surface_tags": ["tarmac", "sand", "chott"],
+        "hazards": ["tide"],
+        "piste_speed": 46.0,
+        "fuel_gap_km": 100,
+        "off_ramps": ["DS-N1-SPINE"],
+        "re_entries": ["DS-BOUJDOUR-DAKHLA-COAST"],
+        "summary": "MO4 p. 278 coastal variant past Africa's lowest salt pan Sebkha Tah (-55m) and rusty trawler wrecks into Foum El Oued.",
+        "field_notes": "Check MO4 Update 4.15 on Tarfaya coast road; parallel N1 Voie Express runs just inland.",
+        "route": {"offroad": True, "waypoints": [(27.9390, -12.9248), (27.7100, -12.8500), (27.5100, -13.1200), (27.1736, -13.3989)]},
+    },
+    {
+        "id": "DS-BOUJDOUR-DAKHLA-COAST",
+        "code": "DS-CLIFFS",
+        "mo_ref": "Deep South • Foum El Oued – Boujdour – Oued Lakraa – Dakhla PK25",
+        "mo_badge": "MO3/MO4 OSM Corridor",
+        "zone": "Zone 8: Deep South & Mauritania Staging",
+        "name": "Foum El Oued to Boujdour, Oued Lakraa Cliffs & Dakhla PK25",
+        "role": "tarmac_escape",
+        "surface_tags": ["tarmac"],
+        "hazards": [],
+        "piste_speed": 68.0,
+        "fuel_gap_km": 160,
+        "off_ramps": ["DS-DUNE-BLANCHE", "DS-IMLILI"],
+        "re_entries": ["DS-N1-SPINE"],
+        "summary": "Baseline v2 Day 7 / Hybrid Day 8 cliff-top coastal N1 transit past Boujdour lighthouse & Oued Lakraa shipwrecks into Dakhla lagoon.",
+        "field_notes": "Watch windblown sand drifts on N1 south of Boujdour; subsidized tax-free fuel all the way.",
+        "route": {"offroad": False, "waypoints": [(27.1736, -13.3989), (26.1333, -14.4833), (24.8912, -14.8210), (23.9017, -15.7851)]},
     },
 ]
 
@@ -766,17 +1434,244 @@ def build_variant_overlays(baseline_data, maxsand_data, hybrid_data):
     return overlays
 
 
+TMT_URL = "https://motorcycleadventures.eu/output/tmt/Trans-Morocco-Trail-Map-v4.13.gpx"
+HAT_URL = "https://motorcycleadventures.eu/output/hat/High-Atlas-Traverse-v2.27.gpx"
+TMT_CACHE = Path("/tmp/Trans-Morocco-Trail-Map-v4.13.gpx")
+HAT_CACHE = Path("/tmp/High-Atlas-Traverse-v2.27.gpx")
+
+ZONE_NORMALIZE = {
+    "Zone 1: High Atlas & Gorges": "Zone 1: High Atlas & Gorges (H1–H10)",
+    "Zone 2: Jebel Saghro & Draa-Tafilalet": "Zone 2: Jebel Saghro & Siroua (J1–J8)",
+    "Zone 3: Eastern Erg & Dakar Corridor": "Zone 3: Ziz, Erg Chebbi & Dakar (Z1–Z10)",
+    "Zone 4: Draa Valley, Erg Chigaga & Lake Iriki": "Zone 4: Draa, Chigaga & Iriki (S1–S5)",
+    "Zone 5: Far West & Frontier (MO4 F1-F7)": "Zone 7: Far West & Frontier (MO4 F1–F8)",
+    "Zone 6: Deep South & Mauritania Staging": "Zone 8: Deep South & Mauritania Staging",
+}
+
+
+def haversine_km(a, b):
+    r = 6371.0
+    p1, p2 = math.radians(a[0]), math.radians(b[0])
+    dp, dl = math.radians(b[0] - a[0]), math.radians(b[1] - a[1])
+    x = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2.0 * r * math.asin(math.sqrt(min(1.0, x)))
+
+
+def load_or_fetch_bytes(url: str, cache_path: Path) -> bytes:
+    if cache_path.exists() and cache_path.stat().st_size > 10000:
+        return cache_path.read_bytes()
+    req = urllib.request.Request(url, headers={"User-Agent": "Morocco2027Atlas/1.0"})
+    data = urllib.request.urlopen(req, timeout=35).read()
+    cache_path.write_bytes(data)
+    return data
+
+
+def simplify_coords_ele(pts, max_pts=120, start_eps=0.0012):
+    """Simplify [lat, lon, ele] preserving exact elevation of kept original vertices."""
+    if len(pts) <= max_pts:
+        return [[round(p[0], 5), round(p[1], 5), int(round(p[2]))] for p in pts]
+    pts2 = [(p[0], p[1]) for p in pts]
+    eps = start_eps
+    simp = rdp_simplify(pts2, epsilon_deg=eps)
+    for _ in range(10):
+        if len(simp) <= max_pts:
+            break
+        eps *= 1.35
+        simp = rdp_simplify(pts2, epsilon_deg=eps)
+    out = []
+    ptr = 0
+    for s in simp:
+        while ptr < len(pts2) - 1 and pts2[ptr] != s:
+            ptr += 1
+        p = pts[ptr]
+        out.append([round(p[0], 5), round(p[1], 5), int(round(p[2]))])
+    return out
+
+
+def parse_gpx_suite(url: str, cache_path: Path, src_key: str, badge: str, zone_name: str):
+    """Parse official TMT/HAT GPX tracks + Danger/Fuel POIs cleanly."""
+    ns = {"g": "http://www.topografix.com/GPX/1/1"}
+    root = ET.fromstring(load_or_fetch_bytes(url, cache_path))
+
+    routes = []
+    bailout_codes = {"KK", "NN", "PP", "RR", "SS", "WW", "ZZ", "H3.1"}
+    raw_tracks = []
+    for trk in root.findall("g:trk", ns):
+        nm = (trk.findtext("g:name", "", ns) or "").strip()
+        if "watershed" in nm.lower():
+            continue
+        code_raw = nm.split()[0] if nm else "TRK"
+        pts = []
+        for pt in trk.findall(".//g:trkpt", ns):
+            lat = float(pt.attrib["lat"])
+            lon = float(pt.attrib["lon"])
+            ele_el = pt.find("g:ele", ns)
+            ele = float(ele_el.text) if (ele_el is not None and ele_el.text) else 0.0
+            pts.append((lat, lon, ele))
+        if len(pts) < 2:
+            continue
+        raw_tracks.append((nm, code_raw, pts))
+
+    prefix = "TMT" if src_key == "tmt" else "HAT"
+    id_by_code = {c: f"{prefix}-{c}" for _, c, _ in raw_tracks}
+
+    for i, (nm, code_raw, pts) in enumerate(raw_tracks):
+        total_km = round(sum(haversine_km(pts[k], pts[k + 1]) for k in range(len(pts) - 1)), 1)
+        eles = [p[2] for p in pts]
+        min_e = int(round(min(eles)))
+        max_e = int(round(max(eles)))
+        ascent = int(round(sum(max(0.0, eles[k] - eles[k - 1]) for k in range(1, len(eles)))))
+        descent = int(round(sum(max(0.0, eles[k - 1] - eles[k]) for k in range(1, len(eles)))))
+        coords_ele = simplify_coords_ele(pts, max_pts=115)
+
+        is_bail = (code_raw in bailout_codes) or any(w in nm.lower() for w in ("divert", "diversion", "bypass", "detour", "alt"))
+        role = "bailout" if is_bail else "primary_piste"
+        is_all_road = ("p6052" in nm.lower() and code_raw == "C") or ("highway to taourirt" in nm.lower() and False)
+        unpaved_km = 0.0 if is_all_road else round(total_km * 0.85, 1)
+        paved_km = round(total_km - unpaved_km, 1)
+        spd = 26.0 if (src_key == "hat" or max_e >= 2200) else (32.0 if code_raw in {"I", "J", "K", "S"} else 36.0)
+        est_hr = round(total_km / spd, 1)
+
+        hazards = []
+        if max_e >= 1800 or src_key == "hat":
+            hazards.append("snow")
+        if re.search(r"river|gorge|ford|oued|iriki|rheris|foum zguid|tata|assif|diversion|bouguemez|agouti|anil", nm, re.I) or code_raw in {"K", "KK", "P", "PP", "S", "W", "WW", "ZZ", "H2", "H3"}:
+            hazards.append("flood")
+        if "cap draa" in nm.lower() or code_raw == "ZZ":
+            hazards.append("tide")
+        if total_km >= 185:
+            hazards.append("time")
+
+        surf = ["rock"]
+        if src_key == "tmt" and code_raw in {"I", "J", "K", "KK", "S", "SS", "Y", "Z", "ZZ"}:
+            surf = ["sand", "oued"]
+        elif src_key == "hat":
+            surf = ["rock", "mud"]
+
+        # Wire off-ramps / re-entries between stages & their alt diversions + adjacent stages
+        off_ramps, re_entries = [], []
+        alt_map = {"K": "KK", "N": "NN", "P": "PP", "R": "RR", "S": "SS", "W": "WW", "Z": "ZZ", "H3": "H3.1"}
+        rev_alt = {v: k for k, v in alt_map.items()}
+        if code_raw in alt_map and alt_map[code_raw] in id_by_code:
+            off_ramps.append(id_by_code[alt_map[code_raw]])
+        if code_raw in rev_alt and rev_alt[code_raw] in id_by_code:
+            re_entries.append(id_by_code[rev_alt[code_raw]])
+        if not is_bail and i + 1 < len(raw_tracks):
+            nxt = raw_tracks[i + 1]
+            if nxt[1] in alt_map.values() and i + 2 < len(raw_tracks):
+                re_entries.append(f"{prefix}-{raw_tracks[i+2][1]}")
+            elif nxt[1] not in alt_map.values():
+                re_entries.append(f"{prefix}-{nxt[1]}")
+
+        routes.append({
+            "id": f"{prefix}-{code_raw}",
+            "code": f"{prefix} {code_raw}",
+            "source": src_key,
+            "mo_ref": f"Official {prefix} • {nm} (Chris Scott & Ed Gill)",
+            "mo_badge": badge,
+            "zone": zone_name,
+            "name": nm,
+            "role": role,
+            "surface_tags": surf,
+            "hazards": hazards,
+            "fuel_gap_km": int(round(total_km)),
+            "est_hr": est_hr,
+            "piste_speed": spd,
+            "off_ramps": off_ramps,
+            "re_entries": re_entries,
+            "summary": f"Official {prefix} tracklog segment ({nm}, {total_km} km, max {max_e}m). Credits: Chris Scott, Ed Gill & Motorcycle Adventures.",
+            "field_notes": f"Official GPX track with native SRTM <ele> ({min_e}m..{max_e}m). " + ("High-elevation mountain track — check snow above 1,800m." if "snow" in hazards else "Check local river/sand conditions before committing."),
+            "total_km": total_km,
+            "unpaved_km": unpaved_km,
+            "paved_km": max(0.0, paved_km),
+            "min_ele_m": min_e,
+            "max_ele_m": max_e,
+            "ascent_m": ascent,
+            "descent_m": descent,
+            "key_roads": [prefix, badge],
+            "raw_osm_pts": len(pts),
+            "coords_ele": coords_ele,
+        })
+
+    pois = []
+    for wpt in root.findall("g:wpt", ns):
+        sym = (wpt.findtext("g:sym", "", ns) or "")
+        nm = (wpt.findtext("g:name", "", ns) or "").strip()
+        if not nm:
+            continue
+        if "Danger" in sym:
+            kind = "hazard"
+        elif "Gas" in sym:
+            kind = "fuel"
+        else:
+            continue
+        pois.append({
+            "name": nm,
+            "lat": round(float(wpt.attrib["lat"]), 4),
+            "lon": round(float(wpt.attrib["lon"]), 4),
+            "kind": kind,
+            "src": prefix,
+        })
+
+    print(f"Parsed official {prefix} GPX: {len(routes)} tracks, {len(pois)} danger/fuel POIs")
+    return routes, pois
+
+
 def main():
     baseline_data = {st["day"]: st for st in json.loads((OUT_DIR / "osm_routes.json").read_text(encoding="utf-8"))}
     maxsand_data = {st["day"]: st for st in json.loads((OUT_DIR / "osm_routes_max_sand.json").read_text(encoding="utf-8"))}
     hybrid_data = {st["day"]: st for st in json.loads((OUT_DIR / "osm_routes_hybrid_v3.json").read_text(encoding="utf-8"))}
 
+    refresh_all = "--refresh-all" in sys.argv
+    cached_by_id = {}
+    cached_outlines = []
+    if ATLAS_JSON.exists() and not refresh_all:
+        try:
+            old = json.loads(ATLAS_JSON.read_text(encoding="utf-8"))
+            cached_by_id = {r["id"]: r for r in old.get("routes", [])}
+            cached_outlines = old.get("basemap", {}).get("outlines", [])
+            print(f"Loaded {len(cached_by_id)} cached routes from {ATLAS_JSON.name}")
+        except Exception:
+            pass
+
     routes_out = []
     for idx, spec in enumerate(ROUTES_SPEC, 1):
-        print(f"[{idx:02d}/{len(ROUTES_SPEC)}] Fetching {spec['id']}...", flush=True)
-        r = route_entry(spec["route"])
+        rid = spec["id"]
+        zone = ZONE_NORMALIZE.get(spec["zone"], spec["zone"])
+        if rid in cached_by_id and not refresh_all:
+            c = cached_by_id[rid]
+            c.update({
+                "code": spec["code"],
+                "source": "mo4_osm",
+                "mo_ref": spec["mo_ref"],
+                "mo_badge": spec["mo_badge"],
+                "zone": zone,
+                "name": spec["name"],
+                "role": spec["role"],
+                "surface_tags": spec["surface_tags"],
+                "hazards": spec["hazards"],
+                "fuel_gap_km": spec["fuel_gap_km"],
+                "piste_speed": spec["piste_speed"],
+                "off_ramps": spec["off_ramps"],
+                "re_entries": spec["re_entries"],
+                "summary": spec["summary"],
+                "field_notes": spec["field_notes"],
+            })
+            # Cap cached routes <= 140 pts for compact offline HTML
+            if len(c["coords_ele"]) > 140:
+                c["coords_ele"] = simplify_coords_ele(c["coords_ele"], max_pts=130, start_eps=0.0010)
+            routes_out.append(c)
+            print(f"[{idx:02d}/{len(ROUTES_SPEC)}] Cached {rid}: {c['total_km']} km ({len(c['coords_ele'])} pts)", flush=True)
+            continue
+
+        print(f"[{idx:02d}/{len(ROUTES_SPEC)}] Fetching {rid}...", flush=True)
+        try:
+            r = route_entry(spec["route"])
+        except Exception as e:
+            print(f"  ERR fetching {rid}: {e}", flush=True)
+            continue
+
         brk = r["breakdown"]
-        # Reclassify false rough R702 tag on E-ERG-CHEBBI? Keep raw Valhalla + clean speed model
         unpaved_km = round(brk["unpaved_track_km"], 1)
         paved_km = round(r["total_km"] - unpaved_km, 1)
         reg_spd = 52.0
@@ -788,26 +1683,15 @@ def main():
             + brk["unpaved_track_km"] / p_spd,
             1,
         )
-        # Keep coordinate payload crisp for fast single-file offline HTML
-        coords = r["coords_ele"]
-        if len(coords) > 220:
-            # Re-run light 2D+ele subsample keeping first & last
-            step = len(coords) / 180.0
-            idxs = [min(len(coords) - 1, int(round(i * step))) for i in range(180)]
-            if idxs[-1] != len(coords) - 1:
-                idxs.append(len(coords) - 1)
-            seen_i = []
-            for k in idxs:
-                if not seen_i or k > seen_i[-1]:
-                    seen_i.append(k)
-            coords = [coords[k] for k in seen_i]
+        coords = simplify_coords_ele(r["coords_ele"], max_pts=130, start_eps=0.0010)
 
         routes_out.append({
-            "id": spec["id"],
+            "id": rid,
             "code": spec["code"],
+            "source": "mo4_osm",
             "mo_ref": spec["mo_ref"],
             "mo_badge": spec["mo_badge"],
-            "zone": spec["zone"],
+            "zone": zone,
             "name": spec["name"],
             "role": spec["role"],
             "surface_tags": spec["surface_tags"],
@@ -836,21 +1720,31 @@ def main():
         )
         time.sleep(0.2)
 
+    tmt_routes, tmt_pois = parse_gpx_suite(
+        TMT_URL, TMT_CACHE, "tmt", "Official TMT v4.13 GPX", "TMT: Trans Morocco Trail (A–Z, Official GPX)"
+    )
+    hat_routes, hat_pois = parse_gpx_suite(
+        HAT_URL, HAT_CACHE, "hat", "Official H.A.T v2.27 GPX", "H.A.T: High Atlas Traverse (H0–H4, Official GPX)"
+    )
+    all_routes = routes_out + tmt_routes + hat_routes
+    field_pois = tmt_pois + hat_pois
+
     atlas_payload = {
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "route_count": len(routes_out),
-        "routes": routes_out,
+        "route_count": len(all_routes),
+        "routes": all_routes,
         "hubs": HUBS,
+        "field_pois": field_pois,
         "playbooks": PLAYBOOKS,
         "basemap": {
-            "outlines": fetch_country_outlines(),
+            "outlines": cached_outlines if cached_outlines else fetch_country_outlines(),
             "spines": build_tarmac_spines(hybrid_data, baseline_data),
         },
         "overlays": build_variant_overlays(baseline_data, maxsand_data, hybrid_data),
     }
 
     ATLAS_JSON.write_text(json.dumps(atlas_payload, separators=(",", ":")), encoding="utf-8")
-    print(f"\nDONE! Wrote {ATLAS_JSON} ({ATLAS_JSON.stat().st_size // 1024} KB)")
+    print(f"\nDONE! Wrote {ATLAS_JSON} ({ATLAS_JSON.stat().st_size // 1024} KB) — {len(all_routes)} routes + {len(field_pois)} field POIs")
 
 
 if __name__ == "__main__":

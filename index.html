@@ -15,15 +15,15 @@
       "@context": "https://schema.org",
       "@type": "Dataset",
       "name": "Morocco 2027 Off-Road Expedition & MO4 OSM Piste Atlas",
-      "description": "9-day Morocco off-road expedition (Jan 20-28, 2027) routed on OpenStreetMap via Valhalla with SRTM elevations, 3 route variants (Hybrid v3, Max-Sand, MO4-corrected Baseline v2), plus a 30-route offline Chris Scott Morocco Overland Contingency Piste Atlas.",
+      "description": "9-day Morocco off-road expedition (Jan 20-28, 2027) routed on OpenStreetMap via Valhalla with SRTM elevations, 3 route variants (Hybrid v3, Max-Sand, MO4-corrected Baseline v2), plus a 105-route offline Chris Scott TMT v4.13 + H.A.T v2.27 + 8-region MO4 Contingency Piste Atlas.",
       "url": "https://gavin2n.github.io/morocco-2027/",
       "codeRepository": "https://github.com/gavin2n/morocco-2027",
       "distribution": [
         {"@type": "DataDownload", "name": "Hybrid v3 GPX 1.1 (Best of Both)", "encodingFormat": "application/gpx+xml", "contentUrl": "https://gavin2n.github.io/morocco-2027/Morocco_2027_OSM_Hybrid_v3.gpx"},
         {"@type": "DataDownload", "name": "Max-Sand GPX 1.1", "encodingFormat": "application/gpx+xml", "contentUrl": "https://gavin2n.github.io/morocco-2027/Morocco_2027_OSM_Max_Sand.gpx"},
         {"@type": "DataDownload", "name": "Baseline v2 (MO4 F6 Corrected) GPX 1.1", "encodingFormat": "application/gpx+xml", "contentUrl": "https://gavin2n.github.io/morocco-2027/Morocco_2027_OSM_Master_Expedition.gpx"},
-        {"@type": "DataDownload", "name": "Chris Scott Morocco Overland 30-Route OSM Appendix GPX 1.1", "encodingFormat": "application/gpx+xml", "contentUrl": "https://gavin2n.github.io/morocco-2027/Morocco_Overland_Chris_Scott_OSM_Appendix.gpx"},
-        {"@type": "DataDownload", "name": "Standalone Offline MO4 Piste Atlas HTML", "encodingFormat": "text/html", "contentUrl": "https://gavin2n.github.io/morocco-2027/morocco_overland_atlas.html"},
+        {"@type": "DataDownload", "name": "Chris Scott Morocco Overland 105-Route Atlas Appendix GPX 1.1", "encodingFormat": "application/gpx+xml", "contentUrl": "https://gavin2n.github.io/morocco-2027/Morocco_Overland_Chris_Scott_OSM_Appendix.gpx"},
+        {"@type": "DataDownload", "name": "Standalone Offline MO4/TMT/HAT Piste Atlas HTML", "encodingFormat": "text/html", "contentUrl": "https://gavin2n.github.io/morocco-2027/morocco_overland_atlas.html"},
         {"@type": "DataDownload", "name": "LLM Agent Provenance Spec", "encodingFormat": "text/plain", "contentUrl": "https://gavin2n.github.io/morocco-2027/llms.txt"}
       ]
     }
@@ -45,7 +45,7 @@
                     <span id="pwa-status" class="bg-slate-800 text-slate-300 border border-slate-700 font-semibold px-2 py-0.5 rounded text-[11px]">⚡ Offline Cache Syncing...</span>
                 </div>
                 <h1 class="text-2xl font-extrabold tracking-tight text-white">Morocco 2027 Off-Road Expedition — Route Hub &amp; Offline Atlas</h1>
-                <p class="text-sm text-slate-400 mt-1">Tanger Med &rarr; Todra Gorge &rarr; Erg Chigaga / Lake Iriki &rarr; Dakhla &rarr; Bir Gandouz (Hotel Barbas) • Now with Option 3 Hybrid &amp; 30-Route Offline MO4 Contingency Atlas</p>
+                <p class="text-sm text-slate-400 mt-1">Tanger Med &rarr; Todra Gorge &rarr; Erg Chigaga / Lake Iriki &rarr; Dakhla &rarr; Bir Gandouz (Hotel Barbas) • Now with Option 3 Hybrid &amp; 105-Route Offline MO4 / TMT / H.A.T Contingency Atlas</p>
             </div>
             <div class="flex flex-wrap gap-2 shrink-0">
                 <a href="./morocco_2027_osm_hybrid_v3.html" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-teal-600 hover:bg-teal-500 text-white shadow transition">
@@ -71,11 +71,11 @@
             <div class="space-y-2 max-w-4xl">
                 <div class="flex flex-wrap items-center gap-2">
                     <span class="px-2.5 py-0.5 rounded text-[11px] font-extrabold uppercase bg-amber-500 text-slate-950">Field Planning Appendix • 100% Standalone Offline</span>
-                    <span class="font-mono text-xs text-emerald-400 font-bold">370 KB Single-File HTML + 30 OSM Corridors</span>
+                    <span class="font-mono text-xs text-emerald-400 font-bold">591 KB Single-File HTML • 105 Routes (16,773 km)</span>
                 </div>
-                <h2 class="text-xl font-bold text-white">Chris Scott <em>Morocco Overland</em> OSM Piste Atlas &amp; Contingency Builder</h2>
+                <h2 class="text-xl font-bold text-white">Chris Scott <em>Morocco Overland</em>, TMT &amp; H.A.T Offline Piste Atlas</h2>
                 <p class="text-xs text-slate-300 leading-relaxed">
-                    Zero-dependency interactive map &amp; field tool bundling <strong class="text-amber-300">30 verified pistes &amp; all-weather tarmac escapes</strong> across the High Atlas, Jebel Saghro, Ouzina/Ramlia, Chigaga/Lake Iriki, MO4 Far West (<strong class="text-amber-300">F1, F4, F5, F6, F7, Plage Blanche, Khenifiss</strong>), and Dakhla/Imlili. Toggle weather/risk scenarios (<code class="text-sky-300">Atlas Snow</code>, <code class="text-sky-300">Rain/Flooded Iriki &amp; Rheris</code>, <code class="text-sky-300">F6 Checkpoint Turnback</code>, <code class="text-sky-300">High Tide</code>, <code class="text-sky-300">Behind Schedule</code>), overlay any of the 3 expedition plans underneath, inspect pure-SVG SRTM profiles, and stitch custom bailout GPX tracks right on your phone with zero cell signal.
+                    Zero-dependency interactive map &amp; field planner bundling <strong class="text-amber-300">105 verified pistes &amp; all-weather tarmac escapes</strong>: the official <strong class="text-cyan-300">Trans Morocco Trail v4.13 (33 tracks, A–Z + diversions)</strong>, <strong class="text-purple-300">High Atlas Traverse v2.27 (6 tracks, H0–H4)</strong>, and <strong class="text-amber-300">66 8-region MO4 OSM corridors</strong> (Middle Atlas/Rekkam/Figuig, High Atlas, Jebel Saghro &amp; Siroua, Ziz/Kem Kem, Ouzina/Ramlia, Chigaga/Iriki, Anti-Atlas A/W, Far West F1–F8, Dakhla/Imlili) plus 62 reported hazard &amp; fuel POIs. Toggle weather/risk scenarios (<code class="text-sky-300">Snow</code>, <code class="text-sky-300">Flooded Iriki &amp; Rheris</code>, <code class="text-sky-300">F6 Checkpoint</code>, <code class="text-sky-300">High Tide</code>, <code class="text-sky-300">Fast Escape</code>), filter by region, and stitch custom bailout GPXs completely offline.
                 </p>
             </div>
             <div class="flex flex-col sm:flex-row lg:flex-col gap-2 shrink-0">
@@ -83,7 +83,7 @@
                     🗺️ Launch Offline Piste Atlas
                 </a>
                 <a href="./Morocco_Overland_Chris_Scott_OSM_Appendix.gpx" download class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-2.5 px-4 rounded-lg text-xs text-center transition shadow">
-                    📥 All 30 Pistes GPX (260 KB)
+                    📥 All 105 Pistes GPX (668 KB)
                 </a>
             </div>
         </section>
@@ -336,8 +336,8 @@
                     <div class="font-bold text-emerald-400">2. OSM + SRTM Pipeline &amp; Offline Atlas Provenance</div>
                     <p class="text-slate-400">All tracks are compiled via Valhalla OSM (<code class="text-slate-300">costing: auto</code>) + SRTM <code class="text-slate-300">/height</code> + Ramer-Douglas-Peucker simplification:</p>
                     <ul class="list-disc list-inside space-y-1 text-[11px] text-slate-400">
-                        <li><strong>30-Route MO4 Atlas Provenance:</strong> Far West <code class="text-slate-300">F1, F4, F5, F6, F7</code> are tagged <code class="text-amber-300">MO4 Photo-Verified</code> directly from MO4 pp. 266/268; Atlas/Saghro/Sahara tracks are tagged <code class="text-sky-300">MO3/MO4 OSM Corridor</code> (synthesized from OSM tracks since Chris Scott does not publish proprietary book GPX downloads).</li>
-                        <li><strong>Offline Architecture:</strong> Leaflet 1.9.4 is vendored locally in <code class="text-slate-300">assets/</code>, <code class="text-slate-300">sw.js</code> caches all pages/GPXs/tiles, and <code class="text-slate-300">morocco_overland_atlas.html</code> (<code class="text-slate-300">370 KB</code>) has zero external dependencies with an embedded Natural Earth vector coastline &amp; highway spine.</li>
+                        <li><strong>105-Route Atlas Provenance:</strong> Bundles Chris Scott &amp; Ed Gill's official <code class="text-cyan-300">TMT v4.13</code> (33 tracks) &amp; <code class="text-purple-300">H.A.T v2.27</code> (6 tracks + 62 danger/fuel POIs), <code class="text-amber-300">MO4 Photo-Verified</code> Far West (<code class="text-slate-300">F1, F2, F4, F5, F6, F7, F8</code>), and 59 regional OSM corridors across all 8 MO4 regions (<code class="text-slate-300">16,773 km</code> total).</li>
+                        <li><strong>Offline Architecture:</strong> Leaflet 1.9.4 is vendored locally in <code class="text-slate-300">assets/</code>, <code class="text-slate-300">sw.js</code> caches all pages/GPXs/tiles, and <code class="text-slate-300">morocco_overland_atlas.html</code> (<code class="text-slate-300">591 KB</code>) has zero external CDN dependencies with embedded Natural Earth vector boundaries &amp; tarmac spines.</li>
                     </ul>
                 </div>
             </div>
