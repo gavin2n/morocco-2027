@@ -1,5 +1,5 @@
 // Morocco 2027 Expedition — Offline PWA & Map Tile Service Worker
-const CACHE_NAME = "morocco-2027-v6";
+const CACHE_NAME = "morocco-2027-v7";
 const TILE_CACHE = "morocco-2027-tiles-v1";
 
 const PRECACHE_URLS = [
