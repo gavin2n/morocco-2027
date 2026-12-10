@@ -69,6 +69,9 @@
                 <a href="#fuel-prices" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition">
                     ⛽ Fuel Prices &darr;
                 </a>
+                <a href="#weather-temps" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition">
+                    🌡️ Weather &amp; Temps &darr;
+                </a>
             </div>
         </div>
     </header>
@@ -895,6 +898,88 @@
             </div>
         </section>
 
+        <!-- Predicted Weather & Temperatures (Daytime Drive vs Campsite Nights) -->
+        <section id="weather-temps" class="bg-slate-900 rounded-2xl border border-sky-500/40 p-5 shadow-xl space-y-5">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-800 pb-3.5">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-sky-400">Expedition Weather, Drive Passes &amp; Campsite Overnight Lows • Jan 20–28, 2027</span>
+                    <h3 class="text-base font-bold text-white mt-0.5">Predicted Weather: Daytime Drive vs. Campsite Overnight Temps</h3>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 shrink-0 text-[11px]">
+                    <span id="wx-status" class="bg-slate-950 border border-slate-700 text-slate-300 font-mono text-[11px] px-2.5 py-1.5 rounded-lg">📅 Jan 20–28 Climate Normals</span>
+                    <button id="wx-mode-normals" type="button" class="px-2.5 py-1.5 rounded-lg font-bold bg-sky-600 text-white transition cursor-pointer">📅 Jan 20–28 Normals</button>
+                    <button id="wx-mode-live" type="button" class="px-2.5 py-1.5 rounded-lg font-bold bg-slate-950 text-slate-300 border border-slate-700 hover:bg-slate-800 transition cursor-pointer">📡 Live Open-Meteo</button>
+                    <button id="wx-refresh-btn" type="button" class="px-2.5 py-1.5 rounded-lg font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">🔄 Refresh</button>
+                </div>
+            </div>
+
+            <!-- 4-Card Expedition Weather Highlights Strip -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-[11px]">
+                <div class="bg-slate-950 border border-rose-500/40 rounded-xl p-3 space-y-1">
+                    <div class="font-bold text-rose-300">🥶 Coldest Pass (Drive)</div>
+                    <div class="font-mono font-bold text-white">Col du Zad (2,181 m • D2)</div>
+                    <p class="text-slate-400">Day <code class="text-slate-200">4–8°C</code> / Overnight <code class="text-sky-300">-4 to 0°C</code> — snow &amp; black-ice hazard.</p>
+                </div>
+                <div class="bg-slate-950 border border-sky-500/40 rounded-xl p-3 space-y-1">
+                    <div class="font-bold text-sky-300">⛺ Coldest Campsites (Night)</div>
+                    <div class="font-mono font-bold text-white">Azrou (-1–2°C) &amp; Chigaga (2–5°C)</div>
+                    <p class="text-slate-400"><code class="text-slate-200">15–18°C</code> drop after sunset; clear-sky frost risk near <code class="text-sky-300">0°C</code>.</p>
+                </div>
+                <div class="bg-slate-950 border border-teal-500/40 rounded-xl p-3 space-y-1">
+                    <div class="font-bold text-teal-300">💨 Windiest Camp</div>
+                    <div class="font-mono font-bold text-white">Dakhla PK25 (2 m • D8)</div>
+                    <p class="text-slate-400">Mild <code class="text-slate-200">22°C / 14°C</code> with relentless <code class="text-amber-300">20–34 km/h</code> (45+ gusts) Atlantic Alizé wind.</p>
+                </div>
+                <div class="bg-slate-950 border border-amber-500/40 rounded-xl p-3 space-y-1">
+                    <div class="font-bold text-amber-300">🎒 Camp Sleep System Target</div>
+                    <div class="font-mono font-bold text-white">Comfort 0°C to -5°C Bag</div>
+                    <p class="text-slate-400">Plus <code class="text-slate-200">R≥3.5</code> pad + wool <em>Kachabia / Selham</em> for D1–D4; unzip south of Laâyoune.</p>
+                </div>
+            </div>
+
+            <!-- Inline SVG Temperature Profile Chart -->
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                    <span class="font-bold text-slate-200 uppercase tracking-wider text-[10px]">Corridor Temperature Swing Profile (North &rarr; Deep South)</span>
+                    <div class="flex flex-wrap items-center gap-3 text-[10px] font-mono">
+                        <span class="flex items-center gap-1.5 text-amber-300"><span class="w-3 h-1 rounded-full inline-block bg-amber-400"></span>Drive Day High (°C)</span>
+                        <span class="flex items-center gap-1.5 text-sky-300"><span class="w-3 h-1 rounded-full inline-block bg-sky-400"></span>Campsite Night Low (°C)</span>
+                        <span class="flex items-center gap-1.5 text-slate-400"><span class="w-3 border-t border-dashed border-sky-400/70 inline-block"></span>0°C Freeze Line</span>
+                    </div>
+                </div>
+                <svg id="wx-chart" viewBox="0 0 900 190" class="w-full h-44"></svg>
+            </div>
+
+            <!-- 10-Row Drive vs Campsite Weather Table -->
+            <div class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/80">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="border-b border-slate-800 text-slate-400 uppercase text-[10px] bg-slate-950">
+                            <th class="py-2.5 px-3">Stage &amp; Date</th>
+                            <th class="py-2.5 px-3">Location &amp; Elevation</th>
+                            <th class="py-2.5 px-3 text-right text-amber-300">🚗 Drive (Day High)</th>
+                            <th class="py-2.5 px-3 text-right text-sky-300">⛺ Campsite (Night Low)</th>
+                            <th class="py-2.5 px-3">💨 Wind &amp; Rain / Snow</th>
+                            <th class="py-2.5 px-3">Camp &amp; Driving Kit Callout</th>
+                        </tr>
+                    </thead>
+                    <tbody id="wx-table-body" class="divide-y divide-slate-800/80 text-[11px]"></tbody>
+                </table>
+            </div>
+
+            <!-- 2-Column Forecast Window & Attribution Note -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-[11px] leading-relaxed">
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1">
+                    <div class="font-bold text-sky-300">How Live Auto-Forecast Works</div>
+                    <p class="text-slate-400">More than 16 days out, <strong class="text-white">Jan 20–28 Normals</strong> gives realistic late-January climatology for your exact travel week, while <strong class="text-slate-200">Live Open-Meteo</strong> lets you check current corridor conditions anytime (great for watching Col du Zad snow or Iriki rain). From <strong class="text-emerald-300">Jan 5, 2027 onward</strong>, each exact stage date (<code class="text-slate-200">2027-01-20</code> … <code class="text-slate-200">2027-01-28</code>) auto-matches into the 16-day forecast and caches offline.</p>
+                </div>
+                <div class="bg-slate-950 border border-amber-500/40 rounded-xl p-3.5 space-y-1">
+                    <div class="font-bold text-amber-300">Open-Meteo Attribution &amp; Bailout Trigger</div>
+                    <p class="text-slate-400">Live 16-day forecasts powered by <a href="https://open-meteo.com/" target="_blank" class="text-sky-300 underline hover:text-sky-200">Open-Meteo.com</a> (CC BY 4.0, free/zero-key batch API). If live forecast flags <strong class="text-rose-300">Col du Zad snow (&gt;2 cm)</strong> or <strong class="text-rose-300">Draa / Oued Rheris rain (&gt;10 mm)</strong>, jump straight into the <a href="./morocco_overland_atlas.html" class="text-amber-300 underline hover:text-amber-200">Offline MO4 Atlas</a> Weather Contingency Simulator (<code class="text-slate-200">Snow</code> / <code class="text-slate-200">Flooded Iriki</code>) to export a safe bypass GPX.</p>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <script>
@@ -1543,6 +1628,517 @@
             initFuelTable();
             renderAllRates();
             fetchLiveFX();
+
+            // --- Expedition Weather & Temperatures Engine (Norms + Open-Meteo 16-Day Batch) ---
+            const WX_STORAGE_KEY = 'morocco_2027_wx_v1';
+
+            const WX_STOPS = [
+                {
+                    id: 'd1_azrou',
+                    stageLabel: 'D1 • 2027-01-20',
+                    shortLabel: 'D1',
+                    date: '2027-01-20',
+                    location: 'Azrou Camp',
+                    lat: 33.4341,
+                    lon: -5.2213,
+                    ele: 1280,
+                    normHighMin: 11,
+                    normHighMax: 12,
+                    normLowMin: -1,
+                    normLowMax: 2,
+                    normWind: '10–15 km/h • Rain/frost risk',
+                    kit: 'Frost on tents; 4-season bag & wool cloak needed on Night 1.'
+                },
+                {
+                    id: 'd2_zad',
+                    stageLabel: 'D2 Pass • 2027-01-21',
+                    shortLabel: 'Zad',
+                    date: '2027-01-21',
+                    location: 'Col du Zad Pass',
+                    lat: 33.0100,
+                    lon: -5.0721,
+                    ele: 2181,
+                    normHighMin: 4,
+                    normHighMax: 8,
+                    normLowMin: -4,
+                    normLowMax: 0,
+                    normWind: '15–25 km/h • Snow/ice risk',
+                    kit: 'Cross midday (10:30–14:30); check live snowfall before leaving Azrou; use Atlas snow bypass if blocked.'
+                },
+                {
+                    id: 'd2_todra',
+                    stageLabel: 'D2 Camp • 2027-01-21',
+                    shortLabel: 'D2',
+                    date: '2027-01-21',
+                    location: 'Todra Gorge / Tinejdad',
+                    lat: 31.5127,
+                    lon: -5.0234,
+                    ele: 995,
+                    eleLabel: '995–1,446 m',
+                    normHighMin: 15,
+                    normHighMax: 17,
+                    normLowMin: 2,
+                    normLowMax: 5,
+                    normWind: '10–15 km/h • Dry & clear',
+                    kit: 'Sunny gorge drive; sharp drop once sun leaves canyon walls (Todra camp at 1,446 m is ~2–3°C colder than Tinejdad).'
+                },
+                {
+                    id: 'd3_oum_jrane',
+                    stageLabel: 'D3 • 2027-01-22',
+                    shortLabel: 'D3',
+                    date: '2027-01-22',
+                    location: 'Erg Chebbi → Ouzina → Oum Jrane',
+                    lat: 30.5013,
+                    lon: -5.0891,
+                    ele: 690,
+                    normHighMin: 16,
+                    normHighMax: 19,
+                    normLowMin: 2,
+                    normLowMax: 4,
+                    normWind: '10–18 km/h • Very dry',
+                    kit: 'T-shirt dune driving by day, near-freezing clear-sky desert bivouac by midnight (Δ15°C swing).'
+                },
+                {
+                    id: 'd4_chigaga',
+                    stageLabel: 'D4 • 2027-01-23',
+                    shortLabel: 'D4',
+                    date: '2027-01-23',
+                    location: 'Erg Chigaga Dunes',
+                    lat: 29.8440,
+                    lon: -6.2953,
+                    ele: 474,
+                    normHighMin: 18,
+                    normHighMax: 20,
+                    normLowMin: 2,
+                    normLowMax: 5,
+                    normWind: '12–20 km/h • Low rain / dust',
+                    kit: 'Open dune radiation cooling drops fast after 18:00; shelter tents behind leeward dune ridge.'
+                },
+                {
+                    id: 'd5_assa',
+                    stageLabel: 'D5 • 2027-01-24',
+                    shortLabel: 'D5',
+                    date: '2027-01-24',
+                    location: 'Lake Iriki → Tata → Assa',
+                    lat: 28.6114,
+                    lon: -9.4365,
+                    ele: 330,
+                    normHighMin: 19,
+                    normHighMax: 21,
+                    normLowMin: 8,
+                    normLowMax: 11,
+                    normWind: '12–18 km/h • Check Iriki mud',
+                    kit: 'Noticeably milder desert-edge nights (Baseline camps on Chott Mezwat at 228 m, ~7–10°C).'
+                },
+                {
+                    id: 'd6_smara',
+                    stageLabel: 'D6 • 2027-01-25',
+                    shortLabel: 'D6',
+                    date: '2027-01-25',
+                    location: 'MO4 F6 → Smara',
+                    lat: 26.7443,
+                    lon: -11.6875,
+                    ele: 173,
+                    normHighMin: 22,
+                    normHighMax: 23,
+                    normLowMin: 9,
+                    normLowMax: 10,
+                    normWind: '15–22 km/h • NE trade',
+                    kit: 'Warm dry desert run; Max-Sand coastal Tarfaya (4 m) is milder at night (12–13°C) with Atlantic breeze/fog.'
+                },
+                {
+                    id: 'd7_boujdour',
+                    stageLabel: 'D7 • 2027-01-26',
+                    shortLabel: 'D7',
+                    date: '2027-01-26',
+                    location: 'Laâyoune → Boujdour',
+                    lat: 26.1333,
+                    lon: -14.4833,
+                    ele: 29,
+                    normHighMin: 21,
+                    normHighMax: 23,
+                    normLowMin: 12,
+                    normLowMax: 14,
+                    normWind: '18–26 km/h • Atlantic NNE',
+                    kit: 'Maritime Atlantic warmth arrives; watch morning marine haze/salt spray on N1.'
+                },
+                {
+                    id: 'd8_dakhla',
+                    stageLabel: 'D8 • 2027-01-27',
+                    shortLabel: 'D8',
+                    date: '2027-01-27',
+                    location: 'Dakhla Lagoon PK25',
+                    lat: 23.9011,
+                    lon: -15.7871,
+                    ele: 2,
+                    normHighMin: 22,
+                    normHighMax: 23,
+                    normLowMin: 14,
+                    normLowMax: 15,
+                    normWind: '20–34 km/h (45+ gusts) • Alizé',
+                    kit: 'Warmest nights of Morocco, but relentless Alizé wind — use sand pegs, park 4×4 upwind, expect damp dew.'
+                },
+                {
+                    id: 'd9_bir_gandouz',
+                    stageLabel: 'D9 • 2027-01-28',
+                    shortLabel: 'D9',
+                    date: '2027-01-28',
+                    location: 'Bir Gandouz (Hotel Barbas)',
+                    lat: 22.0545,
+                    lon: -16.7472,
+                    ele: 18,
+                    normHighMin: 21,
+                    normHighMax: 22,
+                    normLowMin: 6,
+                    normLowMax: 8,
+                    normWind: '15–20 km/h • NE inland',
+                    kit: 'Surprise inland chill (~45 km off the ocean): night temps dip cooler than Dakhla before warming into Mauritania.'
+                }
+            ];
+
+            function buildOpenMeteoUrl(stops) {
+                const lats = stops.map((s) => s.lat.toFixed(4)).join(',');
+                const lons = stops.map((s) => s.lon.toFixed(4)).join(',');
+                return `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,wind_speed_10m_max&timezone=Africa%2FCasablanca&forecast_days=16`;
+            }
+
+            function wmoLabel(code) {
+                const c = Number(code);
+                if (c === 0) return '☀️ Clear';
+                if (c >= 1 && c <= 3) return '⛅ Cloudy';
+                if (c === 45 || c === 48) return '🌫️ Fog';
+                if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) return '🌧️ Rain';
+                if ((c >= 71 && c <= 77) || (c >= 85 && c <= 86)) return '❄️ Snow';
+                if (c >= 95) return '⛈️ Storm';
+                return '🌤️ Mixed';
+            }
+
+            const savedWx = loadJson(WX_STORAGE_KEY, null);
+            const wxState = {
+                mode: 'normals',
+                liveData: savedWx && Array.isArray(savedWx.locations) && savedWx.locations.length === WX_STOPS.length ? savedWx.locations : null,
+                fetchedLabel: savedWx ? (savedWx.fetchedLabel || '') : '',
+                exactMatches: 0,
+                loading: false,
+                fromCache: Boolean(savedWx)
+            };
+
+            function countExactDateMatches(locations) {
+                if (!Array.isArray(locations) || locations.length !== WX_STOPS.length) return 0;
+                let hits = 0;
+                for (let i = 0; i < WX_STOPS.length; i++) {
+                    const times = locations[i]?.daily?.time;
+                    if (Array.isArray(times) && times.includes(WX_STOPS[i].date)) hits++;
+                }
+                return hits;
+            }
+
+            if (wxState.liveData) {
+                wxState.exactMatches = countExactDateMatches(wxState.liveData);
+                if (wxState.exactMatches > 0) wxState.mode = 'live';
+            }
+
+            function getWxDisplayRows() {
+                const useLive = wxState.mode === 'live' && wxState.liveData;
+                return WX_STOPS.map((stop, idx) => {
+                    const loc = useLive ? wxState.liveData[idx] : null;
+                    const daily = loc && loc.daily;
+                    if (useLive && daily && Array.isArray(daily.time) && daily.time.length > 0) {
+                        const matchIdx = daily.time.indexOf(stop.date);
+                        if (matchIdx >= 0) {
+                            const hi = Number(daily.temperature_2m_max[matchIdx]);
+                            const lo = Number(daily.temperature_2m_min[matchIdx]);
+                            const pr = Number(daily.precipitation_sum?.[matchIdx] || 0);
+                            const sn = Number(daily.snowfall_sum?.[matchIdx] || 0);
+                            const ws = Number(daily.wind_speed_10m_max?.[matchIdx] || 0);
+                            const wTxt = `${wmoLabel(daily.weather_code?.[matchIdx])} • ${Math.round(ws)} km/h` +
+                                (sn > 0.1 ? ` • ❄️ ${sn.toFixed(1)} cm` : pr > 0.2 ? ` • ${pr.toFixed(1)} mm` : '');
+                            return {
+                                stop,
+                                highVal: hi,
+                                lowVal: lo,
+                                highText: `${Math.round(hi)}°C`,
+                                lowText: `${Math.round(lo)}°C`,
+                                windText: wTxt,
+                                subTag: `🟢 Exact ${stop.date}`,
+                                isExact: true
+                            };
+                        }
+                        const hiArr = (daily.temperature_2m_max || []).slice(0, 10).map(Number).filter(Number.isFinite);
+                        const loArr = (daily.temperature_2m_min || []).slice(0, 10).map(Number).filter(Number.isFinite);
+                        const wsArr = (daily.wind_speed_10m_max || []).slice(0, 10).map(Number).filter(Number.isFinite);
+                        const prSum = (daily.precipitation_sum || []).slice(0, 10).reduce((a, b) => a + (Number(b) || 0), 0);
+                        const snSum = (daily.snowfall_sum || []).slice(0, 10).reduce((a, b) => a + (Number(b) || 0), 0);
+                        const hiToday = hiArr[0] ?? stop.normHighMax;
+                        const loToday = loArr[0] ?? stop.normLowMin;
+                        const hiMin = hiArr.length ? Math.min(...hiArr) : stop.normHighMin;
+                        const hiMax = hiArr.length ? Math.max(...hiArr) : stop.normHighMax;
+                        const loMin = loArr.length ? Math.min(...loArr) : stop.normLowMin;
+                        const loMax = loArr.length ? Math.max(...loArr) : stop.normLowMax;
+                        const wsMax = wsArr.length ? Math.max(...wsArr) : 0;
+                        const wTxt = `${wmoLabel(daily.weather_code?.[0])} • max ${Math.round(wsMax)} km/h` +
+                            (snSum > 0.5 ? ` • ❄️ ${snSum.toFixed(1)} cm/10d` : prSum > 1 ? ` • ${prSum.toFixed(0)} mm/10d` : ' • dry 10d');
+                        return {
+                            stop,
+                            highVal: hiToday,
+                            lowVal: loToday,
+                            highText: `${Math.round(hiToday)}°C (${Math.round(hiMin)}–${Math.round(hiMax)})`,
+                            lowText: `${Math.round(loToday)}°C (${Math.round(loMin)}–${Math.round(loMax)})`,
+                            windText: wTxt,
+                            subTag: `📡 Live Now + 10d`,
+                            isExact: false
+                        };
+                    }
+                    const hiMid = (stop.normHighMin + stop.normHighMax) / 2;
+                    const loMid = (stop.normLowMin + stop.normLowMax) / 2;
+                    return {
+                        stop,
+                        highVal: hiMid,
+                        lowVal: loMid,
+                        highText: `${stop.normHighMin}–${stop.normHighMax}°C`,
+                        lowText: `${stop.normLowMin}°C to ${stop.normLowMax}°C`,
+                        windText: stop.normWind,
+                        subTag: 'Jan 20–28 Normal',
+                        isExact: false
+                    };
+                });
+            }
+
+            function renderWxChart(rows) {
+                const svg = document.getElementById('wx-chart');
+                if (!svg) return;
+                const NS = 'http://www.w3.org/2000/svg';
+                while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+                const W = 900, H = 190, padL = 38, padR = 26, padT = 20, padB = 30;
+                const plotW = W - padL - padR;
+                const plotH = H - padT - padB;
+
+                const allTemps = rows.flatMap((r) => [r.highVal, r.lowVal]);
+                const minY = Math.min(-6, Math.floor(Math.min(...allTemps) - 2));
+                const maxY = Math.max(28, Math.ceil(Math.max(...allTemps) + 2));
+
+                const xAt = (i) => padL + (i / Math.max(1, rows.length - 1)) * plotW;
+                const yAt = (t) => padT + ((maxY - t) / Math.max(1, maxY - minY)) * plotH;
+
+                const mkEl = (tag, attrs, text) => {
+                    const el = document.createElementNS(NS, tag);
+                    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, String(v));
+                    if (text !== undefined) el.textContent = text;
+                    return el;
+                };
+
+                // Horizontal gridlines every 10°C plus 0°C freeze threshold
+                for (const t of [-5, 0, 10, 20, 30]) {
+                    if (t < minY || t > maxY) continue;
+                    const y = yAt(t);
+                    const isZero = t === 0;
+                    svg.appendChild(mkEl('line', {
+                        x1: padL, y1: y.toFixed(1), x2: W - padR, y2: y.toFixed(1),
+                        stroke: isZero ? '#38bdf8' : '#1e293b',
+                        'stroke-width': isZero ? '1.3' : '1',
+                        'stroke-dasharray': isZero ? '5,4' : ''
+                    }));
+                    svg.appendChild(mkEl('text', {
+                        x: padL - 6, y: (y + 3.5).toFixed(1),
+                        fill: isZero ? '#38bdf8' : '#64748b',
+                        'font-size': '10', 'font-family': 'JetBrains Mono, monospace', 'text-anchor': 'end'
+                    }, `${t}°`));
+                }
+
+                // Vertical guides + bottom axis labels
+                rows.forEach((r, i) => {
+                    const x = xAt(i);
+                    svg.appendChild(mkEl('line', {
+                        x1: x.toFixed(1), y1: padT, x2: x.toFixed(1), y2: H - padB,
+                        stroke: '#0f172a', 'stroke-width': '1'
+                    }));
+                    svg.appendChild(mkEl('text', {
+                        x: x.toFixed(1), y: H - 10,
+                        fill: r.stop.shortLabel === 'Zad' ? '#fda4af' : '#94a3b8',
+                        'font-size': '10.5', 'font-weight': 'bold',
+                        'font-family': 'JetBrains Mono, monospace', 'text-anchor': 'middle'
+                    }, r.stop.shortLabel));
+                });
+
+                const hiPts = rows.map((r, i) => `${xAt(i).toFixed(1)},${yAt(r.highVal).toFixed(1)}`).join(' ');
+                const loPts = rows.map((r, i) => `${xAt(i).toFixed(1)},${yAt(r.lowVal).toFixed(1)}`).join(' ');
+
+                svg.appendChild(mkEl('polyline', {
+                    points: hiPts, fill: 'none', stroke: '#f59e0b', 'stroke-width': '2.5', 'stroke-linejoin': 'round'
+                }));
+                svg.appendChild(mkEl('polyline', {
+                    points: loPts, fill: 'none', stroke: '#38bdf8', 'stroke-width': '2.5', 'stroke-linejoin': 'round'
+                }));
+
+                rows.forEach((r, i) => {
+                    const x = xAt(i);
+                    const yH = yAt(r.highVal);
+                    const yL = yAt(r.lowVal);
+
+                    svg.appendChild(mkEl('circle', { cx: x.toFixed(1), cy: yH.toFixed(1), r: '4', fill: '#f59e0b', stroke: '#020617', 'stroke-width': '1.5' }));
+                    svg.appendChild(mkEl('text', {
+                        x: x.toFixed(1), y: Math.max(12, yH - 7).toFixed(1),
+                        fill: '#fcd34d', 'font-size': '10', 'font-weight': 'bold',
+                        'font-family': 'JetBrains Mono, monospace', 'text-anchor': 'middle'
+                    }, `${Math.round(r.highVal)}°`));
+
+                    svg.appendChild(mkEl('circle', { cx: x.toFixed(1), cy: yL.toFixed(1), r: '4', fill: '#38bdf8', stroke: '#020617', 'stroke-width': '1.5' }));
+                    svg.appendChild(mkEl('text', {
+                        x: x.toFixed(1), y: Math.min(H - padB - 3, yL + 13).toFixed(1),
+                        fill: '#7dd3fc', 'font-size': '10', 'font-weight': 'bold',
+                        'font-family': 'JetBrains Mono, monospace', 'text-anchor': 'middle'
+                    }, `${Math.round(r.lowVal)}°`));
+                });
+            }
+
+            function renderWxTable(rows) {
+                const tbody = document.getElementById('wx-table-body');
+                if (!tbody) return;
+                tbody.replaceChildren();
+
+                for (const row of rows) {
+                    const s = row.stop;
+                    const tr = document.createElement('tr');
+                    if (s.shortLabel === 'Zad') tr.className = 'bg-rose-950/15';
+
+                    const tdStage = document.createElement('td');
+                    tdStage.className = 'py-2.5 px-3 font-bold text-sky-300 whitespace-nowrap align-top';
+                    const stMain = document.createElement('div');
+                    stMain.textContent = s.stageLabel;
+                    const stSub = document.createElement('span');
+                    stSub.className = 'block font-mono text-[9.5px] text-slate-400 font-normal mt-0.5';
+                    stSub.textContent = row.subTag;
+                    tdStage.append(stMain, stSub);
+
+                    const tdLoc = document.createElement('td');
+                    tdLoc.className = 'py-2.5 px-3 align-top';
+                    const locName = document.createElement('div');
+                    locName.className = 'font-bold text-white';
+                    locName.textContent = s.location;
+                    const locMeta = document.createElement('div');
+                    locMeta.className = 'font-mono text-[10px] text-slate-400';
+                    locMeta.textContent = `${s.eleLabel || `${s.ele.toLocaleString('en-GB')} m`} • ${s.lat.toFixed(2)}, ${s.lon.toFixed(2)}`;
+                    tdLoc.append(locName, locMeta);
+
+                    const tdHigh = document.createElement('td');
+                    tdHigh.className = 'py-2.5 px-3 text-right font-mono font-bold text-amber-300 whitespace-nowrap align-top';
+                    tdHigh.textContent = row.highText;
+
+                    const tdLow = document.createElement('td');
+                    const coldNight = row.lowVal <= 2;
+                    tdLow.className = `py-2.5 px-3 text-right font-mono font-extrabold whitespace-nowrap align-top ${coldNight ? 'text-rose-300' : 'text-sky-300'}`;
+                    tdLow.textContent = row.lowText;
+
+                    const tdWind = document.createElement('td');
+                    tdWind.className = 'py-2.5 px-3 text-slate-300 align-top whitespace-nowrap';
+                    tdWind.textContent = row.windText;
+
+                    const tdKit = document.createElement('td');
+                    tdKit.className = 'py-2.5 px-3 text-slate-400 align-top min-w-[230px]';
+                    tdKit.textContent = s.kit;
+
+                    tr.append(tdStage, tdLoc, tdHigh, tdLow, tdWind, tdKit);
+                    tbody.appendChild(tr);
+                }
+            }
+
+            function renderWxSection() {
+                const statusEl = document.getElementById('wx-status');
+                const btnNorm = document.getElementById('wx-mode-normals');
+                const btnLive = document.getElementById('wx-mode-live');
+                const activeCls = 'px-2.5 py-1.5 rounded-lg font-bold bg-sky-600 text-white transition cursor-pointer';
+                const idleCls = 'px-2.5 py-1.5 rounded-lg font-bold bg-slate-950 text-slate-300 border border-slate-700 hover:bg-slate-800 transition cursor-pointer';
+
+                if (btnNorm) btnNorm.className = wxState.mode === 'normals' ? activeCls : idleCls;
+                if (btnLive) btnLive.className = wxState.mode === 'live' ? activeCls : idleCls;
+
+                if (statusEl) {
+                    if (wxState.loading) {
+                        statusEl.className = 'bg-slate-950 border border-slate-700 text-slate-300 font-mono text-[11px] px-2.5 py-1.5 rounded-lg';
+                        statusEl.textContent = '⏳ Fetching Open-Meteo...';
+                    } else if (wxState.mode === 'live' && wxState.liveData) {
+                        if (wxState.exactMatches > 0) {
+                            statusEl.className = 'bg-emerald-950/90 border border-emerald-600/70 text-emerald-300 font-mono text-[11px] px-2.5 py-1.5 rounded-lg';
+                            statusEl.textContent = `🟢 Live Stage Forecast (${wxState.exactMatches}/10 dates • ${wxState.fetchedLabel})`;
+                        } else if (wxState.fromCache) {
+                            statusEl.className = 'bg-amber-950/80 border border-amber-600/70 text-amber-300 font-mono text-[11px] px-2.5 py-1.5 rounded-lg';
+                            statusEl.textContent = `🟡 Offline Weather Cache (${wxState.fetchedLabel})`;
+                        } else {
+                            statusEl.className = 'bg-sky-950/90 border border-sky-600/70 text-sky-300 font-mono text-[11px] px-2.5 py-1.5 rounded-lg';
+                            statusEl.textContent = `📡 Live Corridor Now (Open-Meteo • ${wxState.fetchedLabel})`;
+                        }
+                    } else {
+                        statusEl.className = 'bg-slate-950 border border-slate-700 text-sky-300 font-mono text-[11px] px-2.5 py-1.5 rounded-lg';
+                        statusEl.textContent = wxState.liveData
+                            ? `📅 Jan 20–28 Normals (10d live cached)`
+                            : `📅 Jan 20–28 Climate Normals`;
+                    }
+                }
+
+                const rows = getWxDisplayRows();
+                renderWxTable(rows);
+                renderWxChart(rows);
+            }
+
+            async function fetchLiveWeather(switchIfMatched) {
+                wxState.loading = true;
+                renderWxSection();
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 8000);
+                try {
+                    const resp = await fetch(buildOpenMeteoUrl(WX_STOPS), { cache: 'no-store', signal: controller.signal });
+                    clearTimeout(timer);
+                    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                    const data = await resp.json();
+                    const valid = Array.isArray(data) &&
+                        data.length === WX_STOPS.length &&
+                        data.every((item) => item && item.daily && Array.isArray(item.daily.time) && Array.isArray(item.daily.temperature_2m_max) && Array.isArray(item.daily.temperature_2m_min));
+                    if (valid) {
+                        const label = new Date().toISOString().slice(0, 10);
+                        wxState.liveData = data;
+                        wxState.fetchedLabel = label;
+                        wxState.fromCache = false;
+                        wxState.exactMatches = countExactDateMatches(data);
+                        saveJson(WX_STORAGE_KEY, { locations: data, fetchedLabel: label, fetchedAt: Date.now() });
+                        if (wxState.exactMatches > 0 || switchIfMatched) {
+                            wxState.mode = 'live';
+                        }
+                    }
+                } catch (_) {
+                    clearTimeout(timer);
+                } finally {
+                    wxState.loading = false;
+                    renderWxSection();
+                }
+            }
+
+            const btnWxNorm = document.getElementById('wx-mode-normals');
+            const btnWxLive = document.getElementById('wx-mode-live');
+            const btnWxRefresh = document.getElementById('wx-refresh-btn');
+
+            if (btnWxNorm) {
+                btnWxNorm.addEventListener('click', () => {
+                    wxState.mode = 'normals';
+                    renderWxSection();
+                });
+            }
+            if (btnWxLive) {
+                btnWxLive.addEventListener('click', () => {
+                    if (wxState.liveData) {
+                        wxState.mode = 'live';
+                        renderWxSection();
+                    } else {
+                        fetchLiveWeather(true);
+                    }
+                });
+            }
+            if (btnWxRefresh) {
+                btnWxRefresh.addEventListener('click', () => fetchLiveWeather(wxState.mode === 'live'));
+            }
+
+            renderWxSection();
+            fetchLiveWeather(false);
         })();
     </script>
 </body>
