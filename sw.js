@@ -1,5 +1,5 @@
 // Morocco 2027 Expedition — Offline PWA & Map Tile Service Worker
-const CACHE_NAME = "morocco-2027-v11";
+const CACHE_NAME = "morocco-2027-v12";
 const TILE_CACHE = "morocco-2027-tiles-v1";
 
 const PRECACHE_URLS = [
@@ -13,6 +13,7 @@ const PRECACHE_URLS = [
   "./Morocco_2027_OSM_Max_Sand.gpx",
   "./Morocco_2027_OSM_Hybrid_v3.gpx",
   "./Morocco_Overland_Chris_Scott_OSM_Appendix.gpx",
+  "./Dakhla_Challenge_2012.gpx",
   "./llms.txt",
   "./manifest.json",
   "./assets/leaflet.css",

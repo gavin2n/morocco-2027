@@ -225,6 +225,7 @@ button { cursor: pointer; }
 .tag-tarmac { background: rgba(56,189,248,0.18); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4); }
 .tag-bonus { background: rgba(168,85,247,0.18); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.4); }
 .tag-mo4 { background: rgba(251,191,36,0.2); color: #fde68a; border: 1px solid rgba(251,191,36,0.5); }
+.tag-dc12 { background: rgba(132,204,22,0.18); color: #bef264; border: 1px solid rgba(132,204,22,0.45); }
 .tag-avoid { background: rgba(244,63,94,0.25); color: #fda4af; border: 1px solid rgba(244,63,94,0.6); }
 .tag-safe { background: rgba(16,185,129,0.28); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.7); }
 
@@ -293,11 +294,11 @@ button { cursor: pointer; }
       </div>
       <div class="title-block">
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-          <span id="hdr-route-badge" class="badge-title">Offline Piste Atlas • 105 Routes</span>
+          <span id="hdr-route-badge" class="badge-title">Offline Piste Atlas • 112 Routes</span>
           <span id="net-status" class="status-chip">Checking network...</span>
         </div>
         <h1>Chris Scott <em>Morocco Overland</em>, TMT &amp; H.A.T Offline Piste Atlas</h1>
-        <p>Official TMT v4.13 (33) + High Atlas Traverse v2.27 (6) + 8-Region MO4 OSM Corridors (66, incl. photo-verified Far West F1–F8)</p>
+        <p>Official TMT v4.13 (33) + High Atlas Traverse v2.27 (6) + 8-Region MO4 OSM Corridors (66, incl. photo-verified Far West F1–F8) + Dakhla Challenge 2012 (7)</p>
       </div>
     </div>
 
@@ -330,6 +331,7 @@ button { cursor: pointer; }
       <button class="chip active-overlay" id="src-mo4_osm" onclick="toggleSource('mo4_osm')">🟠 MO4/OSM</button>
       <button class="chip active-overlay" id="src-tmt" onclick="toggleSource('tmt')">🩵 TMT v4.13</button>
       <button class="chip active-overlay" id="src-hat" onclick="toggleSource('hat')">🟣 H.A.T v2.27</button>
+      <button class="chip active-overlay" id="src-dakhla2012" onclick="toggleSource('dakhla2012')">🟩 Dakhla '12</button>
       <button class="chip" id="src-pois" onclick="toggleFieldPois()">⚠️ Field POIs</button>
     </div>
     <div class="chip-group">
@@ -369,6 +371,7 @@ button { cursor: pointer; }
         <button class="role-tab" id="tab-mo4" onclick="setRoleFilter('mo4')">MO4 Verified</button>
         <button class="role-tab" id="tab-tmt" onclick="setRoleFilter('tmt')">TMT (33)</button>
         <button class="role-tab" id="tab-hat" onclick="setRoleFilter('hat')">H.A.T (6)</button>
+        <button class="role-tab" id="tab-dakhla2012" onclick="setRoleFilter('dakhla2012')">Dakhla '12 (7)</button>
       </div>
       <div id="route-list-count" style="font-size:10px;color:#94a3b8;margin-bottom:4px;" class="mono">-</div>
       <div id="route-list" class="route-list"></div>
@@ -490,6 +493,7 @@ button { cursor: pointer; }
         <div class="leg-row"><span class="leg-line" style="background:#f97316;border-top:2px dashed #fdba74;"></span> MO4 / OSM Piste</div>
         <div class="leg-row"><span class="leg-line" style="background:#06b6d4;"></span> Official TMT v4.13 (A–Z)</div>
         <div class="leg-row"><span class="leg-line" style="background:#d946ef;"></span> Official H.A.T v2.27 (H0–H4)</div>
+        <div class="leg-row"><span class="leg-line" style="background:#84cc16;"></span> Dakhla Challenge 2012 (Days 1–7)</div>
         <div class="leg-row"><span class="leg-line" style="background:#10b981;"></span> Bailout / Safe Escape</div>
         <div class="leg-row"><span class="leg-line" style="background:#38bdf8;"></span> All-Weather Tarmac Spine</div>
         <div class="leg-row"><span class="leg-line" style="background:#14b8a6;border-top:2px dashed #5eead4;"></span> Expedition Reference</div>
@@ -497,7 +501,7 @@ button { cursor: pointer; }
     </div>
 
     <div class="card" style="font-size:11px;color:#94a3b8;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">
-      <span><strong>Sources &amp; Credits:</strong> Official GPX tracks for <strong>Trans Morocco Trail (v4.13)</strong> &amp; <strong>High Atlas Traverse (v2.27)</strong> by <strong>Chris Scott &amp; Ed Gill</strong> (<a href="https://transmoroccotrail.org" target="_blank" style="color:#38bdf8;text-decoration:underline;">transmoroccotrail.org</a>, <a href="https://motorcycleadventures.eu/tmt/" target="_blank" style="color:#38bdf8;text-decoration:underline;">motorcycleadventures.eu</a>); Far West F1–F8 photo-verified from <em>Morocco Overland 4</em> pp. 266/268; regional corridors routed via Valhalla OSM + SRTM (<a href="./llms.txt" style="color:#818cf8;text-decoration:underline;">llms.txt</a>).</span>
+      <span><strong>Sources &amp; Credits:</strong> Official GPX tracks for <strong>Trans Morocco Trail (v4.13)</strong> &amp; <strong>High Atlas Traverse (v2.27)</strong> by <strong>Chris Scott &amp; Ed Gill</strong> (<a href="https://transmoroccotrail.org" target="_blank" style="color:#38bdf8;text-decoration:underline;">transmoroccotrail.org</a>, <a href="https://motorcycleadventures.eu/tmt/" target="_blank" style="color:#38bdf8;text-decoration:underline;">motorcycleadventures.eu</a>); Far West F1–F8 photo-verified from <em>Morocco Overland 4</em> pp. 266/268; <strong>Dakhla Challenge 2012</strong> 7-day GPS tracklog from <a href="https://www.google.com/maps/d/viewer?mid=1vLWhx7UDfmRdbj9lGgMLz1rURVw" target="_blank" rel="noopener noreferrer" style="color:#bef264;text-decoration:underline;">Google My Maps</a>; regional corridors routed via Valhalla OSM + SRTM (<a href="./llms.txt" style="color:#818cf8;text-decoration:underline;">llms.txt</a>).</span>
       <span class="mono">Offline Vector + PWA Ready</span>
     </div>
   </section>
@@ -529,7 +533,7 @@ let activeScenario = "none";
 let activePlaybookId = "pb-snow";
 let activeRoleFilter = "all";
 let activeOverlay = "hybrid";
-let visibleSources = { mo4_osm: true, tmt: true, hat: true };
+let visibleSources = { mo4_osm: true, tmt: true, hat: true, dakhla2012: true };
 let showFieldPois = false;
 let detourChain = [];
 
@@ -549,7 +553,18 @@ document.addEventListener("DOMContentLoaded", () => {
   renderOverlay();
   renderAllRoutes();
   renderRouteList();
-  selectRoute("F6-ASSA-SMARA", true);
+  const _params = new URLSearchParams(location.search);
+  const _srcParam = _params.get("source");
+  const _rtParam = _params.get("route");
+  if (_srcParam === "dakhla2012") {
+    setRoleFilter("dakhla2012");
+    selectRoute("DC12-D1", false);
+    fitFilteredRoutes();
+  } else if (_rtParam && ROUTES_BY_ID[_rtParam]) {
+    selectRoute(_rtParam, true);
+  } else {
+    selectRoute("F6-ASSA-SMARA", true);
+  }
   renderBuilder();
 
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
@@ -561,6 +576,7 @@ function initCountsAndZones() {
   const cMo4 = ROUTES.filter(r => r.source === "mo4_osm").length;
   const cTmt = ROUTES.filter(r => r.source === "tmt").length;
   const cHat = ROUTES.filter(r => r.source === "hat").length;
+  const cDc12 = ROUTES.filter(r => r.source === "dakhla2012").length;
   const cPois = (ATLAS.field_pois || []).length;
 
   document.getElementById("hdr-route-badge").textContent = `Offline Piste Atlas • ${ROUTES.length} Routes`;
@@ -568,15 +584,17 @@ function initCountsAndZones() {
   document.getElementById("src-mo4_osm").textContent = `🟠 MO4/OSM (${cMo4})`;
   document.getElementById("src-tmt").textContent = `🩵 TMT v4.13 (${cTmt})`;
   document.getElementById("src-hat").textContent = `🟣 H.A.T v2.27 (${cHat})`;
+  document.getElementById("src-dakhla2012").textContent = `🟩 Dakhla '12 (${cDc12})`;
   document.getElementById("src-pois").textContent = `⚠️ POIs (${cPois})`;
   document.getElementById("tab-all").textContent = `All (${ROUTES.length})`;
   document.getElementById("tab-tmt").textContent = `TMT (${cTmt})`;
   document.getElementById("tab-hat").textContent = `H.A.T (${cHat})`;
+  document.getElementById("tab-dakhla2012").textContent = `Dakhla '12 (${cDc12})`;
 
   const sel = document.getElementById("zone-select");
   const zoneCounts = new Map();
   ROUTES.forEach(r => zoneCounts.set(r.zone, (zoneCounts.get(r.zone) || 0) + 1));
-  sel.innerHTML = `<option value="all">All Regions + Official TMT/H.A.T (${ROUTES.length})</option>`;
+  sel.innerHTML = `<option value="all">All Regions + TMT/H.A.T/Dakhla '12 (${ROUTES.length})</option>`;
   for (const [z, cnt] of zoneCounts.entries()) {
     const opt = document.createElement("option");
     opt.value = z;
@@ -799,7 +817,8 @@ function getFilteredRoutes() {
     if (activeRoleFilter === "mo4" && rt.mo_badge !== "MO4 Photo-Verified") return false;
     else if (activeRoleFilter === "tmt" && rt.source !== "tmt") return false;
     else if (activeRoleFilter === "hat" && rt.source !== "hat") return false;
-    else if (!["all", "mo4", "tmt", "hat"].includes(activeRoleFilter) && rt.role !== activeRoleFilter) return false;
+    else if (activeRoleFilter === "dakhla2012" && rt.source !== "dakhla2012") return false;
+    else if (!["all", "mo4", "tmt", "hat", "dakhla2012"].includes(activeRoleFilter) && rt.role !== activeRoleFilter) return false;
     if (q) {
       const hay = `${rt.id} ${rt.code} ${rt.name} ${rt.mo_ref} ${rt.zone} ${rt.summary} ${rt.field_notes}`.toLowerCase();
       if (!hay.includes(q)) return false;
@@ -858,6 +877,7 @@ function onFilterChange() {
 function roleColor(rt) {
   if (rt.source === "tmt") return rt.role === "bailout" ? "#10b981" : "#06b6d4";
   if (rt.source === "hat") return rt.role === "bailout" ? "#10b981" : "#d946ef";
+  if (rt.source === "dakhla2012") return rt.role === "bailout" ? "#10b981" : "#84cc16";
   if (rt.role === "primary_piste") return "#f97316";
   if (rt.role === "bailout") return "#10b981";
   if (rt.role === "tarmac_escape") return "#38bdf8";
@@ -928,7 +948,7 @@ function renderRouteList() {
     btn.onclick = () => selectRoute(rt.id, true);
 
     const roleTagCls = rt.role === "primary_piste" ? "tag-primary" : (rt.role === "bailout" ? "tag-bailout" : (rt.role === "tarmac_escape" ? "tag-tarmac" : "tag-bonus"));
-    const srcBadge = rt.source === "tmt" ? `<span class="tag tag-tarmac">TMT</span>` : (rt.source === "hat" ? `<span class="tag tag-bonus">H.A.T</span>` : "");
+    const srcBadge = rt.source === "tmt" ? `<span class="tag tag-tarmac">TMT</span>` : (rt.source === "hat" ? `<span class="tag tag-bonus">H.A.T</span>` : (rt.source === "dakhla2012" ? `<span class="tag tag-dc12">DC '12</span>` : ""));
     const statusBadge = status === "avoid" ? `<span class="tag tag-avoid">AVOID</span>` : (status === "safe" ? `<span class="tag tag-safe">SAFE</span>` : "");
 
     const mix = getRouteTerrainMix(rt);
@@ -959,7 +979,7 @@ function selectRoute(id, doZoom = true) {
   document.getElementById("d-code").textContent = rt.code;
   const moEl = document.getElementById("d-mo-badge");
   moEl.textContent = rt.mo_badge;
-  moEl.className = rt.mo_badge === "MO4 Photo-Verified" ? "tag tag-mo4" : "tag tag-tarmac";
+  moEl.className = rt.mo_badge === "MO4 Photo-Verified" ? "tag tag-mo4" : (rt.source === "dakhla2012" ? "tag tag-dc12" : "tag tag-tarmac");
 
   const roleEl = document.getElementById("d-role-tag");
   roleEl.textContent = rt.role.replace("_", " ");
