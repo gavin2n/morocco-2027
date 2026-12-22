@@ -15,14 +15,15 @@
       "@context": "https://schema.org",
       "@type": "Dataset",
       "name": "Morocco 2027 Off-Road Expedition & MO4 OSM Piste Atlas",
-      "description": "9-day Morocco off-road expedition (Jan 20-28, 2027) routed on OpenStreetMap via Valhalla with SRTM elevations, 3 route variants (Hybrid v3, Max-Sand, MO4-corrected Baseline v2), plus a 105-route offline Chris Scott TMT v4.13 + H.A.T v2.27 + 8-region MO4 Contingency Piste Atlas.",
+      "description": "9-day Morocco off-road expedition (Jan 20-28, 2027) routed on OpenStreetMap via Valhalla with SRTM elevations, 3 route variants (Hybrid v3, Max-Sand, MO4-corrected Baseline v2), plus a 112-route offline Chris Scott TMT v4.13 + H.A.T v2.27 + 8-region MO4 + Dakhla Challenge 2012 Contingency Piste Atlas.",
       "url": "https://gavin2n.github.io/morocco-2027/",
       "codeRepository": "https://github.com/gavin2n/morocco-2027",
       "distribution": [
         {"@type": "DataDownload", "name": "Hybrid v3 GPX 1.1 (Best of Both)", "encodingFormat": "application/gpx+xml", "contentUrl": "https://gavin2n.github.io/morocco-2027/Morocco_2027_OSM_Hybrid_v3.gpx"},
         {"@type": "DataDownload", "name": "Max-Sand GPX 1.1", "encodingFormat": "application/gpx+xml", "contentUrl": "https://gavin2n.github.io/morocco-2027/Morocco_2027_OSM_Max_Sand.gpx"},
         {"@type": "DataDownload", "name": "Baseline v2 (MO4 F6 Corrected) GPX 1.1", "encodingFormat": "application/gpx+xml", "contentUrl": "https://gavin2n.github.io/morocco-2027/Morocco_2027_OSM_Master_Expedition.gpx"},
-        {"@type": "DataDownload", "name": "Chris Scott Morocco Overland 105-Route Atlas Appendix GPX 1.1", "encodingFormat": "application/gpx+xml", "contentUrl": "https://gavin2n.github.io/morocco-2027/Morocco_Overland_Chris_Scott_OSM_Appendix.gpx"},
+        {"@type": "DataDownload", "name": "Chris Scott Morocco Overland 112-Route Atlas Appendix GPX 1.1", "encodingFormat": "application/gpx+xml", "contentUrl": "https://gavin2n.github.io/morocco-2027/Morocco_Overland_Chris_Scott_OSM_Appendix.gpx"},
+        {"@type": "DataDownload", "name": "Dakhla Challenge 2012 7-Day GPS Track GPX 1.1", "encodingFormat": "application/gpx+xml", "contentUrl": "https://gavin2n.github.io/morocco-2027/Dakhla_Challenge_2012.gpx"},
         {"@type": "DataDownload", "name": "Standalone Offline MO4/TMT/HAT Piste Atlas HTML", "encodingFormat": "text/html", "contentUrl": "https://gavin2n.github.io/morocco-2027/morocco_overland_atlas.html"},
         {"@type": "DataDownload", "name": "LLM Agent Provenance Spec", "encodingFormat": "text/plain", "contentUrl": "https://gavin2n.github.io/morocco-2027/llms.txt"}
       ]
@@ -45,7 +46,7 @@
                     <span id="pwa-status" class="bg-slate-800 text-slate-300 border border-slate-700 font-semibold px-2 py-0.5 rounded text-[11px]">⚡ Offline Cache Syncing...</span>
                 </div>
                 <h1 class="text-2xl font-extrabold tracking-tight text-white">Morocco 2027 Off-Road Expedition — Route Hub &amp; Offline Atlas</h1>
-                <p class="text-sm text-slate-400 mt-1">Tanger Med &rarr; Todra Gorge &rarr; Erg Chigaga / Lake Iriki &rarr; Dakhla &rarr; Bir Gandouz (Hotel Barbas) • Now with Option 3 Hybrid &amp; 105-Route Offline MO4 / TMT / H.A.T Contingency Atlas</p>
+                <p class="text-sm text-slate-400 mt-1">Tanger Med &rarr; Todra Gorge &rarr; Erg Chigaga / Lake Iriki &rarr; Dakhla &rarr; Bir Gandouz (Hotel Barbas) • Now with Option 3 Hybrid, 112-Route Offline MO4 / TMT / H.A.T Contingency Atlas &amp; Dakhla Challenge 2012</p>
             </div>
             <div class="flex flex-wrap gap-2 shrink-0">
                 <a href="./morocco_2027_osm_hybrid_v3.html" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-teal-600 hover:bg-teal-500 text-white shadow transition">
@@ -59,6 +60,9 @@
                 </a>
                 <a href="./morocco_overland_atlas.html" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 shadow transition">
                     🗺️ Offline MO4 Atlas &rarr;
+                </a>
+                <a href="#dakhla-2012-map" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-lime-700 hover:bg-lime-600 text-white shadow transition">
+                    🟩 Dakhla '12 &darr;
                 </a>
                 <a href="#shopping-appendix" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
                     🧥 Shopping List &darr;
@@ -83,11 +87,11 @@
             <div class="space-y-2 max-w-4xl">
                 <div class="flex flex-wrap items-center gap-2">
                     <span class="px-2.5 py-0.5 rounded text-[11px] font-extrabold uppercase bg-amber-500 text-slate-950">Field Planning Appendix • 100% Standalone Offline</span>
-                    <span class="font-mono text-xs text-emerald-400 font-bold">591 KB Single-File HTML • 105 Routes (16,773 km)</span>
+                    <span class="font-mono text-xs text-emerald-400 font-bold">617 KB Single-File HTML • 112 Routes (17,585 km)</span>
                 </div>
                 <h2 class="text-xl font-bold text-white">Chris Scott <em>Morocco Overland</em>, TMT &amp; H.A.T Offline Piste Atlas</h2>
                 <p class="text-xs text-slate-300 leading-relaxed">
-                    Zero-dependency interactive map &amp; field planner bundling <strong class="text-amber-300">105 verified pistes &amp; all-weather tarmac escapes</strong>: the official <strong class="text-cyan-300">Trans Morocco Trail v4.13 (33 tracks, A–Z + diversions)</strong>, <strong class="text-purple-300">High Atlas Traverse v2.27 (6 tracks, H0–H4)</strong>, and <strong class="text-amber-300">66 8-region MO4 OSM corridors</strong> (Middle Atlas/Rekkam/Figuig, High Atlas, Jebel Saghro &amp; Siroua, Ziz/Kem Kem, Ouzina/Ramlia, Chigaga/Iriki, Anti-Atlas A/W, Far West F1–F8, Dakhla/Imlili) plus 62 reported hazard &amp; fuel POIs. Toggle weather/risk scenarios (<code class="text-sky-300">Snow</code>, <code class="text-sky-300">Flooded Iriki &amp; Rheris</code>, <code class="text-sky-300">F6 Checkpoint</code>, <code class="text-sky-300">High Tide</code>, <code class="text-sky-300">Fast Escape</code>), filter by region, and stitch custom bailout GPXs completely offline.
+                    Zero-dependency interactive map &amp; field planner bundling <strong class="text-amber-300">112 verified pistes &amp; all-weather tarmac escapes</strong>: the official <strong class="text-cyan-300">Trans Morocco Trail v4.13 (33 tracks, A–Z + diversions)</strong>, <strong class="text-purple-300">High Atlas Traverse v2.27 (6 tracks, H0–H4)</strong>, the <strong class="text-amber-300">66 8-region MO4 OSM corridors</strong> (Middle Atlas/Rekkam/Figuig, High Atlas, Jebel Saghro &amp; Siroua, Ziz/Kem Kem, Ouzina/Ramlia, Chigaga/Iriki, Anti-Atlas A/W, Far West F1–F8, Dakhla/Imlili), and the 7-day <strong class="text-lime-300">Dakhla Challenge 2012 GPS tracklog</strong> (811.8 km) plus 62 reported hazard &amp; fuel POIs. Toggle weather/risk scenarios (<code class="text-sky-300">Snow</code>, <code class="text-sky-300">Flooded Iriki &amp; Rheris</code>, <code class="text-sky-300">F6 Checkpoint</code>, <code class="text-sky-300">High Tide</code>, <code class="text-sky-300">Fast Escape</code>), filter by region, and stitch custom bailout GPXs completely offline.
                 </p>
             </div>
             <div class="flex flex-col sm:flex-row lg:flex-col gap-2 shrink-0">
@@ -95,7 +99,7 @@
                     🗺️ Launch Offline Piste Atlas
                 </a>
                 <a href="./Morocco_Overland_Chris_Scott_OSM_Appendix.gpx" download class="bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-2.5 px-4 rounded-lg text-xs text-center transition shadow">
-                    📥 All 105 Pistes GPX (668 KB)
+                    📥 All 112 Pistes GPX (723 KB)
                 </a>
             </div>
         </section>
@@ -364,6 +368,74 @@
             </div>
         </section>
 
+        <!-- Reference Map: Dakhla Challenge 2012 (Google My Maps + Offline Atlas) -->
+        <section id="dakhla-2012-map" class="bg-slate-900 rounded-2xl border border-lime-500/50 p-5 shadow-xl space-y-4">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-800 pb-3.5">
+                <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider bg-lime-500 text-slate-950">Reference Expedition Map • Google My Maps + Offline Atlas</span>
+                        <span class="font-mono text-xs text-lime-300 font-bold">811.8 km • 7 Days • 2,733 GPS pts</span>
+                    </div>
+                    <h3 class="text-base font-bold text-white">Dakhla Challenge 2012 — 7-Day Morocco Overland Track (Midelt &rarr; Foum Zguid)</h3>
+                    <p class="text-xs text-slate-400">Original Google My Maps GPS tracklog covering Cirque de Jaffar, Imilchil, Todra Gorge, Jebel Saghro, Oued Maïder, Erg Chigaga &amp; Lake Iriki — enriched with Open-Meteo SRTM elevations and bundled into the Offline Piste Atlas.</p>
+                </div>
+                <div class="flex flex-wrap gap-2 shrink-0">
+                    <a href="./morocco_overland_atlas.html?source=dakhla2012" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-lime-600 hover:bg-lime-500 text-slate-950 shadow transition">
+                        🗺️ View in Offline Piste Atlas
+                    </a>
+                    <a href="./Dakhla_Challenge_2012.gpx" download class="px-3.5 py-2 rounded-lg text-xs font-bold bg-emerald-700 hover:bg-emerald-600 text-white shadow transition">
+                        📥 Download GPX (182 KB)
+                    </a>
+                    <a href="https://www.google.com/maps/d/viewer?mid=1vLWhx7UDfmRdbj9lGgMLz1rURVw&amp;ll=32.68013999357021%2C-5.7658787664688695&amp;z=7" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                        🌐 Open in Google My Maps
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-7 gap-2 text-xs">
+                <a href="./morocco_overland_atlas.html?route=DC12-D1" class="bg-slate-950 hover:bg-slate-800/80 border border-slate-800 hover:border-lime-500/60 rounded-xl p-2.5 transition block">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-lime-300 font-bold"><span>DAY 1</span><span>80.0 km</span></div>
+                    <div class="font-semibold text-slate-200 mt-1 leading-snug">Midelt &amp; Jaffar &rarr; Tounfite</div>
+                    <div class="text-[10px] font-mono text-slate-400 mt-1">Max 2,170 m</div>
+                </a>
+                <a href="./morocco_overland_atlas.html?route=DC12-D2" class="bg-slate-950 hover:bg-slate-800/80 border border-slate-800 hover:border-lime-500/60 rounded-xl p-2.5 transition block">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-lime-300 font-bold"><span>DAY 2</span><span>74.6 km</span></div>
+                    <div class="font-semibold text-slate-200 mt-1 leading-snug">Tounfite &rarr; Imilchil</div>
+                    <div class="text-[10px] font-mono text-slate-400 mt-1">Max 2,628 m</div>
+                </a>
+                <a href="./morocco_overland_atlas.html?route=DC12-D3" class="bg-slate-950 hover:bg-slate-800/80 border border-slate-800 hover:border-lime-500/60 rounded-xl p-2.5 transition block">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-lime-300 font-bold"><span>DAY 3</span><span>93.5 km</span></div>
+                    <div class="font-semibold text-slate-200 mt-1 leading-snug">Imilchil &rarr; Todra Gorge</div>
+                    <div class="text-[10px] font-mono text-slate-400 mt-1">Max 2,645 m</div>
+                </a>
+                <a href="./morocco_overland_atlas.html?route=DC12-D4" class="bg-slate-950 hover:bg-slate-800/80 border border-slate-800 hover:border-lime-500/60 rounded-xl p-2.5 transition block">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-lime-300 font-bold"><span>DAY 4</span><span>102.5 km</span></div>
+                    <div class="font-semibold text-slate-200 mt-1 leading-snug">Todra &rarr; Saghro &amp; Tazzarine</div>
+                    <div class="text-[10px] font-mono text-slate-400 mt-1">Max 1,925 m</div>
+                </a>
+                <a href="./morocco_overland_atlas.html?route=DC12-D5" class="bg-slate-950 hover:bg-slate-800/80 border border-slate-800 hover:border-lime-500/60 rounded-xl p-2.5 transition block">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-lime-300 font-bold"><span>DAY 5</span><span>147.3 km</span></div>
+                    <div class="font-semibold text-slate-200 mt-1 leading-snug">Tazzarine &rarr; Tafraoute (Maïder)</div>
+                    <div class="text-[10px] font-mono text-slate-400 mt-1">Max 1,895 m</div>
+                </a>
+                <a href="./morocco_overland_atlas.html?route=DC12-D6" class="bg-slate-950 hover:bg-slate-800/80 border border-slate-800 hover:border-lime-500/60 rounded-xl p-2.5 transition block">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-lime-300 font-bold"><span>DAY 6</span><span>167.5 km</span></div>
+                    <div class="font-semibold text-slate-200 mt-1 leading-snug">Oued Maïder &rarr; M'Hamid</div>
+                    <div class="text-[10px] font-mono text-slate-400 mt-1">Max 859 m</div>
+                </a>
+                <a href="./morocco_overland_atlas.html?route=DC12-D7" class="bg-slate-950 hover:bg-slate-800/80 border border-slate-800 hover:border-lime-500/60 rounded-xl p-2.5 transition block">
+                    <div class="flex items-center justify-between text-[10px] font-mono text-lime-300 font-bold"><span>DAY 7</span><span>146.4 km</span></div>
+                    <div class="font-semibold text-slate-200 mt-1 leading-snug">Chigaga &amp; Iriki &rarr; Foum Zguid</div>
+                    <div class="text-[10px] font-mono text-slate-400 mt-1">Max 653 m</div>
+                </a>
+            </div>
+
+            <div class="space-y-1.5">
+                <iframe src="https://www.google.com/maps/d/embed?mid=1vLWhx7UDfmRdbj9lGgMLz1rURVw&amp;ll=32.68013999357021%2C-5.7658787664688695&amp;z=7" loading="lazy" class="w-full h-[460px] rounded-xl border border-slate-800 bg-slate-950" title="Dakhla Challenge 2012 Google My Map"></iframe>
+                <p class="text-[11px] text-slate-400">Online Google My Maps embed requires an active internet connection. For 100% air-gapped field use in Morocco, open the <a href="./morocco_overland_atlas.html?source=dakhla2012" class="text-lime-300 underline hover:text-lime-200">Offline Piste Atlas layer</a> or download <a href="./Dakhla_Challenge_2012.gpx" download class="text-emerald-300 underline hover:text-emerald-200">Dakhla_Challenge_2012.gpx</a>. Historical 2012 GPS track — verify January snow above 1,800 m, permits &amp; current roadworks before driving.</p>
+            </div>
+        </section>
+
         <!-- Provenance, Methodology & LLM Agent Context -->
         <section id="llm-provenance" data-provenance="true" class="bg-slate-900 rounded-2xl border border-slate-800 p-5 shadow-xl space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
@@ -392,8 +464,8 @@
                     <div class="font-bold text-emerald-400">2. OSM + SRTM Pipeline &amp; Offline Atlas Provenance</div>
                     <p class="text-slate-400">All tracks are compiled via Valhalla OSM (<code class="text-slate-300">costing: auto</code>) + SRTM <code class="text-slate-300">/height</code> + Ramer-Douglas-Peucker simplification:</p>
                     <ul class="list-disc list-inside space-y-1 text-[11px] text-slate-400">
-                        <li><strong>105-Route Atlas Provenance:</strong> Bundles Chris Scott &amp; Ed Gill's official <code class="text-cyan-300">TMT v4.13</code> (33 tracks) &amp; <code class="text-purple-300">H.A.T v2.27</code> (6 tracks + 62 danger/fuel POIs), <code class="text-amber-300">MO4 Photo-Verified</code> Far West (<code class="text-slate-300">F1, F2, F4, F5, F6, F7, F8</code>), and 59 regional OSM corridors across all 8 MO4 regions (<code class="text-slate-300">16,773 km</code> total).</li>
-                        <li><strong>Offline Architecture:</strong> Leaflet 1.9.4 is vendored locally in <code class="text-slate-300">assets/</code>, <code class="text-slate-300">sw.js</code> caches all pages/GPXs/tiles, and <code class="text-slate-300">morocco_overland_atlas.html</code> (<code class="text-slate-300">591 KB</code>) has zero external CDN dependencies with embedded Natural Earth vector boundaries &amp; tarmac spines.</li>
+                        <li><strong>112-Route Atlas Provenance:</strong> Bundles Chris Scott &amp; Ed Gill's official <code class="text-cyan-300">TMT v4.13</code> (33 tracks) &amp; <code class="text-purple-300">H.A.T v2.27</code> (6 tracks + 62 danger/fuel POIs), <code class="text-amber-300">MO4 Photo-Verified</code> Far West (<code class="text-slate-300">F1, F2, F4, F5, F6, F7, F8</code>), 59 regional OSM corridors across all 8 MO4 regions, and the 7-day <code class="text-lime-300">Dakhla Challenge 2012</code> Google My Maps GPS tracklog (<code class="text-slate-300">811.8 km</code> / <code class="text-slate-300">2,733 pts</code>; <code class="text-slate-300">17,585 km</code> total).</li>
+                        <li><strong>Offline Architecture:</strong> Leaflet 1.9.4 is vendored locally in <code class="text-slate-300">assets/</code>, <code class="text-slate-300">sw.js</code> caches all pages/GPXs/tiles, and <code class="text-slate-300">morocco_overland_atlas.html</code> (<code class="text-slate-300">617 KB</code>) has zero external CDN dependencies with embedded Natural Earth vector boundaries &amp; tarmac spines.</li>
                     </ul>
                 </div>
             </div>

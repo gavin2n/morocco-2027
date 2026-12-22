@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Morocco 2027 Chris Scott OSM Piste Atlas" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata>
-    <name>Morocco Overland — Chris Scott Piste Atlas (105 Routes)</name>
+    <name>Morocco Overland — Chris Scott Piste Atlas (112 Routes)</name>
     <desc>OpenStreetMap-correlated pistes, bailouts, and tarmac escape spines with SRTM &lt;ele&gt; profiles for offline contingency planning.</desc>
   </metadata>
   <wpt lat="35.87950" lon="-5.51360">
@@ -90,7 +90,7 @@
     <sym>Gas Station</sym>
   </wpt>
   <wpt lat="29.82560" lon="-5.72300">
-    <name>M&#x27;Hamid</name>
+    <name>M&apos;Hamid</name>
     <desc>Fill tanks for 155km sand!</desc>
     <sym>Gas Station</sym>
   </wpt>
@@ -288,8 +288,8 @@
     </trkseg>
   </trk>
   <trk>
-    <name>H-R704 | Todra Gorge to Boumalne Dadès via Agoudal &amp; M&#x27;Semrir (204.3 km / 47.7 km unpaved)</name>
-    <desc>High Atlas • R704 Agoudal – M&#x27;Semrir (MO4 H-series) — High mountain link climbing from Todra through Tamtattouchte &amp; 2,905m Tizi Tirherhouzine pass down to M&#x27;Semrir and Dadès.</desc>
+    <name>H-R704 | Todra Gorge to Boumalne Dadès via Agoudal &amp; M&apos;Semrir (204.3 km / 47.7 km unpaved)</name>
+    <desc>High Atlas • R704 Agoudal – M&apos;Semrir (MO4 H-series) — High mountain link climbing from Todra through Tamtattouchte &amp; 2,905m Tizi Tirherhouzine pass down to M&apos;Semrir and Dadès.</desc>
     <trkseg>
       <trkpt lat="31.58907" lon="-5.59674"><ele>1446</ele></trkpt>
       <trkpt lat="31.60571" lon="-5.58518"><ele>1522</ele></trkpt>
@@ -420,8 +420,8 @@
     </trkseg>
   </trk>
   <trk>
-    <name>H-DADES-SPUR | Boumalne Dadès to Tisdrine Hairpins &amp; M&#x27;Semrir (70.4 km / 0.3 km unpaved)</name>
-    <desc>High Atlas • Dadès Gorge &amp; Tisdrine Spur — Paved canyon scenic spur climbing past the iconic Tisdrine switchbacks (1,778m) toward M&#x27;Semrir without committing to the snowy 2,905m pass.</desc>
+    <name>H-DADES-SPUR | Boumalne Dadès to Tisdrine Hairpins &amp; M&apos;Semrir (70.4 km / 0.3 km unpaved)</name>
+    <desc>High Atlas • Dadès Gorge &amp; Tisdrine Spur — Paved canyon scenic spur climbing past the iconic Tisdrine switchbacks (1,778m) toward M&apos;Semrir without committing to the snowy 2,905m pass.</desc>
     <trkseg>
       <trkpt lat="31.37239" lon="-5.98390"><ele>1583</ele></trkpt>
       <trkpt lat="31.37226" lon="-5.98207"><ele>1592</ele></trkpt>
@@ -566,7 +566,7 @@
   </trk>
   <trk>
     <name>H-AMELLAGO | Rich to Amellago Gorge &amp; Tinejdad (150.8 km / 0.9 km unpaved)</name>
-    <desc>High Atlas • Gorges d&#x27;Amellago — Lower-altitude gorge bypass (986m–1,565m) parallel to Ziz Canyon, mostly newly paved with stunning limestone cliffs.</desc>
+    <desc>High Atlas • Gorges d&apos;Amellago — Lower-altitude gorge bypass (986m–1,565m) parallel to Ziz Canyon, mostly newly paved with stunning limestone cliffs.</desc>
     <trkseg>
       <trkpt lat="32.26598" lon="-4.49596"><ele>1321</ele></trkpt>
       <trkpt lat="32.26795" lon="-4.49877"><ele>1327</ele></trkpt>
@@ -682,8 +682,8 @@
     </trkseg>
   </trk>
   <trk>
-    <name>A-SAGHRO-N | Boumalne Dadès to N&#x27;Kob via Tizi n&#x27;Tazazert &amp; Bab n&#x27;Ali (133.6 km / 63.2 km unpaved)</name>
-    <desc>Anti-Atlas / Saghro • Boumalne – Tagdilt – N&#x27;Kob (MO4 A-series) — Legendary volcanic traverse across Jebel Saghro passing Tagdilt, 2,283m Tizi n&#x27;Tazazert pass, and Bab n&#x27;Ali rock needles to N&#x27;Kob.</desc>
+    <name>A-SAGHRO-N | Boumalne Dadès to N&apos;Kob via Tizi n&apos;Tazazert &amp; Bab n&apos;Ali (133.6 km / 63.2 km unpaved)</name>
+    <desc>Anti-Atlas / Saghro • Boumalne – Tagdilt – N&apos;Kob (MO4 A-series) — Legendary volcanic traverse across Jebel Saghro passing Tagdilt, 2,283m Tizi n&apos;Tazazert pass, and Bab n&apos;Ali rock needles to N&apos;Kob.</desc>
     <trkseg>
       <trkpt lat="31.37273" lon="-5.98401"><ele>1574</ele></trkpt>
       <trkpt lat="31.37215" lon="-5.98599"><ele>1548</ele></trkpt>
@@ -807,8 +807,8 @@
     </trkseg>
   </trk>
   <trk>
-    <name>A-SAGHRO-IKN | Tinghir (Todra) to N&#x27;Kob via Ikniouen &amp; Tazazert (109.9 km / 10.7 km unpaved)</name>
-    <desc>Anti-Atlas / Saghro • Tinghir – Ikniouen – N&#x27;Kob — Eastern Saghro crossing from Todra/Tinghir through Ikniouen down to N&#x27;Kob — now predominantly paved tarmac.</desc>
+    <name>A-SAGHRO-IKN | Tinghir (Todra) to N&apos;Kob via Ikniouen &amp; Tazazert (109.9 km / 10.7 km unpaved)</name>
+    <desc>Anti-Atlas / Saghro • Tinghir – Ikniouen – N&apos;Kob — Eastern Saghro crossing from Todra/Tinghir through Ikniouen down to N&apos;Kob — now predominantly paved tarmac.</desc>
     <trkseg>
       <trkpt lat="31.51448" lon="-5.53280"><ele>1278</ele></trkpt>
       <trkpt lat="31.51187" lon="-5.53420"><ele>1278</ele></trkpt>
@@ -1213,7 +1213,7 @@
   </trk>
   <trk>
     <name>S-OUZINA-RAMLIA | Taouz to Erg Ouzina Dunes &amp; Ramlia (Oued Rheris) (59.5 km / 36.0 km unpaved)</name>
-    <desc>Sahara • Classic Dakar Sand Axis (Taouz – Ouzina – Ramlia) — Pure Paris-Dakar sand terrain: Ouzina&#x27;s sculpted red dunes into the deep feathery fesh-fesh silt of Oued Rheris at Ramlia.</desc>
+    <desc>Sahara • Classic Dakar Sand Axis (Taouz – Ouzina – Ramlia) — Pure Paris-Dakar sand terrain: Ouzina&apos;s sculpted red dunes into the deep feathery fesh-fesh silt of Oued Rheris at Ramlia.</desc>
     <trkseg>
       <trkpt lat="30.90659" lon="-3.99592"><ele>676</ele></trkpt>
       <trkpt lat="30.90763" lon="-3.99748"><ele>674</ele></trkpt>
@@ -1429,7 +1429,7 @@
   </trk>
   <trk>
     <name>S-OUMJRANE-KTAWA | Oum Jrane to Tagounite via Piste Ktawa (233.8 km / 59.9 km unpaved)</name>
-    <desc>Sahara • Piste Ktawa (Oum Jrane – Tagounite) — SW desert plateau &amp; sand wash piste (OSM &#x27;Piste Ktawa - Sidi Ali Tafraoute&#x27;) linking Oum Jrane directly into the Draa Valley.</desc>
+    <desc>Sahara • Piste Ktawa (Oum Jrane – Tagounite) — SW desert plateau &amp; sand wash piste (OSM &apos;Piste Ktawa - Sidi Ali Tafraoute&apos;) linking Oum Jrane directly into the Draa Valley.</desc>
     <trkseg>
       <trkpt lat="30.50127" lon="-5.08913"><ele>690</ele></trkpt>
       <trkpt lat="30.51075" lon="-5.08722"><ele>687</ele></trkpt>
@@ -1543,7 +1543,7 @@
   </trk>
   <trk>
     <name>S-OUMJRANE-ZAGORA | Oum Jrane to Zagora (Fast Draa Tarmac Bailout) (166.8 km / 50.6 km unpaved)</name>
-    <desc>Sahara Escape • Oum Jrane – Tizi n&#x27;Tafilalet – Zagora — Western escape route out of the Oum Jrane desert camp into Zagora&#x27;s full hotels, fuel stations, and 4x4 workshops.</desc>
+    <desc>Sahara Escape • Oum Jrane – Tizi n&apos;Tafilalet – Zagora — Western escape route out of the Oum Jrane desert camp into Zagora&apos;s full hotels, fuel stations, and 4x4 workshops.</desc>
     <trkseg>
       <trkpt lat="30.50127" lon="-5.08913"><ele>690</ele></trkpt>
       <trkpt lat="30.51075" lon="-5.08722"><ele>687</ele></trkpt>
@@ -1665,8 +1665,8 @@
     </trkseg>
   </trk>
   <trk>
-    <name>S-CHIGAGA-N | M&#x27;Hamid to Erg Chigaga via Oum Lâalag (Northern Track) (72.9 km / 72.5 km unpaved)</name>
-    <desc>Sahara • M&#x27;Hamid – Oum Lâalag – Erg Chigaga (MO4 S1/MS1) — Most popular northern Erg Chigaga approach passing the Sacred Oasis palm grove at Oum Lâalag into towering star dunes.</desc>
+    <name>S-CHIGAGA-N | M&apos;Hamid to Erg Chigaga via Oum Lâalag (Northern Track) (72.9 km / 72.5 km unpaved)</name>
+    <desc>Sahara • M&apos;Hamid – Oum Lâalag – Erg Chigaga (MO4 S1/MS1) — Most popular northern Erg Chigaga approach passing the Sacred Oasis palm grove at Oum Lâalag into towering star dunes.</desc>
     <trkseg>
       <trkpt lat="29.82560" lon="-5.72300"><ele>546</ele></trkpt>
       <trkpt lat="29.82945" lon="-5.73238"><ele>547</ele></trkpt>
@@ -1747,8 +1747,8 @@
     </trkseg>
   </trk>
   <trk>
-    <name>S-CHIGAGA-S | M&#x27;Hamid to Erg Chigaga via Southern Dune Edge (92.5 km / 92.0 km unpaved)</name>
-    <desc>Sahara • M&#x27;Hamid – Draa South Bank – Erg Chigaga (MO4 S2 Alt) — Slower, deeper-sand southern variant closer to the Algerian frontier foothills along Oued Draa&#x27;s dry bed.</desc>
+    <name>S-CHIGAGA-S | M&apos;Hamid to Erg Chigaga via Southern Dune Edge (92.5 km / 92.0 km unpaved)</name>
+    <desc>Sahara • M&apos;Hamid – Draa South Bank – Erg Chigaga (MO4 S2 Alt) — Slower, deeper-sand southern variant closer to the Algerian frontier foothills along Oued Draa&apos;s dry bed.</desc>
     <trkseg>
       <trkpt lat="29.82560" lon="-5.72300"><ele>546</ele></trkpt>
       <trkpt lat="29.82945" lon="-5.73238"><ele>547</ele></trkpt>
@@ -1920,8 +1920,8 @@
     </trkseg>
   </trk>
   <trk>
-    <name>S-IRIKI-NORTH-RIM | M&#x27;Hamid to Foum Zguid via Jebel Bani Northern Rim (Flood Bypass) (132.8 km / 131.2 km unpaved)</name>
-    <desc>Sahara • Jebel Bani Northern Rim Flood Bypass (M&#x27;Hamid – Foum Zguid) — Higher stony piedmont track hugging Jebel Bani above Lake Iriki&#x27;s northern shoreline to bypass boggy clay after rain.</desc>
+    <name>S-IRIKI-NORTH-RIM | M&apos;Hamid to Foum Zguid via Jebel Bani Northern Rim (Flood Bypass) (132.8 km / 131.2 km unpaved)</name>
+    <desc>Sahara • Jebel Bani Northern Rim Flood Bypass (M&apos;Hamid – Foum Zguid) — Higher stony piedmont track hugging Jebel Bani above Lake Iriki&apos;s northern shoreline to bypass boggy clay after rain.</desc>
     <trkseg>
       <trkpt lat="29.82560" lon="-5.72300"><ele>546</ele></trkpt>
       <trkpt lat="29.82945" lon="-5.73238"><ele>547</ele></trkpt>
@@ -2025,7 +2025,7 @@
   </trk>
   <trk>
     <name>S-ZAGORA-FG-TARMAC | Zagora to Foum Zguid via Agdz &amp; Tazenakht (All-Tarmac Bypass) (267.0 km / 2.2 km unpaved)</name>
-    <desc>Tarmac Escape • N9 / R108 / R111 (Zagora – Agdz – Tazenakht – Foum Zguid) — Guaranteed 100% paved bypass when Lake Iriki is flooded (replacing the nonexistent &#x27;N12 direct&#x27; road from the original plan).</desc>
+    <desc>Tarmac Escape • N9 / R108 / R111 (Zagora – Agdz – Tazenakht – Foum Zguid) — Guaranteed 100% paved bypass when Lake Iriki is flooded (replacing the nonexistent &apos;N12 direct&apos; road from the original plan).</desc>
     <trkseg>
       <trkpt lat="30.33233" lon="-5.83752"><ele>734</ele></trkpt>
       <trkpt lat="30.37807" lon="-5.84545"><ele>740</ele></trkpt>
@@ -2252,7 +2252,7 @@
   </trk>
   <trk>
     <name>F6 (ex-MW6) | Assa to Smara via Labouriat, KM249 Pinch &amp; Chott Mezwat (MO4 F6) (393.2 km / 112.9 km unpaved)</name>
-    <desc>MO4 F6 • Assa – Labouriat – Chott Mezwat – Smara (pp. 266 &amp; 268) — Chris Scott&#x27;s flagship Far West route (updated Nov 2023): 152 km tarmac past Labouriat + 124 km dirt/Chott Mezwat + 117 km N14 tarmac.</desc>
+    <desc>MO4 F6 • Assa – Labouriat – Chott Mezwat – Smara (pp. 266 &amp; 268) — Chris Scott&apos;s flagship Far West route (updated Nov 2023): 152 km tarmac past Labouriat + 124 km dirt/Chott Mezwat + 117 km N14 tarmac.</desc>
     <trkseg>
       <trkpt lat="28.61747" lon="-9.45058"><ele>339</ele></trkpt>
       <trkpt lat="28.60916" lon="-9.42408"><ele>312</ele></trkpt>
@@ -2517,7 +2517,7 @@
   </trk>
   <trk>
     <name>F7 (ex-MW7) | Tan-Tan to KM218 F6 Crossroads (MO4 F7 Connector) (205.6 km / 134.1 km unpaved)</name>
-    <desc>MO4 F7 • Tan-Tan – Msied Track – KM218 F6/F7 Crossroads — Alternate western Far West piste cited on MO4 p. 266 (&#x27;partially overlapping F7 remains one of the best routes in the Far West&#x27;).</desc>
+    <desc>MO4 F7 • Tan-Tan – Msied Track – KM218 F6/F7 Crossroads — Alternate western Far West piste cited on MO4 p. 266 (&apos;partially overlapping F7 remains one of the best routes in the Far West&apos;).</desc>
     <trkseg>
       <trkpt lat="28.43794" lon="-11.10310"><ele>46</ele></trkpt>
       <trkpt lat="28.43377" lon="-11.08361"><ele>39</ele></trkpt>
@@ -2634,7 +2634,7 @@
   </trk>
   <trk>
     <name>F1 | Guelmim to Assa via Oued Draa Valley Track (147.2 km / 36.9 km unpaved)</name>
-    <desc>MO4 F1 • Guelmim – Oued Draa – Assa Connector (MO4 p. 266) — Referenced on MO4 p. 266 (&#x27;pass F1 coming in from the W&#x27;): Oued Draa / pre-Saharan link between Assa and Guelmim.</desc>
+    <desc>MO4 F1 • Guelmim – Oued Draa – Assa Connector (MO4 p. 266) — Referenced on MO4 p. 266 (&apos;pass F1 coming in from the W&apos;): Oued Draa / pre-Saharan link between Assa and Guelmim.</desc>
     <trkseg>
       <trkpt lat="28.98702" lon="-10.05738"><ele>300</ele></trkpt>
       <trkpt lat="28.98394" lon="-10.05635"><ele>297</ele></trkpt>
@@ -2754,7 +2754,7 @@
   </trk>
   <trk>
     <name>F4 | Akhfenir to N14/KM368 Smara Junction (MO4 F4) (152.5 km / 6.2 km unpaved)</name>
-    <desc>MO4 F4 • Akhfenir – KM368 Smara/N14 Junction (MO4 p. 268) — Cited on MO4 p. 268 at KM368 (&#x27;just below the WS line where F4 goes NW towards Akhfenir&#x27;) linking Smara corridor to the Atlantic coast.</desc>
+    <desc>MO4 F4 • Akhfenir – KM368 Smara/N14 Junction (MO4 p. 268) — Cited on MO4 p. 268 at KM368 (&apos;just below the WS line where F4 goes NW towards Akhfenir&apos;) linking Smara corridor to the Atlantic coast.</desc>
     <trkseg>
       <trkpt lat="28.04967" lon="-12.02418"><ele>184</ele></trkpt>
       <trkpt lat="28.06187" lon="-11.99490"><ele>155</ele></trkpt>
@@ -2958,7 +2958,7 @@
   </trk>
   <trk>
     <name>F-KHENIFISS | Akhfennir to Tarfaya via Khenifiss (Lagune de Naïla) Coastal Dunes (123.3 km / 6.2 km unpaved)</name>
-    <desc>Ocean / Far West • Akhfennir – Lagune de Naïla – Tarfaya — Max-Sand Day 6 ocean-meets-erg finale: Atlantic dunes towering above Khenifiss National Park&#x27;s turquoise lagoon (no tidal beach trap needed).</desc>
+    <desc>Ocean / Far West • Akhfennir – Lagune de Naïla – Tarfaya — Max-Sand Day 6 ocean-meets-erg finale: Atlantic dunes towering above Khenifiss National Park&apos;s turquoise lagoon (no tidal beach trap needed).</desc>
     <trkseg>
       <trkpt lat="28.04967" lon="-12.02418"><ele>184</ele></trkpt>
       <trkpt lat="28.06187" lon="-11.99490"><ele>155</ele></trkpt>
@@ -3038,7 +3038,7 @@
   </trk>
   <trk>
     <name>DS-DUNE-BLANCHE | Dakhla PK25 to Dune Blanche &amp; Town Servicing Loop (97.0 km / 19.0 km unpaved)</name>
-    <desc>Deep South • Dakhla PK25 – Dune Blanche – Dakhla Servicing — Active rest/servicing loop out to Dakhla Lagoon&#x27;s gleaming white barkhan dune + Dakhla town workshops and Mauritania provisions.</desc>
+    <desc>Deep South • Dakhla PK25 – Dune Blanche – Dakhla Servicing — Active rest/servicing loop out to Dakhla Lagoon&apos;s gleaming white barkhan dune + Dakhla town workshops and Mauritania provisions.</desc>
     <trkseg>
       <trkpt lat="23.90111" lon="-15.78713"><ele>2</ele></trkpt>
       <trkpt lat="23.90437" lon="-15.78688"><ele>5</ele></trkpt>
@@ -3113,7 +3113,7 @@
   </trk>
   <trk>
     <name>DS-IMLILI | N1 (Tropic of Cancer) to Porto Rico &amp; Sebkhet Imlili Sand Loop (100.5 km / 77.0 km unpaved)</name>
-    <desc>Deep South • Porto Rico Dunes &amp; Sebkhet Imlili Salt Pools — 77 km Day 9 desert finale off N1 to Porto Rico cliff dunes and Sebkhet Imlili&#x27;s bizarre oasis-like salt pools populated by tiny trapped cichlids.</desc>
+    <desc>Deep South • Porto Rico Dunes &amp; Sebkhet Imlili Salt Pools — 77 km Day 9 desert finale off N1 to Porto Rico cliff dunes and Sebkhet Imlili&apos;s bizarre oasis-like salt pools populated by tiny trapped cichlids.</desc>
     <trkseg>
       <trkpt lat="23.45060" lon="-15.95874"><ele>48</ele></trkpt>
       <trkpt lat="23.47005" lon="-15.94723"><ele>49</ele></trkpt>
@@ -3685,7 +3685,7 @@
   </trk>
   <trk>
     <name>E-FIGUIG | Bouarfa to Figuig Border Oasis &amp; Beni Tadjit (509.7 km / 0.0 km unpaved)</name>
-    <desc>Eastern Sahara • Bouarfa – Figuig Oasis – Beni Tadjit — Eastern borderloop visiting Figuig&#x27;s seven ancient ksar palm oases against the Algerian frontier before cutting west to Beni Tadjit.</desc>
+    <desc>Eastern Sahara • Bouarfa – Figuig Oasis – Beni Tadjit — Eastern borderloop visiting Figuig&apos;s seven ancient ksar palm oases against the Algerian frontier before cutting west to Beni Tadjit.</desc>
     <trkseg>
       <trkpt lat="32.53312" lon="-1.96417"><ele>1163</ele></trkpt>
       <trkpt lat="32.52691" lon="-1.97810"><ele>1126</ele></trkpt>
@@ -4057,8 +4057,8 @@
     </trkseg>
   </trk>
   <trk>
-    <name>H-TEST | Asni to Ijoukak &amp; Tizi n&#x27;Test (2,100m) to Taroudant (185.9 km / 46.8 km unpaved)</name>
-    <desc>High Atlas West • Asni – Ijoukak – Tizi n&#x27;Test – Taroudant — Famous western trans-Atlas pass (R203, 2,100m) dropping steeply into the Souss Valley after Tin Mal Mosque.</desc>
+    <name>H-TEST | Asni to Ijoukak &amp; Tizi n&apos;Test (2,100m) to Taroudant (185.9 km / 46.8 km unpaved)</name>
+    <desc>High Atlas West • Asni – Ijoukak – Tizi n&apos;Test – Taroudant — Famous western trans-Atlas pass (R203, 2,100m) dropping steeply into the Souss Valley after Tin Mal Mosque.</desc>
     <trkseg>
       <trkpt lat="31.24901" lon="-7.98204"><ele>1174</ele></trkpt>
       <trkpt lat="31.24008" lon="-8.00829"><ele>1149</ele></trkpt>
@@ -4178,8 +4178,8 @@
     </trkseg>
   </trk>
   <trk>
-    <name>H-TELOUET | Tizi n&#x27;Tichka to Telouet, Ounila Valley &amp; Aït Benhaddou (93.1 km / 24.0 km unpaved)</name>
-    <desc>High Atlas • Tichka – Telouet Kasbah – Anmiter – Aït Benhaddou (H2) — Spectacular former salt-caravan valley (P1506) bypassing the main N9 Tichka south ramp past El Glaoui&#x27;s Telouet kasbah.</desc>
+    <name>H-TELOUET | Tizi n&apos;Tichka to Telouet, Ounila Valley &amp; Aït Benhaddou (93.1 km / 24.0 km unpaved)</name>
+    <desc>High Atlas • Tichka – Telouet Kasbah – Anmiter – Aït Benhaddou (H2) — Spectacular former salt-caravan valley (P1506) bypassing the main N9 Tichka south ramp past El Glaoui&apos;s Telouet kasbah.</desc>
     <trkseg>
       <trkpt lat="31.28601" lon="-7.38109"><ele>2207</ele></trkpt>
       <trkpt lat="31.28296" lon="-7.38298"><ele>2195</ele></trkpt>
@@ -4285,8 +4285,8 @@
     </trkseg>
   </trk>
   <trk>
-    <name>H-AÏT-IMI | Aït Bouguemez to Megdaz &amp; Skoura via Tizi n&#x27;Aït Imi (199.6 km / 92.2 km unpaved)</name>
-    <desc>High Atlas • Aït Bouguemez – Tizi n&#x27;Aït Imi (2,910m) – Skoura (H4) — High-mountain classic climbing out of the Happy Valley over 2,910m Tizi n&#x27;Aït Imi into the remote mudbrick fortress village of Megdaz.</desc>
+    <name>H-AÏT-IMI | Aït Bouguemez to Megdaz &amp; Skoura via Tizi n&apos;Aït Imi (199.6 km / 92.2 km unpaved)</name>
+    <desc>High Atlas • Aït Bouguemez – Tizi n&apos;Aït Imi (2,910m) – Skoura (H4) — High-mountain classic climbing out of the Happy Valley over 2,910m Tizi n&apos;Aït Imi into the remote mudbrick fortress village of Megdaz.</desc>
     <trkseg>
       <trkpt lat="31.63584" lon="-6.47312"><ele>1806</ele></trkpt>
       <trkpt lat="31.64204" lon="-6.47797"><ele>1820</ele></trkpt>
@@ -4501,8 +4501,8 @@
     </trkseg>
   </trk>
   <trk>
-    <name>H-TESSAOUT | Demnate across Central High Atlas &amp; Tessaout Valley to Kelâat M&#x27;Gouna (237.3 km / 43.1 km unpaved)</name>
-    <desc>High Atlas • Demnate – Tizi n&#x27;Fedrhate – Tessaout – Kelâat M&#x27;Gouna — Wild trans-Atlas gorge axis from Demnate&#x27;s Imi n&#x27;Ifri natural bridge through red-walled Tessaout terraced valleys to the Valley of Roses.</desc>
+    <name>H-TESSAOUT | Demnate across Central High Atlas &amp; Tessaout Valley to Kelâat M&apos;Gouna (237.3 km / 43.1 km unpaved)</name>
+    <desc>High Atlas • Demnate – Tizi n&apos;Fedrhate – Tessaout – Kelâat M&apos;Gouna — Wild trans-Atlas gorge axis from Demnate&apos;s Imi n&apos;Ifri natural bridge through red-walled Tessaout terraced valleys to the Valley of Roses.</desc>
     <trkseg>
       <trkpt lat="31.73404" lon="-7.00498"><ele>927</ele></trkpt>
       <trkpt lat="31.72494" lon="-6.99528"><ele>986</ele></trkpt>
@@ -4826,8 +4826,8 @@
     </trkseg>
   </trk>
   <trk>
-    <name>J-BOUTHARAR | Kelâat M&#x27;Gouna to Bou Tharar, Alemdoun &amp; Dadès Gorge (129.3 km / 39.7 km unpaved)</name>
-    <desc>Saghro / Mgoun • Kelâat M&#x27;Gouna – Bou Tharar – Dadès (H2/J-series) — Red canyon kasbahs and almond-blossom loop north of N10 tying Valley of Roses directly into Dadès Gorge.</desc>
+    <name>J-BOUTHARAR | Kelâat M&apos;Gouna to Bou Tharar, Alemdoun &amp; Dadès Gorge (129.3 km / 39.7 km unpaved)</name>
+    <desc>Saghro / Mgoun • Kelâat M&apos;Gouna – Bou Tharar – Dadès (H2/J-series) — Red canyon kasbahs and almond-blossom loop north of N10 tying Valley of Roses directly into Dadès Gorge.</desc>
     <trkseg>
       <trkpt lat="31.24728" lon="-6.13249"><ele>1432</ele></trkpt>
       <trkpt lat="31.24727" lon="-6.12779"><ele>1438</ele></trkpt>
@@ -5063,8 +5063,8 @@
     </trkseg>
   </trk>
   <trk>
-    <name>J-SAGHRO-W | Skoura to N&#x27;Kob via Western Saghro &amp; Tazazert (220.2 km / 4.0 km unpaved)</name>
-    <desc>Jebel Saghro • Skoura – Toundoute – Tizi n&#x27;Tazazert – N&#x27;Kob (J4/J6) — Wild western approach across Saghro basalt plains from Skoura palmery over 2,283m Tazazert down to N&#x27;Kob.</desc>
+    <name>J-SAGHRO-W | Skoura to N&apos;Kob via Western Saghro &amp; Tazazert (220.2 km / 4.0 km unpaved)</name>
+    <desc>Jebel Saghro • Skoura – Toundoute – Tizi n&apos;Tazazert – N&apos;Kob (J4/J6) — Wild western approach across Saghro basalt plains from Skoura palmery over 2,283m Tazazert down to N&apos;Kob.</desc>
     <trkseg>
       <trkpt lat="31.06129" lon="-6.55515"><ele>1218</ele></trkpt>
       <trkpt lat="31.06405" lon="-6.55117"><ele>1221</ele></trkpt>
@@ -5199,8 +5199,8 @@
     </trkseg>
   </trk>
   <trk>
-    <name>J-NKOB-TZ | N&#x27;Kob to Tazzarine &amp; Taghbalt (Southern Saghro Foothills) (89.5 km / 11.1 km unpaved)</name>
-    <desc>Saghro South • N&#x27;Kob – Tazzarine – Taghbalt — Snow-free pre-Saharan corridor linking Jebel Saghro south exits cleanly to Mharech &amp; Maïder.</desc>
+    <name>J-NKOB-TZ | N&apos;Kob to Tazzarine &amp; Taghbalt (Southern Saghro Foothills) (89.5 km / 11.1 km unpaved)</name>
+    <desc>Saghro South • N&apos;Kob – Tazzarine – Taghbalt — Snow-free pre-Saharan corridor linking Jebel Saghro south exits cleanly to Mharech &amp; Maïder.</desc>
     <trkseg>
       <trkpt lat="30.86909" lon="-5.86410"><ele>1045</ele></trkpt>
       <trkpt lat="30.87015" lon="-5.86267"><ele>1046</ele></trkpt>
@@ -5661,8 +5661,8 @@
     </trkseg>
   </trk>
   <trk>
-    <name>S2-LIHOUDI | Zagora to M&#x27;Hamid via Oued Draa East Bank &amp; Erg Lihoudi Dunes (127.6 km / 14.9 km unpaved)</name>
-    <desc>Draa • Zagora – Tamegroute – Erg Lihoudi – M&#x27;Hamid (MO4 S2) — Off-pavement Draa east-bank run parallel to N9 dropping past Tamegroute potteries into Erg Lihoudi&#x27;s small camp dunes above M&#x27;Hamid.</desc>
+    <name>S2-LIHOUDI | Zagora to M&apos;Hamid via Oued Draa East Bank &amp; Erg Lihoudi Dunes (127.6 km / 14.9 km unpaved)</name>
+    <desc>Draa • Zagora – Tamegroute – Erg Lihoudi – M&apos;Hamid (MO4 S2) — Off-pavement Draa east-bank run parallel to N9 dropping past Tamegroute potteries into Erg Lihoudi&apos;s small camp dunes above M&apos;Hamid.</desc>
     <trkseg>
       <trkpt lat="30.33233" lon="-5.83752"><ele>734</ele></trkpt>
       <trkpt lat="30.32329" lon="-5.84065"><ele>731</ele></trkpt>
@@ -5781,8 +5781,8 @@
     </trkseg>
   </trk>
   <trk>
-    <name>S-MHARECH | Ramlia through Mharech Gorge &amp; Tizi n&#x27;Tafilalet to Zagora (266.8 km / 123.6 km unpaved)</name>
-    <desc>Sahara • Ramlia – Mharech Gorge – Tizi n&#x27;Tafilalet – Zagora — Classic 180 km Paris-Dakar connecting Ramlia via Passe de Mharech directly into Zagora hotels &amp; mechanics.</desc>
+    <name>S-MHARECH | Ramlia through Mharech Gorge &amp; Tizi n&apos;Tafilalet to Zagora (266.8 km / 123.6 km unpaved)</name>
+    <desc>Sahara • Ramlia – Mharech Gorge – Tizi n&apos;Tafilalet – Zagora — Classic 180 km Paris-Dakar connecting Ramlia via Passe de Mharech directly into Zagora hotels &amp; mechanics.</desc>
     <trkseg>
       <trkpt lat="30.68520" lon="-4.41580"><ele>625</ele></trkpt>
       <trkpt lat="30.67940" lon="-4.42879"><ele>626</ele></trkpt>
@@ -6689,7 +6689,7 @@
   </trk>
   <trk>
     <name>W-KERDOUS | Tafraoute to Ameln Valley, Col du Kerdous &amp; Tiznit (Atlantic Link) (126.5 km / 6.8 km unpaved)</name>
-    <desc>Western Anti-Atlas • Tafraoute – Ameln – Col du Kerdous – Tiznit — Classic winding paved mountain link (R104) between Tafraoute&#x27;s pink granite boulders and the Atlantic coastal N1 at Tiznit.</desc>
+    <desc>Western Anti-Atlas • Tafraoute – Ameln – Col du Kerdous – Tiznit — Classic winding paved mountain link (R104) between Tafraoute&apos;s pink granite boulders and the Atlantic coastal N1 at Tiznit.</desc>
     <trkseg>
       <trkpt lat="29.72390" lon="-8.97480"><ele>994</ele></trkpt>
       <trkpt lat="29.72211" lon="-8.97427"><ele>991</ele></trkpt>
@@ -6817,7 +6817,7 @@
   </trk>
   <trk>
     <name>W7/W8 | Tafraoute to Amtoudi Cliff Agadir, Taghjijt &amp; Icht (194.2 km / 4.6 km unpaved)</name>
-    <desc>Western Anti-Atlas • Tafraoute – Amtoudi Canyon – Taghjijt – Icht (MO4 W7/W8) — Home to Morocco&#x27;s most photogenic hilltop fortified granary (Agadir Id Aïssa) above emerald rock pools at Amtoudi.</desc>
+    <desc>Western Anti-Atlas • Tafraoute – Amtoudi Canyon – Taghjijt – Icht (MO4 W7/W8) — Home to Morocco&apos;s most photogenic hilltop fortified granary (Agadir Id Aïssa) above emerald rock pools at Amtoudi.</desc>
     <trkseg>
       <trkpt lat="29.72390" lon="-8.97480"><ele>994</ele></trkpt>
       <trkpt lat="29.69474" lon="-8.96158"><ele>1059</ele></trkpt>
@@ -6941,7 +6941,7 @@
   </trk>
   <trk>
     <name>W-IFNI | Tiznit to Legzira Arches, Sidi Ifni, Fort Bou Jerif &amp; Guelmim (171.8 km / 24.0 km unpaved)</name>
-    <desc>Atlantic Coast North • Tiznit – Mirleft – Legzira – Sidi Ifni – Guelmim — Scenic wild coastal cliff highway connecting Legzira&#x27;s red sea-arches and Spanish-colonial Sidi Ifni straight down to Plage Blanche.</desc>
+    <desc>Atlantic Coast North • Tiznit – Mirleft – Legzira – Sidi Ifni – Guelmim — Scenic wild coastal cliff highway connecting Legzira&apos;s red sea-arches and Spanish-colonial Sidi Ifni straight down to Plage Blanche.</desc>
     <trkseg>
       <trkpt lat="29.69691" lon="-9.73112"><ele>240</ele></trkpt>
       <trkpt lat="29.67629" lon="-9.77815"><ele>249</ele></trkpt>
@@ -7061,7 +7061,7 @@
   </trk>
   <trk>
     <name>F2 | Assa to Labouriat &amp; KM152 (Shared F2/F5/F6 Paved Approach) (152.2 km / 0.0 km unpaved)</name>
-    <desc>MO4 F2 • Assa – KM39 – Labouriat – KM152 (Gnifida Mesas) — First 152 km tarmac trunk referenced on MO4 p. 266 (&#x27;reversing F5 to Msied, then reversing F2 to KM152&#x27;).</desc>
+    <desc>MO4 F2 • Assa – KM39 – Labouriat – KM152 (Gnifida Mesas) — First 152 km tarmac trunk referenced on MO4 p. 266 (&apos;reversing F5 to Msied, then reversing F2 to KM152&apos;).</desc>
     <trkseg>
       <trkpt lat="28.61747" lon="-9.45058"><ele>339</ele></trkpt>
       <trkpt lat="28.61327" lon="-9.43418"><ele>327</ele></trkpt>
@@ -7271,7 +7271,7 @@
   </trk>
   <trk>
     <name>F-COAST | Tarfaya to Laâyoune Plage via Sebkha Tah &amp; Shipwreck Beaches (158.3 km / 44.3 km unpaved)</name>
-    <desc>Ocean / Far West • Tarfaya – Sebkha Tah (-55m) – Foum El Oued (p. 278) — MO4 p. 278 coastal variant past Africa&#x27;s lowest salt pan Sebkha Tah (-55m) and rusty trawler wrecks into Foum El Oued.</desc>
+    <desc>Ocean / Far West • Tarfaya – Sebkha Tah (-55m) – Foum El Oued (p. 278) — MO4 p. 278 coastal variant past Africa&apos;s lowest salt pan Sebkha Tah (-55m) and rusty trawler wrecks into Foum El Oued.</desc>
     <trkseg>
       <trkpt lat="27.93896" lon="-12.92469"><ele>4</ele></trkpt>
       <trkpt lat="27.93955" lon="-12.92711"><ele>3</ele></trkpt>
@@ -7788,8 +7788,8 @@
     </trkseg>
   </trk>
   <trk>
-    <name>TMT D | D P6052 to Oulad M&#x27;Ham 77km (76.3 km / 64.9 km unpaved)</name>
-    <desc>Official TMT • D P6052 to Oulad M&#x27;Ham 77km (Chris Scott &amp; Ed Gill) — Official TMT tracklog segment (D P6052 to Oulad M&#x27;Ham 77km, 76.3 km, max 1631m). Credits: Chris Scott, Ed Gill &amp; Motorcycle Adventures.</desc>
+    <name>TMT D | D P6052 to Oulad M&apos;Ham 77km (76.3 km / 64.9 km unpaved)</name>
+    <desc>Official TMT • D P6052 to Oulad M&apos;Ham 77km (Chris Scott &amp; Ed Gill) — Official TMT tracklog segment (D P6052 to Oulad M&apos;Ham 77km, 76.3 km, max 1631m). Credits: Chris Scott, Ed Gill &amp; Motorcycle Adventures.</desc>
     <trkseg>
       <trkpt lat="34.08084" lon="-2.69492"><ele>984</ele></trkpt>
       <trkpt lat="34.08124" lon="-2.70072"><ele>971</ele></trkpt>
@@ -10478,6 +10478,677 @@
       <trkpt lat="32.67805" lon="-4.70648"><ele>0</ele></trkpt>
       <trkpt lat="32.68190" lon="-4.71318"><ele>0</ele></trkpt>
       <trkpt lat="32.68084" lon="-4.71961"><ele>0</ele></trkpt>
+    </trkseg>
+  </trk>
+  <trk>
+    <name>DC12 D1 | Midelt &amp; Cirque de Jaffar to Tounfite (80 km / 68 km unpaved)</name>
+    <desc>Dakhla Challenge 2012 • Day 1 (Google My Maps GPS Track) — Dakhla Challenge 2012 Day 1 GPS tracklog starting just north of Midelt, climbing past Cirque de Jaffar toward Tounfite in the eastern High Atlas.</desc>
+    <trkseg>
+      <trkpt lat="32.70005" lon="-4.75693"><ele>1444</ele></trkpt>
+      <trkpt lat="32.68845" lon="-4.74661"><ele>1446</ele></trkpt>
+      <trkpt lat="32.66452" lon="-4.75851"><ele>1495</ele></trkpt>
+      <trkpt lat="32.64261" lon="-4.76435"><ele>1564</ele></trkpt>
+      <trkpt lat="32.63566" lon="-4.77838"><ele>1606</ele></trkpt>
+      <trkpt lat="32.61628" lon="-4.79868"><ele>1715</ele></trkpt>
+      <trkpt lat="32.59896" lon="-4.82311"><ele>1806</ele></trkpt>
+      <trkpt lat="32.59028" lon="-4.85034"><ele>1875</ele></trkpt>
+      <trkpt lat="32.58251" lon="-4.85030"><ele>1961</ele></trkpt>
+      <trkpt lat="32.58022" lon="-4.85359"><ele>1992</ele></trkpt>
+      <trkpt lat="32.58180" lon="-4.88018"><ele>1989</ele></trkpt>
+      <trkpt lat="32.57950" lon="-4.88147"><ele>1973</ele></trkpt>
+      <trkpt lat="32.58108" lon="-4.88455"><ele>1983</ele></trkpt>
+      <trkpt lat="32.57857" lon="-4.89138"><ele>2002</ele></trkpt>
+      <trkpt lat="32.57509" lon="-4.89247"><ele>2010</ele></trkpt>
+      <trkpt lat="32.56867" lon="-4.90060"><ele>2037</ele></trkpt>
+      <trkpt lat="32.56512" lon="-4.89898"><ele>2093</ele></trkpt>
+      <trkpt lat="32.56290" lon="-4.90159"><ele>2096</ele></trkpt>
+      <trkpt lat="32.54285" lon="-4.88710"><ele>2162</ele></trkpt>
+      <trkpt lat="32.54436" lon="-4.88959"><ele>2118</ele></trkpt>
+      <trkpt lat="32.54142" lon="-4.89668"><ele>2079</ele></trkpt>
+      <trkpt lat="32.53688" lon="-4.90081"><ele>2148</ele></trkpt>
+      <trkpt lat="32.54176" lon="-4.90094"><ele>2158</ele></trkpt>
+      <trkpt lat="32.54261" lon="-4.90303"><ele>2155</ele></trkpt>
+      <trkpt lat="32.53961" lon="-4.90857"><ele>2170</ele></trkpt>
+      <trkpt lat="32.54178" lon="-4.90911"><ele>2129</ele></trkpt>
+      <trkpt lat="32.54047" lon="-4.91303"><ele>2150</ele></trkpt>
+      <trkpt lat="32.54332" lon="-4.91672"><ele>2129</ele></trkpt>
+      <trkpt lat="32.54286" lon="-4.92838"><ele>2154</ele></trkpt>
+      <trkpt lat="32.54524" lon="-4.93342"><ele>2123</ele></trkpt>
+      <trkpt lat="32.54340" lon="-4.93729"><ele>2142</ele></trkpt>
+      <trkpt lat="32.54106" lon="-4.93623"><ele>2159</ele></trkpt>
+      <trkpt lat="32.53922" lon="-4.93863"><ele>2167</ele></trkpt>
+      <trkpt lat="32.54267" lon="-4.94255"><ele>2162</ele></trkpt>
+      <trkpt lat="32.54088" lon="-4.94315"><ele>2156</ele></trkpt>
+      <trkpt lat="32.54174" lon="-4.94938"><ele>2102</ele></trkpt>
+      <trkpt lat="32.53937" lon="-4.95109"><ele>2120</ele></trkpt>
+      <trkpt lat="32.54080" lon="-4.95449"><ele>2093</ele></trkpt>
+      <trkpt lat="32.53882" lon="-4.95496"><ele>2099</ele></trkpt>
+      <trkpt lat="32.54202" lon="-4.96113"><ele>2092</ele></trkpt>
+      <trkpt lat="32.54699" lon="-4.96156"><ele>2039</ele></trkpt>
+      <trkpt lat="32.54619" lon="-4.96351"><ele>2026</ele></trkpt>
+      <trkpt lat="32.53959" lon="-4.96347"><ele>2039</ele></trkpt>
+      <trkpt lat="32.53445" lon="-4.97339"><ele>2038</ele></trkpt>
+      <trkpt lat="32.53808" lon="-4.97491"><ele>2031</ele></trkpt>
+      <trkpt lat="32.53656" lon="-4.97898"><ele>2040</ele></trkpt>
+      <trkpt lat="32.53461" lon="-4.97826"><ele>2047</ele></trkpt>
+      <trkpt lat="32.53721" lon="-4.98813"><ele>2027</ele></trkpt>
+      <trkpt lat="32.53467" lon="-4.98779"><ele>2002</ele></trkpt>
+      <trkpt lat="32.53443" lon="-4.99153"><ele>1972</ele></trkpt>
+      <trkpt lat="32.53310" lon="-4.98807"><ele>1983</ele></trkpt>
+      <trkpt lat="32.53132" lon="-4.99132"><ele>1936</ele></trkpt>
+      <trkpt lat="32.52879" lon="-4.99028"><ele>1960</ele></trkpt>
+      <trkpt lat="32.53158" lon="-5.00254"><ele>1965</ele></trkpt>
+      <trkpt lat="32.53062" lon="-5.01648"><ele>1925</ele></trkpt>
+      <trkpt lat="32.52376" lon="-5.03094"><ele>1873</ele></trkpt>
+      <trkpt lat="32.52390" lon="-5.03741"><ele>1850</ele></trkpt>
+      <trkpt lat="32.51978" lon="-5.04525"><ele>1812</ele></trkpt>
+      <trkpt lat="32.51587" lon="-5.06340"><ele>1742</ele></trkpt>
+      <trkpt lat="32.51849" lon="-5.07456"><ele>1723</ele></trkpt>
+      <trkpt lat="32.51561" lon="-5.08136"><ele>1715</ele></trkpt>
+      <trkpt lat="32.51904" lon="-5.11992"><ele>1809</ele></trkpt>
+      <trkpt lat="32.51439" lon="-5.13362"><ele>1855</ele></trkpt>
+      <trkpt lat="32.51098" lon="-5.16283"><ele>1928</ele></trkpt>
+      <trkpt lat="32.50738" lon="-5.17387"><ele>1941</ele></trkpt>
+      <trkpt lat="32.50197" lon="-5.17767"><ele>1914</ele></trkpt>
+      <trkpt lat="32.49827" lon="-5.17541"><ele>1895</ele></trkpt>
+      <trkpt lat="32.48834" lon="-5.16010"><ele>1854</ele></trkpt>
+      <trkpt lat="32.48587" lon="-5.14985"><ele>1837</ele></trkpt>
+      <trkpt lat="32.48141" lon="-5.14805"><ele>1805</ele></trkpt>
+      <trkpt lat="32.47955" lon="-5.15008"><ele>1788</ele></trkpt>
+      <trkpt lat="32.47125" lon="-5.14874"><ele>1796</ele></trkpt>
+      <trkpt lat="32.45864" lon="-5.15234"><ele>1814</ele></trkpt>
+      <trkpt lat="32.45351" lon="-5.15123"><ele>1830</ele></trkpt>
+      <trkpt lat="32.45265" lon="-5.15503"><ele>1839</ele></trkpt>
+      <trkpt lat="32.44614" lon="-5.15146"><ele>1839</ele></trkpt>
+      <trkpt lat="32.44420" lon="-5.15596"><ele>1891</ele></trkpt>
+      <trkpt lat="32.43973" lon="-5.15337"><ele>1872</ele></trkpt>
+      <trkpt lat="32.43487" lon="-5.15868"><ele>1903</ele></trkpt>
+      <trkpt lat="32.43332" lon="-5.15667"><ele>1893</ele></trkpt>
+      <trkpt lat="32.42549" lon="-5.15772"><ele>1915</ele></trkpt>
+      <trkpt lat="32.42518" lon="-5.15327"><ele>1897</ele></trkpt>
+      <trkpt lat="32.42112" lon="-5.15269"><ele>1933</ele></trkpt>
+      <trkpt lat="32.42172" lon="-5.14883"><ele>1916</ele></trkpt>
+      <trkpt lat="32.41797" lon="-5.14550"><ele>1920</ele></trkpt>
+      <trkpt lat="32.41195" lon="-5.15081"><ele>1930</ele></trkpt>
+    </trkseg>
+  </trk>
+  <trk>
+    <name>DC12 D2 | Tounfite to Imilchil (High Atlas Crossing) (74.6 km / 63.4 km unpaved)</name>
+    <desc>Dakhla Challenge 2012 • Day 2 (Google My Maps GPS Track) — Dakhla Challenge 2012 Day 2 GPS tracklog crossing the remote High Atlas ridges between Tounfite and Imilchil.</desc>
+    <trkseg>
+      <trkpt lat="32.41195" lon="-5.15081"><ele>1930</ele></trkpt>
+      <trkpt lat="32.40346" lon="-5.16186"><ele>1990</ele></trkpt>
+      <trkpt lat="32.39850" lon="-5.16081"><ele>1958</ele></trkpt>
+      <trkpt lat="32.39397" lon="-5.16612"><ele>1989</ele></trkpt>
+      <trkpt lat="32.39243" lon="-5.16495"><ele>1989</ele></trkpt>
+      <trkpt lat="32.38556" lon="-5.17601"><ele>2007</ele></trkpt>
+      <trkpt lat="32.38391" lon="-5.17668"><ele>1999</ele></trkpt>
+      <trkpt lat="32.38332" lon="-5.17409"><ele>1996</ele></trkpt>
+      <trkpt lat="32.37428" lon="-5.17474"><ele>2020</ele></trkpt>
+      <trkpt lat="32.36934" lon="-5.18153"><ele>2062</ele></trkpt>
+      <trkpt lat="32.36449" lon="-5.17694"><ele>2055</ele></trkpt>
+      <trkpt lat="32.35959" lon="-5.18203"><ele>2099</ele></trkpt>
+      <trkpt lat="32.35943" lon="-5.19163"><ele>2126</ele></trkpt>
+      <trkpt lat="32.35680" lon="-5.19305"><ele>2119</ele></trkpt>
+      <trkpt lat="32.35629" lon="-5.21945"><ele>2197</ele></trkpt>
+      <trkpt lat="32.35390" lon="-5.22350"><ele>2195</ele></trkpt>
+      <trkpt lat="32.34884" lon="-5.22564"><ele>2218</ele></trkpt>
+      <trkpt lat="32.34858" lon="-5.22865"><ele>2228</ele></trkpt>
+      <trkpt lat="32.34496" lon="-5.22921"><ele>2236</ele></trkpt>
+      <trkpt lat="32.33995" lon="-5.24206"><ele>2279</ele></trkpt>
+      <trkpt lat="32.33535" lon="-5.24629"><ele>2332</ele></trkpt>
+      <trkpt lat="32.33019" lon="-5.25954"><ele>2353</ele></trkpt>
+      <trkpt lat="32.32049" lon="-5.27437"><ele>2296</ele></trkpt>
+      <trkpt lat="32.31903" lon="-5.29839"><ele>2268</ele></trkpt>
+      <trkpt lat="32.31140" lon="-5.30154"><ele>2257</ele></trkpt>
+      <trkpt lat="32.30909" lon="-5.30605"><ele>2204</ele></trkpt>
+      <trkpt lat="32.30705" lon="-5.30366"><ele>2189</ele></trkpt>
+      <trkpt lat="32.30332" lon="-5.30506"><ele>2157</ele></trkpt>
+      <trkpt lat="32.30716" lon="-5.30368"><ele>2189</ele></trkpt>
+      <trkpt lat="32.30920" lon="-5.30604"><ele>2208</ele></trkpt>
+      <trkpt lat="32.31152" lon="-5.30149"><ele>2257</ele></trkpt>
+      <trkpt lat="32.31949" lon="-5.29778"><ele>2266</ele></trkpt>
+      <trkpt lat="32.31936" lon="-5.29161"><ele>2228</ele></trkpt>
+      <trkpt lat="32.32191" lon="-5.29334"><ele>2227</ele></trkpt>
+      <trkpt lat="32.32469" lon="-5.30348"><ele>2187</ele></trkpt>
+      <trkpt lat="32.32338" lon="-5.30788"><ele>2211</ele></trkpt>
+      <trkpt lat="32.31683" lon="-5.31771"><ele>2133</ele></trkpt>
+      <trkpt lat="32.31688" lon="-5.32596"><ele>2127</ele></trkpt>
+      <trkpt lat="32.31081" lon="-5.32805"><ele>2088</ele></trkpt>
+      <trkpt lat="32.30822" lon="-5.33352"><ele>2065</ele></trkpt>
+      <trkpt lat="32.31251" lon="-5.33745"><ele>2062</ele></trkpt>
+      <trkpt lat="32.31403" lon="-5.34723"><ele>2033</ele></trkpt>
+      <trkpt lat="32.31017" lon="-5.35330"><ele>2009</ele></trkpt>
+      <trkpt lat="32.31051" lon="-5.37174"><ele>1960</ele></trkpt>
+      <trkpt lat="32.31523" lon="-5.37839"><ele>1975</ele></trkpt>
+      <trkpt lat="32.31183" lon="-5.38463"><ele>1927</ele></trkpt>
+      <trkpt lat="32.30854" lon="-5.40350"><ele>1920</ele></trkpt>
+      <trkpt lat="32.30321" lon="-5.40730"><ele>1868</ele></trkpt>
+      <trkpt lat="32.29802" lon="-5.40419"><ele>1871</ele></trkpt>
+      <trkpt lat="32.29782" lon="-5.40060"><ele>1897</ele></trkpt>
+      <trkpt lat="32.29170" lon="-5.40297"><ele>1893</ele></trkpt>
+      <trkpt lat="32.28993" lon="-5.39731"><ele>1918</ele></trkpt>
+      <trkpt lat="32.28604" lon="-5.39673"><ele>1951</ele></trkpt>
+      <trkpt lat="32.28635" lon="-5.39233"><ele>1931</ele></trkpt>
+      <trkpt lat="32.28532" lon="-5.39839"><ele>1978</ele></trkpt>
+      <trkpt lat="32.27020" lon="-5.41381"><ele>2027</ele></trkpt>
+      <trkpt lat="32.26807" lon="-5.42252"><ele>2090</ele></trkpt>
+      <trkpt lat="32.25322" lon="-5.43652"><ele>2154</ele></trkpt>
+      <trkpt lat="32.24617" lon="-5.43470"><ele>2183</ele></trkpt>
+      <trkpt lat="32.24411" lon="-5.43165"><ele>2202</ele></trkpt>
+      <trkpt lat="32.23473" lon="-5.43425"><ele>2333</ele></trkpt>
+      <trkpt lat="32.22904" lon="-5.43210"><ele>2300</ele></trkpt>
+      <trkpt lat="32.21818" lon="-5.43952"><ele>2416</ele></trkpt>
+      <trkpt lat="32.21906" lon="-5.44809"><ele>2465</ele></trkpt>
+      <trkpt lat="32.21449" lon="-5.45975"><ele>2592</ele></trkpt>
+      <trkpt lat="32.20884" lon="-5.45368"><ele>2628</ele></trkpt>
+      <trkpt lat="32.20387" lon="-5.45990"><ele>2603</ele></trkpt>
+      <trkpt lat="32.20017" lon="-5.45911"><ele>2577</ele></trkpt>
+      <trkpt lat="32.19444" lon="-5.46463"><ele>2529</ele></trkpt>
+      <trkpt lat="32.18777" lon="-5.46555"><ele>2461</ele></trkpt>
+      <trkpt lat="32.18685" lon="-5.47032"><ele>2435</ele></trkpt>
+      <trkpt lat="32.18171" lon="-5.46976"><ele>2400</ele></trkpt>
+      <trkpt lat="32.17990" lon="-5.46700"><ele>2390</ele></trkpt>
+      <trkpt lat="32.17995" lon="-5.47080"><ele>2369</ele></trkpt>
+      <trkpt lat="32.17684" lon="-5.47396"><ele>2356</ele></trkpt>
+      <trkpt lat="32.17068" lon="-5.51204"><ele>2298</ele></trkpt>
+      <trkpt lat="32.16073" lon="-5.53491"><ele>2255</ele></trkpt>
+      <trkpt lat="32.15950" lon="-5.55962"><ele>2250</ele></trkpt>
+      <trkpt lat="32.15412" lon="-5.56710"><ele>2208</ele></trkpt>
+      <trkpt lat="32.15533" lon="-5.57068"><ele>2198</ele></trkpt>
+      <trkpt lat="32.15282" lon="-5.57672"><ele>2209</ele></trkpt>
+    </trkseg>
+  </trk>
+  <trk>
+    <name>DC12 D3 | Imilchil to Todra Gorge via Agoudal (93.5 km / 79.5 km unpaved)</name>
+    <desc>Dakhla Challenge 2012 • Day 3 (Google My Maps GPS Track) — Dakhla Challenge 2012 Day 3 GPS tracklog linking Imilchil and Agoudal south into the Todra Gorge corridor.</desc>
+    <trkseg>
+      <trkpt lat="32.15282" lon="-5.57672"><ele>2209</ele></trkpt>
+      <trkpt lat="32.14911" lon="-5.58531"><ele>2192</ele></trkpt>
+      <trkpt lat="32.15516" lon="-5.59846"><ele>2179</ele></trkpt>
+      <trkpt lat="32.15896" lon="-5.59940"><ele>2174</ele></trkpt>
+      <trkpt lat="32.15920" lon="-5.60305"><ele>2165</ele></trkpt>
+      <trkpt lat="32.16387" lon="-5.59655"><ele>2164</ele></trkpt>
+      <trkpt lat="32.16722" lon="-5.60011"><ele>2173</ele></trkpt>
+      <trkpt lat="32.16628" lon="-5.60925"><ele>2187</ele></trkpt>
+      <trkpt lat="32.16222" lon="-5.61683"><ele>2180</ele></trkpt>
+      <trkpt lat="32.15778" lon="-5.61852"><ele>2165</ele></trkpt>
+      <trkpt lat="32.15493" lon="-5.62855"><ele>2147</ele></trkpt>
+      <trkpt lat="32.15529" lon="-5.63112"><ele>2162</ele></trkpt>
+      <trkpt lat="32.16339" lon="-5.62990"><ele>2166</ele></trkpt>
+      <trkpt lat="32.15727" lon="-5.63115"><ele>2161</ele></trkpt>
+      <trkpt lat="32.15488" lon="-5.62926"><ele>2150</ele></trkpt>
+      <trkpt lat="32.15777" lon="-5.61857"><ele>2165</ele></trkpt>
+      <trkpt lat="32.16215" lon="-5.61692"><ele>2180</ele></trkpt>
+      <trkpt lat="32.16632" lon="-5.60918"><ele>2187</ele></trkpt>
+      <trkpt lat="32.16717" lon="-5.59967"><ele>2169</ele></trkpt>
+      <trkpt lat="32.16366" lon="-5.59662"><ele>2164</ele></trkpt>
+      <trkpt lat="32.15926" lon="-5.60314"><ele>2165</ele></trkpt>
+      <trkpt lat="32.15896" lon="-5.59940"><ele>2174</ele></trkpt>
+      <trkpt lat="32.15516" lon="-5.59846"><ele>2179</ele></trkpt>
+      <trkpt lat="32.14914" lon="-5.58547"><ele>2192</ele></trkpt>
+      <trkpt lat="32.15241" lon="-5.57534"><ele>2190</ele></trkpt>
+      <trkpt lat="32.14215" lon="-5.57614"><ele>2193</ele></trkpt>
+      <trkpt lat="32.14115" lon="-5.56876"><ele>2211</ele></trkpt>
+      <trkpt lat="32.13583" lon="-5.56034"><ele>2223</ele></trkpt>
+      <trkpt lat="32.12701" lon="-5.55946"><ele>2209</ele></trkpt>
+      <trkpt lat="32.12463" lon="-5.55347"><ele>2219</ele></trkpt>
+      <trkpt lat="32.11944" lon="-5.54990"><ele>2236</ele></trkpt>
+      <trkpt lat="32.11477" lon="-5.55275"><ele>2220</ele></trkpt>
+      <trkpt lat="32.10962" lon="-5.55052"><ele>2232</ele></trkpt>
+      <trkpt lat="32.11130" lon="-5.54457"><ele>2238</ele></trkpt>
+      <trkpt lat="32.10240" lon="-5.52394"><ele>2251</ele></trkpt>
+      <trkpt lat="32.10186" lon="-5.51381"><ele>2267</ele></trkpt>
+      <trkpt lat="32.08390" lon="-5.49498"><ele>2261</ele></trkpt>
+      <trkpt lat="32.08156" lon="-5.48513"><ele>2276</ele></trkpt>
+      <trkpt lat="32.07697" lon="-5.48252"><ele>2272</ele></trkpt>
+      <trkpt lat="32.07282" lon="-5.46963"><ele>2285</ele></trkpt>
+      <trkpt lat="32.06042" lon="-5.47311"><ele>2291</ele></trkpt>
+      <trkpt lat="32.04722" lon="-5.46528"><ele>2305</ele></trkpt>
+      <trkpt lat="32.04257" lon="-5.46859"><ele>2336</ele></trkpt>
+      <trkpt lat="32.03565" lon="-5.46686"><ele>2322</ele></trkpt>
+      <trkpt lat="32.03291" lon="-5.47078"><ele>2319</ele></trkpt>
+      <trkpt lat="32.02667" lon="-5.46966"><ele>2327</ele></trkpt>
+      <trkpt lat="32.02955" lon="-5.47716"><ele>2327</ele></trkpt>
+      <trkpt lat="32.01783" lon="-5.47925"><ele>2341</ele></trkpt>
+      <trkpt lat="32.01028" lon="-5.49040"><ele>2353</ele></trkpt>
+      <trkpt lat="32.00684" lon="-5.48640"><ele>2334</ele></trkpt>
+      <trkpt lat="32.00153" lon="-5.48995"><ele>2347</ele></trkpt>
+      <trkpt lat="31.99823" lon="-5.48313"><ele>2357</ele></trkpt>
+      <trkpt lat="31.99391" lon="-5.48109"><ele>2354</ele></trkpt>
+      <trkpt lat="31.99072" lon="-5.48499"><ele>2361</ele></trkpt>
+      <trkpt lat="31.98299" lon="-5.48668"><ele>2365</ele></trkpt>
+      <trkpt lat="31.98051" lon="-5.49401"><ele>2372</ele></trkpt>
+      <trkpt lat="31.97097" lon="-5.49132"><ele>2382</ele></trkpt>
+      <trkpt lat="31.96626" lon="-5.48176"><ele>2388</ele></trkpt>
+      <trkpt lat="31.95559" lon="-5.47855"><ele>2400</ele></trkpt>
+      <trkpt lat="31.95288" lon="-5.47498"><ele>2419</ele></trkpt>
+      <trkpt lat="31.94848" lon="-5.47468"><ele>2445</ele></trkpt>
+      <trkpt lat="31.93927" lon="-5.48106"><ele>2453</ele></trkpt>
+      <trkpt lat="31.92761" lon="-5.47683"><ele>2483</ele></trkpt>
+      <trkpt lat="31.92467" lon="-5.47826"><ele>2499</ele></trkpt>
+      <trkpt lat="31.92272" lon="-5.47524"><ele>2509</ele></trkpt>
+      <trkpt lat="31.91306" lon="-5.48072"><ele>2569</ele></trkpt>
+      <trkpt lat="31.89784" lon="-5.47570"><ele>2600</ele></trkpt>
+      <trkpt lat="31.88576" lon="-5.47828"><ele>2632</ele></trkpt>
+      <trkpt lat="31.87814" lon="-5.47641"><ele>2634</ele></trkpt>
+      <trkpt lat="31.87627" lon="-5.47341"><ele>2643</ele></trkpt>
+      <trkpt lat="31.87079" lon="-5.47640"><ele>2645</ele></trkpt>
+      <trkpt lat="31.86722" lon="-5.46963"><ele>2582</ele></trkpt>
+      <trkpt lat="31.85840" lon="-5.46884"><ele>2518</ele></trkpt>
+      <trkpt lat="31.85612" lon="-5.46420"><ele>2484</ele></trkpt>
+      <trkpt lat="31.85919" lon="-5.46431"><ele>2492</ele></trkpt>
+      <trkpt lat="31.85844" lon="-5.45875"><ele>2418</ele></trkpt>
+      <trkpt lat="31.86312" lon="-5.45521"><ele>2354</ele></trkpt>
+      <trkpt lat="31.85362" lon="-5.45388"><ele>2215</ele></trkpt>
+      <trkpt lat="31.85437" lon="-5.45243"><ele>2229</ele></trkpt>
+      <trkpt lat="31.84583" lon="-5.45681"><ele>2153</ele></trkpt>
+      <trkpt lat="31.83424" lon="-5.46882"><ele>2076</ele></trkpt>
+      <trkpt lat="31.81761" lon="-5.47370"><ele>2028</ele></trkpt>
+      <trkpt lat="31.78952" lon="-5.46282"><ele>1973</ele></trkpt>
+      <trkpt lat="31.78112" lon="-5.45234"><ele>1955</ele></trkpt>
+      <trkpt lat="31.75552" lon="-5.48050"><ele>1988</ele></trkpt>
+      <trkpt lat="31.74910" lon="-5.48132"><ele>1937</ele></trkpt>
+      <trkpt lat="31.75046" lon="-5.48459"><ele>1913</ele></trkpt>
+      <trkpt lat="31.73586" lon="-5.49596"><ele>1846</ele></trkpt>
+      <trkpt lat="31.72380" lon="-5.50052"><ele>1817</ele></trkpt>
+      <trkpt lat="31.71907" lon="-5.50642"><ele>1816</ele></trkpt>
+      <trkpt lat="31.70392" lon="-5.51312"><ele>1796</ele></trkpt>
+      <trkpt lat="31.69316" lon="-5.51209"><ele>1781</ele></trkpt>
+      <trkpt lat="31.68666" lon="-5.51655"><ele>1790</ele></trkpt>
+      <trkpt lat="31.67994" lon="-5.53389"><ele>1787</ele></trkpt>
+      <trkpt lat="31.68148" lon="-5.53861"><ele>1768</ele></trkpt>
+    </trkseg>
+  </trk>
+  <trk>
+    <name>DC12 D4 | Todra Gorge to Jebel Saghro &amp; Tazzarine (102.5 km / 87.1 km unpaved)</name>
+    <desc>Dakhla Challenge 2012 • Day 4 (Google My Maps GPS Track) — Dakhla Challenge 2012 Day 4 GPS tracklog dropping from Todra across the Jebel Saghro massif toward Tazzarine.</desc>
+    <trkseg>
+      <trkpt lat="31.68148" lon="-5.53861"><ele>1768</ele></trkpt>
+      <trkpt lat="31.68055" lon="-5.54214"><ele>1770</ele></trkpt>
+      <trkpt lat="31.67650" lon="-5.53951"><ele>1769</ele></trkpt>
+      <trkpt lat="31.67377" lon="-5.54606"><ele>1738</ele></trkpt>
+      <trkpt lat="31.66281" lon="-5.55707"><ele>1737</ele></trkpt>
+      <trkpt lat="31.66229" lon="-5.57422"><ele>1704</ele></trkpt>
+      <trkpt lat="31.65532" lon="-5.57190"><ele>1711</ele></trkpt>
+      <trkpt lat="31.64777" lon="-5.57718"><ele>1719</ele></trkpt>
+      <trkpt lat="31.64567" lon="-5.57560"><ele>1699</ele></trkpt>
+      <trkpt lat="31.63890" lon="-5.57769"><ele>1690</ele></trkpt>
+      <trkpt lat="31.63859" lon="-5.58277"><ele>1710</ele></trkpt>
+      <trkpt lat="31.62945" lon="-5.57988"><ele>1642</ele></trkpt>
+      <trkpt lat="31.62106" lon="-5.58311"><ele>1623</ele></trkpt>
+      <trkpt lat="31.61797" lon="-5.57707"><ele>1674</ele></trkpt>
+      <trkpt lat="31.62248" lon="-5.57478"><ele>1594</ele></trkpt>
+      <trkpt lat="31.61991" lon="-5.57158"><ele>1671</ele></trkpt>
+      <trkpt lat="31.62366" lon="-5.56725"><ele>1617</ele></trkpt>
+      <trkpt lat="31.62006" lon="-5.56048"><ele>1559</ele></trkpt>
+      <trkpt lat="31.61552" lon="-5.56707"><ele>1554</ele></trkpt>
+      <trkpt lat="31.61279" lon="-5.56701"><ele>1698</ele></trkpt>
+      <trkpt lat="31.60588" lon="-5.58522"><ele>1596</ele></trkpt>
+      <trkpt lat="31.59972" lon="-5.58761"><ele>1490</ele></trkpt>
+      <trkpt lat="31.59094" lon="-5.59668"><ele>1482</ele></trkpt>
+      <trkpt lat="31.58854" lon="-5.59606"><ele>1444</ele></trkpt>
+      <trkpt lat="31.58751" lon="-5.58977"><ele>1759</ele></trkpt>
+      <trkpt lat="31.58247" lon="-5.59158"><ele>1429</ele></trkpt>
+      <trkpt lat="31.57914" lon="-5.58933"><ele>1412</ele></trkpt>
+      <trkpt lat="31.57756" lon="-5.58254"><ele>1431</ele></trkpt>
+      <trkpt lat="31.57224" lon="-5.58424"><ele>1395</ele></trkpt>
+      <trkpt lat="31.56834" lon="-5.57816"><ele>1438</ele></trkpt>
+      <trkpt lat="31.56425" lon="-5.58080"><ele>1384</ele></trkpt>
+      <trkpt lat="31.55657" lon="-5.58071"><ele>1373</ele></trkpt>
+      <trkpt lat="31.55574" lon="-5.58479"><ele>1380</ele></trkpt>
+      <trkpt lat="31.54646" lon="-5.58877"><ele>1357</ele></trkpt>
+      <trkpt lat="31.54394" lon="-5.58315"><ele>1386</ele></trkpt>
+      <trkpt lat="31.54820" lon="-5.58052"><ele>1373</ele></trkpt>
+      <trkpt lat="31.54533" lon="-5.57140"><ele>1370</ele></trkpt>
+      <trkpt lat="31.54217" lon="-5.56639"><ele>1426</ele></trkpt>
+      <trkpt lat="31.53873" lon="-5.56933"><ele>1384</ele></trkpt>
+      <trkpt lat="31.54083" lon="-5.56335"><ele>1350</ele></trkpt>
+      <trkpt lat="31.53230" lon="-5.55575"><ele>1325</ele></trkpt>
+      <trkpt lat="31.53026" lon="-5.54711"><ele>1312</ele></trkpt>
+      <trkpt lat="31.52725" lon="-5.54418"><ele>1317</ele></trkpt>
+      <trkpt lat="31.52490" lon="-5.52927"><ele>1298</ele></trkpt>
+      <trkpt lat="31.51926" lon="-5.53441"><ele>1307</ele></trkpt>
+      <trkpt lat="31.50309" lon="-5.53065"><ele>1272</ele></trkpt>
+      <trkpt lat="31.48936" lon="-5.53008"><ele>1259</ele></trkpt>
+      <trkpt lat="31.48112" lon="-5.53328"><ele>1262</ele></trkpt>
+      <trkpt lat="31.47651" lon="-5.53149"><ele>1258</ele></trkpt>
+      <trkpt lat="31.44644" lon="-5.54655"><ele>1255</ele></trkpt>
+      <trkpt lat="31.41485" lon="-5.54391"><ele>1279</ele></trkpt>
+      <trkpt lat="31.40579" lon="-5.55417"><ele>1325</ele></trkpt>
+      <trkpt lat="31.39892" lon="-5.55719"><ele>1357</ele></trkpt>
+      <trkpt lat="31.38184" lon="-5.55128"><ele>1342</ele></trkpt>
+      <trkpt lat="31.38056" lon="-5.54797"><ele>1337</ele></trkpt>
+      <trkpt lat="31.38267" lon="-5.55102"><ele>1335</ele></trkpt>
+      <trkpt lat="31.37881" lon="-5.55371"><ele>1365</ele></trkpt>
+      <trkpt lat="31.36955" lon="-5.55110"><ele>1378</ele></trkpt>
+      <trkpt lat="31.35929" lon="-5.55445"><ele>1424</ele></trkpt>
+      <trkpt lat="31.35226" lon="-5.56159"><ele>1450</ele></trkpt>
+      <trkpt lat="31.34830" lon="-5.56118"><ele>1473</ele></trkpt>
+      <trkpt lat="31.34116" lon="-5.56832"><ele>1508</ele></trkpt>
+      <trkpt lat="31.33654" lon="-5.56883"><ele>1535</ele></trkpt>
+      <trkpt lat="31.33460" lon="-5.57608"><ele>1560</ele></trkpt>
+      <trkpt lat="31.33609" lon="-5.57915"><ele>1577</ele></trkpt>
+      <trkpt lat="31.32754" lon="-5.58788"><ele>1695</ele></trkpt>
+      <trkpt lat="31.31654" lon="-5.60720"><ele>1764</ele></trkpt>
+      <trkpt lat="31.30516" lon="-5.60981"><ele>1667</ele></trkpt>
+      <trkpt lat="31.29589" lon="-5.59404"><ele>1763</ele></trkpt>
+      <trkpt lat="31.28470" lon="-5.59521"><ele>1751</ele></trkpt>
+      <trkpt lat="31.27417" lon="-5.59304"><ele>1756</ele></trkpt>
+      <trkpt lat="31.26272" lon="-5.59795"><ele>1769</ele></trkpt>
+      <trkpt lat="31.25604" lon="-5.60654"><ele>1792</ele></trkpt>
+      <trkpt lat="31.24162" lon="-5.61388"><ele>1835</ele></trkpt>
+      <trkpt lat="31.21324" lon="-5.62253"><ele>1851</ele></trkpt>
+      <trkpt lat="31.20425" lon="-5.64104"><ele>1865</ele></trkpt>
+      <trkpt lat="31.19785" lon="-5.66519"><ele>1870</ele></trkpt>
+      <trkpt lat="31.19284" lon="-5.66793"><ele>1872</ele></trkpt>
+      <trkpt lat="31.17841" lon="-5.66486"><ele>1901</ele></trkpt>
+      <trkpt lat="31.17078" lon="-5.67422"><ele>1923</ele></trkpt>
+      <trkpt lat="31.17818" lon="-5.66498"><ele>1902</ele></trkpt>
+      <trkpt lat="31.17603" lon="-5.66762"><ele>1910</ele></trkpt>
+      <trkpt lat="31.17735" lon="-5.65287"><ele>1925</ele></trkpt>
+      <trkpt lat="31.16908" lon="-5.62881"><ele>1894</ele></trkpt>
+      <trkpt lat="31.17075" lon="-5.60212"><ele>1840</ele></trkpt>
+      <trkpt lat="31.16609" lon="-5.59189"><ele>1853</ele></trkpt>
+      <trkpt lat="31.16607" lon="-5.58403"><ele>1908</ele></trkpt>
+      <trkpt lat="31.16479" lon="-5.58573"><ele>1915</ele></trkpt>
+      <trkpt lat="31.16410" lon="-5.56508"><ele>1838</ele></trkpt>
+      <trkpt lat="31.16968" lon="-5.54434"><ele>1781</ele></trkpt>
+      <trkpt lat="31.17183" lon="-5.51515"><ele>1791</ele></trkpt>
+    </trkseg>
+  </trk>
+  <trk>
+    <name>DC12 D5 | Tazzarine &amp; Alnif to Tafraoute Sidi Ali (Maïder) (147.3 km / 125.2 km unpaved)</name>
+    <desc>Dakhla Challenge 2012 • Day 5 (Google My Maps GPS Track) — Dakhla Challenge 2012 Day 5 GPS tracklog running east from Tazzarine/Alnif down into the Maïder basin at Tafraoute Sidi Ali.</desc>
+    <trkseg>
+      <trkpt lat="31.17183" lon="-5.51515"><ele>1791</ele></trkpt>
+      <trkpt lat="31.16750" lon="-5.50657"><ele>1795</ele></trkpt>
+      <trkpt lat="31.16382" lon="-5.50642"><ele>1833</ele></trkpt>
+      <trkpt lat="31.16010" lon="-5.51217"><ele>1895</ele></trkpt>
+      <trkpt lat="31.15462" lon="-5.51078"><ele>1782</ele></trkpt>
+      <trkpt lat="31.14969" lon="-5.51478"><ele>1822</ele></trkpt>
+      <trkpt lat="31.14717" lon="-5.51346"><ele>1801</ele></trkpt>
+      <trkpt lat="31.14914" lon="-5.51650"><ele>1787</ele></trkpt>
+      <trkpt lat="31.14749" lon="-5.51972"><ele>1732</ele></trkpt>
+      <trkpt lat="31.14682" lon="-5.51774"><ele>1754</ele></trkpt>
+      <trkpt lat="31.14208" lon="-5.52146"><ele>1633</ele></trkpt>
+      <trkpt lat="31.13921" lon="-5.51214"><ele>1605</ele></trkpt>
+      <trkpt lat="31.13698" lon="-5.51130"><ele>1601</ele></trkpt>
+      <trkpt lat="31.13248" lon="-5.51568"><ele>1636</ele></trkpt>
+      <trkpt lat="31.12776" lon="-5.50964"><ele>1680</ele></trkpt>
+      <trkpt lat="31.12368" lon="-5.48047"><ele>1420</ele></trkpt>
+      <trkpt lat="31.12091" lon="-5.48248"><ele>1431</ele></trkpt>
+      <trkpt lat="31.11712" lon="-5.47816"><ele>1468</ele></trkpt>
+      <trkpt lat="31.12154" lon="-5.45393"><ele>1322</ele></trkpt>
+      <trkpt lat="31.13365" lon="-5.44021"><ele>1265</ele></trkpt>
+      <trkpt lat="31.13062" lon="-5.43061"><ele>1252</ele></trkpt>
+      <trkpt lat="31.12498" lon="-5.42752"><ele>1303</ele></trkpt>
+      <trkpt lat="31.13321" lon="-5.40146"><ele>1196</ele></trkpt>
+      <trkpt lat="31.13282" lon="-5.38574"><ele>1157</ele></trkpt>
+      <trkpt lat="31.11853" lon="-5.37973"><ele>1146</ele></trkpt>
+      <trkpt lat="31.11515" lon="-5.37487"><ele>1130</ele></trkpt>
+      <trkpt lat="31.10868" lon="-5.37334"><ele>1123</ele></trkpt>
+      <trkpt lat="31.09626" lon="-5.36244"><ele>1107</ele></trkpt>
+      <trkpt lat="31.09108" lon="-5.34179"><ele>1078</ele></trkpt>
+      <trkpt lat="31.09359" lon="-5.32252"><ele>1057</ele></trkpt>
+      <trkpt lat="31.08614" lon="-5.30557"><ele>1040</ele></trkpt>
+      <trkpt lat="31.08700" lon="-5.29677"><ele>1036</ele></trkpt>
+      <trkpt lat="31.09144" lon="-5.29699"><ele>1027</ele></trkpt>
+      <trkpt lat="31.09301" lon="-5.28922"><ele>1030</ele></trkpt>
+      <trkpt lat="31.09559" lon="-5.24079"><ele>966</ele></trkpt>
+      <trkpt lat="31.08916" lon="-5.21054"><ele>931</ele></trkpt>
+      <trkpt lat="31.10632" lon="-5.17770"><ele>891</ele></trkpt>
+      <trkpt lat="31.11579" lon="-5.16724"><ele>882</ele></trkpt>
+      <trkpt lat="31.12056" lon="-5.14611"><ele>869</ele></trkpt>
+      <trkpt lat="31.13357" lon="-5.14099"><ele>916</ele></trkpt>
+      <trkpt lat="31.13568" lon="-5.13782"><ele>897</ele></trkpt>
+      <trkpt lat="31.13702" lon="-5.12433"><ele>874</ele></trkpt>
+      <trkpt lat="31.14568" lon="-5.10849"><ele>863</ele></trkpt>
+      <trkpt lat="31.14331" lon="-5.10198"><ele>867</ele></trkpt>
+      <trkpt lat="31.14676" lon="-5.08900"><ele>837</ele></trkpt>
+      <trkpt lat="31.15534" lon="-5.07579"><ele>843</ele></trkpt>
+      <trkpt lat="31.15830" lon="-5.06624"><ele>847</ele></trkpt>
+      <trkpt lat="31.15694" lon="-5.04481"><ele>828</ele></trkpt>
+      <trkpt lat="31.17384" lon="-5.00838"><ele>855</ele></trkpt>
+      <trkpt lat="31.17294" lon="-4.99392"><ele>860</ele></trkpt>
+      <trkpt lat="31.17762" lon="-4.97994"><ele>857</ele></trkpt>
+      <trkpt lat="31.17724" lon="-4.97138"><ele>829</ele></trkpt>
+      <trkpt lat="31.17981" lon="-4.97168"><ele>831</ele></trkpt>
+      <trkpt lat="31.18629" lon="-4.95509"><ele>837</ele></trkpt>
+      <trkpt lat="31.17257" lon="-4.94623"><ele>819</ele></trkpt>
+      <trkpt lat="31.17099" lon="-4.94949"><ele>818</ele></trkpt>
+      <trkpt lat="31.15137" lon="-4.94830"><ele>800</ele></trkpt>
+      <trkpt lat="31.14142" lon="-4.94422"><ele>791</ele></trkpt>
+      <trkpt lat="31.12874" lon="-4.94460"><ele>770</ele></trkpt>
+      <trkpt lat="31.12390" lon="-4.93896"><ele>764</ele></trkpt>
+      <trkpt lat="31.12053" lon="-4.92193"><ele>756</ele></trkpt>
+      <trkpt lat="31.11931" lon="-4.88970"><ele>745</ele></trkpt>
+      <trkpt lat="31.11586" lon="-4.88518"><ele>744</ele></trkpt>
+      <trkpt lat="31.10886" lon="-4.88778"><ele>746</ele></trkpt>
+      <trkpt lat="31.10647" lon="-4.88215"><ele>746</ele></trkpt>
+      <trkpt lat="31.08690" lon="-4.87441"><ele>745</ele></trkpt>
+      <trkpt lat="31.05085" lon="-4.88356"><ele>720</ele></trkpt>
+      <trkpt lat="31.03267" lon="-4.88519"><ele>715</ele></trkpt>
+      <trkpt lat="31.02151" lon="-4.89089"><ele>711</ele></trkpt>
+      <trkpt lat="30.98078" lon="-4.89415"><ele>701</ele></trkpt>
+      <trkpt lat="30.97104" lon="-4.89668"><ele>698</ele></trkpt>
+      <trkpt lat="30.96204" lon="-4.90475"><ele>697</ele></trkpt>
+      <trkpt lat="30.95516" lon="-4.90706"><ele>699</ele></trkpt>
+      <trkpt lat="30.92137" lon="-4.89594"><ele>687</ele></trkpt>
+      <trkpt lat="30.91963" lon="-4.89858"><ele>688</ele></trkpt>
+      <trkpt lat="30.92128" lon="-4.89590"><ele>687</ele></trkpt>
+      <trkpt lat="30.94233" lon="-4.90292"><ele>693</ele></trkpt>
+      <trkpt lat="30.92877" lon="-4.89770"><ele>688</ele></trkpt>
+      <trkpt lat="30.92314" lon="-4.87176"><ele>685</ele></trkpt>
+      <trkpt lat="30.89574" lon="-4.84392"><ele>677</ele></trkpt>
+      <trkpt lat="30.88970" lon="-4.84895"><ele>676</ele></trkpt>
+      <trkpt lat="30.88745" lon="-4.85759"><ele>678</ele></trkpt>
+      <trkpt lat="30.87484" lon="-4.86136"><ele>685</ele></trkpt>
+      <trkpt lat="30.86705" lon="-4.86832"><ele>685</ele></trkpt>
+      <trkpt lat="30.85872" lon="-4.86298"><ele>686</ele></trkpt>
+      <trkpt lat="30.83830" lon="-4.86043"><ele>680</ele></trkpt>
+      <trkpt lat="30.83252" lon="-4.85446"><ele>680</ele></trkpt>
+      <trkpt lat="30.80646" lon="-4.84669"><ele>670</ele></trkpt>
+      <trkpt lat="30.78867" lon="-4.84250"><ele>661</ele></trkpt>
+      <trkpt lat="30.77374" lon="-4.84234"><ele>657</ele></trkpt>
+      <trkpt lat="30.74410" lon="-4.83513"><ele>655</ele></trkpt>
+      <trkpt lat="30.68462" lon="-4.84156"><ele>654</ele></trkpt>
+      <trkpt lat="30.66671" lon="-4.85075"><ele>657</ele></trkpt>
+    </trkseg>
+  </trk>
+  <trk>
+    <name>DC12 D6 | Oued Maïder to Tagounite &amp; M&apos;Hamid (167.5 km / 142.4 km unpaved)</name>
+    <desc>Dakhla Challenge 2012 • Day 6 (Google My Maps GPS Track) — Dakhla Challenge 2012 Day 6 GPS tracklog traversing Oued Maïder westward to Tagounite and the Draa valley terminus at M&apos;Hamid.</desc>
+    <trkseg>
+      <trkpt lat="30.66671" lon="-4.85075"><ele>657</ele></trkpt>
+      <trkpt lat="30.66636" lon="-4.85734"><ele>658</ele></trkpt>
+      <trkpt lat="30.65490" lon="-4.85762"><ele>658</ele></trkpt>
+      <trkpt lat="30.64102" lon="-4.86476"><ele>657</ele></trkpt>
+      <trkpt lat="30.63133" lon="-4.86602"><ele>656</ele></trkpt>
+      <trkpt lat="30.61619" lon="-4.84882"><ele>661</ele></trkpt>
+      <trkpt lat="30.57794" lon="-4.87965"><ele>665</ele></trkpt>
+      <trkpt lat="30.53997" lon="-4.91852"><ele>672</ele></trkpt>
+      <trkpt lat="30.52134" lon="-4.93352"><ele>674</ele></trkpt>
+      <trkpt lat="30.50394" lon="-4.95740"><ele>682</ele></trkpt>
+      <trkpt lat="30.47865" lon="-4.97918"><ele>683</ele></trkpt>
+      <trkpt lat="30.44086" lon="-4.99435"><ele>694</ele></trkpt>
+      <trkpt lat="30.41893" lon="-4.99214"><ele>709</ele></trkpt>
+      <trkpt lat="30.39349" lon="-5.00562"><ele>718</ele></trkpt>
+      <trkpt lat="30.37335" lon="-5.00737"><ele>727</ele></trkpt>
+      <trkpt lat="30.31709" lon="-5.05007"><ele>737</ele></trkpt>
+      <trkpt lat="30.27001" lon="-5.08156"><ele>745</ele></trkpt>
+      <trkpt lat="30.22568" lon="-5.11796"><ele>732</ele></trkpt>
+      <trkpt lat="30.22022" lon="-5.12706"><ele>719</ele></trkpt>
+      <trkpt lat="30.20741" lon="-5.13987"><ele>707</ele></trkpt>
+      <trkpt lat="30.18408" lon="-5.14768"><ele>693</ele></trkpt>
+      <trkpt lat="30.15772" lon="-5.16100"><ele>687</ele></trkpt>
+      <trkpt lat="30.15718" lon="-5.16517"><ele>672</ele></trkpt>
+      <trkpt lat="30.14295" lon="-5.18253"><ele>685</ele></trkpt>
+      <trkpt lat="30.13410" lon="-5.20272"><ele>662</ele></trkpt>
+      <trkpt lat="30.12900" lon="-5.20743"><ele>663</ele></trkpt>
+      <trkpt lat="30.13032" lon="-5.21986"><ele>677</ele></trkpt>
+      <trkpt lat="30.12696" lon="-5.22218"><ele>679</ele></trkpt>
+      <trkpt lat="30.12494" lon="-5.23120"><ele>678</ele></trkpt>
+      <trkpt lat="30.11037" lon="-5.25182"><ele>721</ele></trkpt>
+      <trkpt lat="30.10555" lon="-5.26832"><ele>784</ele></trkpt>
+      <trkpt lat="30.09940" lon="-5.27467"><ele>850</ele></trkpt>
+      <trkpt lat="30.09737" lon="-5.28980"><ele>856</ele></trkpt>
+      <trkpt lat="30.09539" lon="-5.28954"><ele>859</ele></trkpt>
+      <trkpt lat="30.09896" lon="-5.29671"><ele>783</ele></trkpt>
+      <trkpt lat="30.09122" lon="-5.31467"><ele>752</ele></trkpt>
+      <trkpt lat="30.08039" lon="-5.32524"><ele>743</ele></trkpt>
+      <trkpt lat="30.06736" lon="-5.32793"><ele>746</ele></trkpt>
+      <trkpt lat="30.07262" lon="-5.33265"><ele>738</ele></trkpt>
+      <trkpt lat="30.07072" lon="-5.33674"><ele>733</ele></trkpt>
+      <trkpt lat="30.07408" lon="-5.33905"><ele>735</ele></trkpt>
+      <trkpt lat="30.06960" lon="-5.36115"><ele>797</ele></trkpt>
+      <trkpt lat="30.06554" lon="-5.36615"><ele>828</ele></trkpt>
+      <trkpt lat="30.06616" lon="-5.37350"><ele>773</ele></trkpt>
+      <trkpt lat="30.06066" lon="-5.38475"><ele>690</ele></trkpt>
+      <trkpt lat="30.07504" lon="-5.44743"><ele>640</ele></trkpt>
+      <trkpt lat="30.06503" lon="-5.47302"><ele>630</ele></trkpt>
+      <trkpt lat="30.05704" lon="-5.48288"><ele>626</ele></trkpt>
+      <trkpt lat="30.06206" lon="-5.50538"><ele>626</ele></trkpt>
+      <trkpt lat="30.05242" lon="-5.51100"><ele>625</ele></trkpt>
+      <trkpt lat="30.02794" lon="-5.51415"><ele>620</ele></trkpt>
+      <trkpt lat="30.01069" lon="-5.51258"><ele>610</ele></trkpt>
+      <trkpt lat="30.01200" lon="-5.52178"><ele>611</ele></trkpt>
+      <trkpt lat="30.00458" lon="-5.53052"><ele>611</ele></trkpt>
+      <trkpt lat="30.00564" lon="-5.53728"><ele>613</ele></trkpt>
+      <trkpt lat="29.98718" lon="-5.55217"><ele>609</ele></trkpt>
+      <trkpt lat="29.99051" lon="-5.56575"><ele>608</ele></trkpt>
+      <trkpt lat="29.98305" lon="-5.58356"><ele>607</ele></trkpt>
+      <trkpt lat="29.97189" lon="-5.58312"><ele>605</ele></trkpt>
+      <trkpt lat="29.96914" lon="-5.58006"><ele>603</ele></trkpt>
+      <trkpt lat="29.97091" lon="-5.57863"><ele>604</ele></trkpt>
+      <trkpt lat="29.97759" lon="-5.58303"><ele>607</ele></trkpt>
+      <trkpt lat="29.96304" lon="-5.58376"><ele>602</ele></trkpt>
+      <trkpt lat="29.94198" lon="-5.58890"><ele>597</ele></trkpt>
+      <trkpt lat="29.91644" lon="-5.60300"><ele>674</ele></trkpt>
+      <trkpt lat="29.91330" lon="-5.59924"><ele>677</ele></trkpt>
+      <trkpt lat="29.90242" lon="-5.61718"><ele>613</ele></trkpt>
+      <trkpt lat="29.89602" lon="-5.62032"><ele>601</ele></trkpt>
+      <trkpt lat="29.87248" lon="-5.61466"><ele>582</ele></trkpt>
+      <trkpt lat="29.85625" lon="-5.61398"><ele>574</ele></trkpt>
+      <trkpt lat="29.84729" lon="-5.61489"><ele>571</ele></trkpt>
+      <trkpt lat="29.83700" lon="-5.62206"><ele>567</ele></trkpt>
+      <trkpt lat="29.83446" lon="-5.62845"><ele>566</ele></trkpt>
+      <trkpt lat="29.83636" lon="-5.63785"><ele>562</ele></trkpt>
+      <trkpt lat="29.83191" lon="-5.64609"><ele>563</ele></trkpt>
+      <trkpt lat="29.82884" lon="-5.66803"><ele>559</ele></trkpt>
+      <trkpt lat="29.82431" lon="-5.67818"><ele>555</ele></trkpt>
+      <trkpt lat="29.83021" lon="-5.68415"><ele>554</ele></trkpt>
+      <trkpt lat="29.82877" lon="-5.71195"><ele>548</ele></trkpt>
+      <trkpt lat="29.82490" lon="-5.71971"><ele>548</ele></trkpt>
+      <trkpt lat="29.82559" lon="-5.72128"><ele>547</ele></trkpt>
+      <trkpt lat="29.82839" lon="-5.71909"><ele>551</ele></trkpt>
+      <trkpt lat="29.83078" lon="-5.72321"><ele>549</ele></trkpt>
+      <trkpt lat="29.82727" lon="-5.72549"><ele>550</ele></trkpt>
+      <trkpt lat="29.83136" lon="-5.73721"><ele>548</ele></trkpt>
+      <trkpt lat="29.82972" lon="-5.74006"><ele>544</ele></trkpt>
+      <trkpt lat="29.83794" lon="-5.76117"><ele>541</ele></trkpt>
+      <trkpt lat="29.83463" lon="-5.77343"><ele>538</ele></trkpt>
+      <trkpt lat="29.83542" lon="-5.78997"><ele>535</ele></trkpt>
+      <trkpt lat="29.83222" lon="-5.80626"><ele>533</ele></trkpt>
+      <trkpt lat="29.82776" lon="-5.81243"><ele>532</ele></trkpt>
+      <trkpt lat="29.83087" lon="-5.83613"><ele>530</ele></trkpt>
+    </trkseg>
+  </trk>
+  <trk>
+    <name>DC12 D7 | M&apos;Hamid to Foum Zguid via Erg Chigaga &amp; Lake Iriki (146.4 km / 124.4 km unpaved)</name>
+    <desc>Dakhla Challenge 2012 • Day 7 (Google My Maps GPS Track) — Dakhla Challenge 2012 Day 7 GPS tracklog crossing Erg Chigaga dunes and the Lake Iriki dry pan to Foum Zguid.</desc>
+    <trkseg>
+      <trkpt lat="29.83087" lon="-5.83613"><ele>530</ele></trkpt>
+      <trkpt lat="29.83146" lon="-5.84408"><ele>529</ele></trkpt>
+      <trkpt lat="29.82880" lon="-5.84626"><ele>529</ele></trkpt>
+      <trkpt lat="29.82834" lon="-5.85315"><ele>528</ele></trkpt>
+      <trkpt lat="29.83230" lon="-5.86194"><ele>527</ele></trkpt>
+      <trkpt lat="29.83058" lon="-5.86306"><ele>527</ele></trkpt>
+      <trkpt lat="29.82813" lon="-5.87738"><ele>526</ele></trkpt>
+      <trkpt lat="29.83759" lon="-5.91436"><ele>525</ele></trkpt>
+      <trkpt lat="29.84190" lon="-5.95727"><ele>526</ele></trkpt>
+      <trkpt lat="29.84713" lon="-5.97716"><ele>526</ele></trkpt>
+      <trkpt lat="29.84960" lon="-6.04508"><ele>513</ele></trkpt>
+      <trkpt lat="29.85977" lon="-6.06224"><ele>518</ele></trkpt>
+      <trkpt lat="29.86265" lon="-6.06232"><ele>522</ele></trkpt>
+      <trkpt lat="29.86144" lon="-6.06458"><ele>526</ele></trkpt>
+      <trkpt lat="29.86347" lon="-6.06840"><ele>529</ele></trkpt>
+      <trkpt lat="29.87166" lon="-6.07175"><ele>536</ele></trkpt>
+      <trkpt lat="29.87920" lon="-6.07792"><ele>543</ele></trkpt>
+      <trkpt lat="29.88137" lon="-6.11143"><ele>526</ele></trkpt>
+      <trkpt lat="29.88415" lon="-6.12084"><ele>526</ele></trkpt>
+      <trkpt lat="29.87765" lon="-6.12409"><ele>520</ele></trkpt>
+      <trkpt lat="29.87265" lon="-6.14308"><ele>527</ele></trkpt>
+      <trkpt lat="29.86733" lon="-6.14612"><ele>524</ele></trkpt>
+      <trkpt lat="29.85794" lon="-6.16399"><ele>510</ele></trkpt>
+      <trkpt lat="29.85464" lon="-6.16548"><ele>497</ele></trkpt>
+      <trkpt lat="29.85162" lon="-6.17438"><ele>491</ele></trkpt>
+      <trkpt lat="29.84241" lon="-6.18254"><ele>487</ele></trkpt>
+      <trkpt lat="29.83324" lon="-6.19465"><ele>487</ele></trkpt>
+      <trkpt lat="29.83501" lon="-6.20124"><ele>498</ele></trkpt>
+      <trkpt lat="29.83205" lon="-6.19839"><ele>487</ele></trkpt>
+      <trkpt lat="29.83726" lon="-6.18698"><ele>486</ele></trkpt>
+      <trkpt lat="29.84817" lon="-6.17900"><ele>492</ele></trkpt>
+      <trkpt lat="29.85368" lon="-6.17064"><ele>493</ele></trkpt>
+      <trkpt lat="29.85453" lon="-6.16474"><ele>497</ele></trkpt>
+      <trkpt lat="29.86124" lon="-6.15935"><ele>505</ele></trkpt>
+      <trkpt lat="29.86728" lon="-6.14616"><ele>524</ele></trkpt>
+      <trkpt lat="29.87263" lon="-6.14312"><ele>527</ele></trkpt>
+      <trkpt lat="29.87481" lon="-6.13193"><ele>529</ele></trkpt>
+      <trkpt lat="29.87822" lon="-6.12860"><ele>525</ele></trkpt>
+      <trkpt lat="29.87909" lon="-6.12388"><ele>524</ele></trkpt>
+      <trkpt lat="29.88453" lon="-6.12098"><ele>528</ele></trkpt>
+      <trkpt lat="29.89120" lon="-6.12765"><ele>543</ele></trkpt>
+      <trkpt lat="29.89968" lon="-6.13088"><ele>568</ele></trkpt>
+      <trkpt lat="29.90323" lon="-6.13599"><ele>562</ele></trkpt>
+      <trkpt lat="29.90878" lon="-6.15305"><ele>539</ele></trkpt>
+      <trkpt lat="29.90783" lon="-6.16342"><ele>528</ele></trkpt>
+      <trkpt lat="29.90527" lon="-6.16730"><ele>524</ele></trkpt>
+      <trkpt lat="29.90541" lon="-6.19047"><ele>502</ele></trkpt>
+      <trkpt lat="29.90853" lon="-6.20227"><ele>493</ele></trkpt>
+      <trkpt lat="29.92821" lon="-6.21885"><ele>495</ele></trkpt>
+      <trkpt lat="29.93111" lon="-6.23190"><ele>491</ele></trkpt>
+      <trkpt lat="29.94075" lon="-6.25111"><ele>481</ele></trkpt>
+      <trkpt lat="29.94674" lon="-6.26859"><ele>479</ele></trkpt>
+      <trkpt lat="29.94841" lon="-6.29865"><ele>478</ele></trkpt>
+      <trkpt lat="29.95769" lon="-6.30686"><ele>474</ele></trkpt>
+      <trkpt lat="29.96487" lon="-6.31949"><ele>478</ele></trkpt>
+      <trkpt lat="29.97609" lon="-6.36466"><ele>472</ele></trkpt>
+      <trkpt lat="29.97174" lon="-6.38421"><ele>472</ele></trkpt>
+      <trkpt lat="29.97105" lon="-6.40963"><ele>471</ele></trkpt>
+      <trkpt lat="29.96583" lon="-6.41837"><ele>464</ele></trkpt>
+      <trkpt lat="29.96971" lon="-6.43442"><ele>469</ele></trkpt>
+      <trkpt lat="29.95402" lon="-6.44857"><ele>461</ele></trkpt>
+      <trkpt lat="29.95482" lon="-6.45477"><ele>461</ele></trkpt>
+      <trkpt lat="29.94509" lon="-6.47092"><ele>460</ele></trkpt>
+      <trkpt lat="29.94044" lon="-6.48888"><ele>463</ele></trkpt>
+      <trkpt lat="29.93845" lon="-6.48806"><ele>467</ele></trkpt>
+      <trkpt lat="29.93770" lon="-6.49004"><ele>471</ele></trkpt>
+      <trkpt lat="29.93569" lon="-6.48834"><ele>467</ele></trkpt>
+      <trkpt lat="29.93579" lon="-6.48429"><ele>461</ele></trkpt>
+      <trkpt lat="29.93318" lon="-6.48168"><ele>463</ele></trkpt>
+      <trkpt lat="29.92802" lon="-6.48271"><ele>461</ele></trkpt>
+      <trkpt lat="29.91192" lon="-6.49196"><ele>460</ele></trkpt>
+      <trkpt lat="29.88859" lon="-6.53342"><ele>458</ele></trkpt>
+      <trkpt lat="29.87936" lon="-6.55973"><ele>465</ele></trkpt>
+      <trkpt lat="29.87920" lon="-6.58782"><ele>473</ele></trkpt>
+      <trkpt lat="29.88376" lon="-6.60476"><ele>492</ele></trkpt>
+      <trkpt lat="29.89344" lon="-6.62179"><ele>523</ele></trkpt>
+      <trkpt lat="29.89600" lon="-6.63062"><ele>544</ele></trkpt>
+      <trkpt lat="29.90571" lon="-6.64016"><ele>566</ele></trkpt>
+      <trkpt lat="29.90432" lon="-6.64392"><ele>564</ele></trkpt>
+      <trkpt lat="29.90924" lon="-6.66817"><ele>604</ele></trkpt>
+      <trkpt lat="29.90460" lon="-6.68384"><ele>575</ele></trkpt>
+      <trkpt lat="29.90078" lon="-6.68959"><ele>552</ele></trkpt>
+      <trkpt lat="29.90813" lon="-6.69621"><ele>552</ele></trkpt>
+      <trkpt lat="29.91807" lon="-6.70979"><ele>549</ele></trkpt>
+      <trkpt lat="29.93299" lon="-6.71382"><ele>576</ele></trkpt>
+      <trkpt lat="29.94197" lon="-6.71841"><ele>595</ele></trkpt>
+      <trkpt lat="29.94944" lon="-6.72555"><ele>613</ele></trkpt>
+      <trkpt lat="29.99033" lon="-6.79036"><ele>644</ele></trkpt>
+      <trkpt lat="30.00646" lon="-6.82194"><ele>625</ele></trkpt>
+      <trkpt lat="30.06718" lon="-6.86651"><ele>648</ele></trkpt>
+      <trkpt lat="30.07772" lon="-6.87081"><ele>653</ele></trkpt>
     </trkseg>
   </trk>
 </gpx>
