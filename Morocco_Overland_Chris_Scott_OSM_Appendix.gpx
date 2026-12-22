@@ -10481,8 +10481,8 @@
     </trkseg>
   </trk>
   <trk>
-    <name>DC12 D1 | Midelt &amp; Cirque de Jaffar to Tounfite (80 km / 68 km unpaved)</name>
-    <desc>Dakhla Challenge 2012 • Day 1 (Google My Maps GPS Track) — Dakhla Challenge 2012 Day 1 GPS tracklog starting just north of Midelt, climbing past Cirque de Jaffar toward Tounfite in the eastern High Atlas.</desc>
+    <name>DC12 D1 | Midelt &amp; Cirque de Jaffar to Tounfite (80 km / 33.4 km unpaved)</name>
+    <desc>Dakhla Challenge 2012 • Day 1 (Google My Maps GPS Track) — Dakhla Challenge 2012 Day 1 GPS tracklog starting just north of Midelt, climbing past Cirque de Jaffar toward Tounfite (2026 OSM: 58% tarmac, 42% unpaved).</desc>
     <trkseg>
       <trkpt lat="32.70005" lon="-4.75693"><ele>1444</ele></trkpt>
       <trkpt lat="32.68845" lon="-4.74661"><ele>1446</ele></trkpt>
@@ -10573,8 +10573,8 @@
     </trkseg>
   </trk>
   <trk>
-    <name>DC12 D2 | Tounfite to Imilchil (High Atlas Crossing) (74.6 km / 63.4 km unpaved)</name>
-    <desc>Dakhla Challenge 2012 • Day 2 (Google My Maps GPS Track) — Dakhla Challenge 2012 Day 2 GPS tracklog crossing the remote High Atlas ridges between Tounfite and Imilchil.</desc>
+    <name>DC12 D2 | Tounfite to Imilchil (High Atlas Crossing) (74.6 km / 17.7 km unpaved)</name>
+    <desc>Dakhla Challenge 2012 • Day 2 (Google My Maps GPS Track) — Dakhla Challenge 2012 Day 2 GPS tracklog crossing the remote High Atlas ridges between Tounfite and Imilchil (2026 OSM: 76% tarmac, 24% unpaved).</desc>
     <trkseg>
       <trkpt lat="32.41195" lon="-5.15081"><ele>1930</ele></trkpt>
       <trkpt lat="32.40346" lon="-5.16186"><ele>1990</ele></trkpt>
@@ -10660,8 +10660,8 @@
     </trkseg>
   </trk>
   <trk>
-    <name>DC12 D3 | Imilchil to Todra Gorge via Agoudal (93.5 km / 79.5 km unpaved)</name>
-    <desc>Dakhla Challenge 2012 • Day 3 (Google My Maps GPS Track) — Dakhla Challenge 2012 Day 3 GPS tracklog linking Imilchil and Agoudal south into the Todra Gorge corridor.</desc>
+    <name>DC12 D3 | Imilchil to Todra Gorge via Agoudal (93.5 km / 0 km unpaved)</name>
+    <desc>Dakhla Challenge 2012 • Day 3 (Google My Maps GPS Track) — Dakhla Challenge 2012 Day 3 GPS tracklog linking Imilchil and Agoudal south into the Todra Gorge corridor (2026 OSM: 100% tarmac today).</desc>
     <trkseg>
       <trkpt lat="32.15282" lon="-5.57672"><ele>2209</ele></trkpt>
       <trkpt lat="32.14911" lon="-5.58531"><ele>2192</ele></trkpt>
@@ -10761,8 +10761,8 @@
     </trkseg>
   </trk>
   <trk>
-    <name>DC12 D4 | Todra Gorge to Jebel Saghro &amp; Tazzarine (102.5 km / 87.1 km unpaved)</name>
-    <desc>Dakhla Challenge 2012 • Day 4 (Google My Maps GPS Track) — Dakhla Challenge 2012 Day 4 GPS tracklog dropping from Todra across the Jebel Saghro massif toward Tazzarine.</desc>
+    <name>DC12 D4 | Todra Gorge to Jebel Saghro &amp; Tazzarine (102.5 km / 40.1 km unpaved)</name>
+    <desc>Dakhla Challenge 2012 • Day 4 (Google My Maps GPS Track) — Dakhla Challenge 2012 Day 4 GPS tracklog dropping from Todra across the Jebel Saghro massif toward Tazzarine (2026 OSM: 61% tarmac, 39% unpaved).</desc>
     <trkseg>
       <trkpt lat="31.68148" lon="-5.53861"><ele>1768</ele></trkpt>
       <trkpt lat="31.68055" lon="-5.54214"><ele>1770</ele></trkpt>
@@ -10858,8 +10858,8 @@
     </trkseg>
   </trk>
   <trk>
-    <name>DC12 D5 | Tazzarine &amp; Alnif to Tafraoute Sidi Ali (Maïder) (147.3 km / 125.2 km unpaved)</name>
-    <desc>Dakhla Challenge 2012 • Day 5 (Google My Maps GPS Track) — Dakhla Challenge 2012 Day 5 GPS tracklog running east from Tazzarine/Alnif down into the Maïder basin at Tafraoute Sidi Ali.</desc>
+    <name>DC12 D5 | Tazzarine &amp; Alnif to Tafraoute Sidi Ali (Maïder) (147.3 km / 76.7 km unpaved)</name>
+    <desc>Dakhla Challenge 2012 • Day 5 (Google My Maps GPS Track) — Dakhla Challenge 2012 Day 5 GPS tracklog running east from Tazzarine/Alnif down into the Maïder basin at Tafraoute Sidi Ali (2026 OSM: 48% tarmac, 52% unpaved).</desc>
     <trkseg>
       <trkpt lat="31.17183" lon="-5.51515"><ele>1791</ele></trkpt>
       <trkpt lat="31.16750" lon="-5.50657"><ele>1795</ele></trkpt>
@@ -10957,8 +10957,8 @@
     </trkseg>
   </trk>
   <trk>
-    <name>DC12 D6 | Oued Maïder to Tagounite &amp; M&apos;Hamid (167.5 km / 142.4 km unpaved)</name>
-    <desc>Dakhla Challenge 2012 • Day 6 (Google My Maps GPS Track) — Dakhla Challenge 2012 Day 6 GPS tracklog traversing Oued Maïder westward to Tagounite and the Draa valley terminus at M&apos;Hamid.</desc>
+    <name>DC12 D6 | Oued Maïder to Tagounite &amp; M&apos;Hamid (167.5 km / 123.3 km unpaved)</name>
+    <desc>Dakhla Challenge 2012 • Day 6 (Google My Maps GPS Track) — Dakhla Challenge 2012 Day 6 GPS tracklog traversing Oued Maïder westward to Tagounite and M&apos;Hamid (2026 OSM: 26% tarmac, 74% unpaved).</desc>
     <trkseg>
       <trkpt lat="30.66671" lon="-4.85075"><ele>657</ele></trkpt>
       <trkpt lat="30.66636" lon="-4.85734"><ele>658</ele></trkpt>
@@ -11055,8 +11055,8 @@
     </trkseg>
   </trk>
   <trk>
-    <name>DC12 D7 | M&apos;Hamid to Foum Zguid via Erg Chigaga &amp; Lake Iriki (146.4 km / 124.4 km unpaved)</name>
-    <desc>Dakhla Challenge 2012 • Day 7 (Google My Maps GPS Track) — Dakhla Challenge 2012 Day 7 GPS tracklog crossing Erg Chigaga dunes and the Lake Iriki dry pan to Foum Zguid.</desc>
+    <name>DC12 D7 | M&apos;Hamid to Foum Zguid via Erg Chigaga &amp; Lake Iriki (146.4 km / 145.2 km unpaved)</name>
+    <desc>Dakhla Challenge 2012 • Day 7 (Google My Maps GPS Track) — Dakhla Challenge 2012 Day 7 GPS tracklog crossing Erg Chigaga dunes and the Lake Iriki dry pan to Foum Zguid (2026 OSM: 1% tarmac, 99% unpaved).</desc>
     <trkseg>
       <trkpt lat="29.83087" lon="-5.83613"><ele>530</ele></trkpt>
       <trkpt lat="29.83146" lon="-5.84408"><ele>529</ele></trkpt>

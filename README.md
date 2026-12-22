@@ -13,8 +13,8 @@ Interactive topographic maps, SRTM elevation profiles, realistic late-January da
   - **3,565.9 km** total | **464.5 km** genuine desert sand/dunes/lagoons (swaps F6 frontier corridor for Khenifiss Coastal Dunes; ~235 km max fuel gap, low checkpoint risk).
 - **Option 1 — Baseline v2 (`morocco_2027_osm_expedition_master.html` + `Morocco_2027_OSM_Master_Expedition.gpx`):**
   - **3,276.1 km** total | **298.7 km** unpaved — updated directly from *Morocco Overland 4* pp. 266 & 268 to fix the `KM218` SE military-zone routing error and stage on **Chott Mezwat (KM258)**.
-- **Reference Map — Dakhla Challenge 2012 (`#dakhla-2012-map` + `Dakhla_Challenge_2012.gpx`, 182 KB):**
-  - **811.8 km** / **7 days** / **2,733 GPS points** imported from Google My Maps (Midelt & Cirque de Jaffar → Tounfite → Imilchil → Todra Gorge → Jebel Saghro → Oued Maïder → M'Hamid → Erg Chigaga & Lake Iriki → Foum Zguid), enriched with Open-Meteo SRTM elevations. Embedded on `index.html` and integrated offline as the `dakhla2012` layer in `morocco_overland_atlas.html`.
+- **Route 4 (Reference Track) — Dakhla Challenge 2012 (`#dakhla-2012-map` + `Dakhla_Challenge_2012.gpx`, 223 KB):**
+  - **811.8 km** / **7 days** / **2,733 GPS points** — **partial reference track only** (Midelt → Foum Zguid; stops ~1,200 km north of Dakhla, not a complete Tanger Med → Barbas itinerary). Audited against **2026 OpenStreetMap** via Valhalla `/trace_attributes`: **375.4 km (46%) tarmac** (Day 3 Agoudal–Todra is **100% paved**) / **436.4 km (54%) unpaved** (note: Day 5 flags `Tizi N Ouli Ousir track (abandoned)` on OSM). Enriched with Open-Meteo SRTM elevations, embedded on `index.html`, and integrated offline as the `dakhla2012` layer in `morocco_overland_atlas.html`.
 - **Agent / LLM Context:** `llms.txt` — machine-readable provenance, pipeline details, MO4 photo verification notes, and guardrails.
 
 ## Offline Field Usage (PWA & Air-Gapped HTML)
